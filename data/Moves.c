@@ -24973,6 +24973,32 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         },
         .description = "The user darts in with\\na charming flourish.\\nThis may also lower\\nthe target’s Attack.",
     },
+    [MOVE_TEMPEST_TAIL] = {
+        .names = {
+            .name = "Tempest Tail",
+            .capsName = "TEMPEST TAIL",
+            .fullName = "Tempest Tail",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_PARALYZE_HIT,
+            .split = SPLIT_PHYSICAL,
+            .power = 75,
+            .type = TYPE_DRAGON,
+            .accuracy = 100,
+            .pp = 15,
+            .effectChance = 30,
+        },
+        .battle = {
+            .target = RANGE_SINGLE_TARGET,
+            .priority = 0,
+            .flags = FLAG_MIRROR_MOVE | FLAG_PROTECT | FLAG_CONTACT,
+        },
+        .contest = {
+            .appeal = 0,
+            .contestType = CONTEST_COOL,
+        },
+        .description = "The user lashes out\\nwith a storm-charged\\ntail. It may also\\nleave the target\\nparalyzed.",
+    },
     [NUM_OF_MOVES] = {
         .names = {
             .name = "",

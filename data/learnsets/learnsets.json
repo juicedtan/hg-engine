@@ -22762,82 +22762,26 @@
   },
   "SPECIES_GYARADOS": {
     "LevelMoves": [
-      {
-        "Level": 0,
-        "Move": "MOVE_BITE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_TACKLE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_LEER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_TWISTER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SPLASH"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_FLAIL"
-      },
-      {
-        "Level": 4,
-        "Move": "MOVE_WHIRLPOOL"
-      },
-      {
-        "Level": 8,
-        "Move": "MOVE_ICE_FANG"
-      },
-      {
-        "Level": 12,
-        "Move": "MOVE_BRINE"
-      },
-      {
-        "Level": 16,
-        "Move": "MOVE_SCARY_FACE"
-      },
-      {
-        "Level": 21,
-        "Move": "MOVE_WATERFALL"
-      },
-      {
-        "Level": 24,
-        "Move": "MOVE_CRUNCH"
-      },
-      {
-        "Level": 28,
-        "Move": "MOVE_RAIN_DANCE"
-      },
-      {
-        "Level": 32,
-        "Move": "MOVE_AQUA_TAIL"
-      },
-      {
-        "Level": 36,
-        "Move": "MOVE_DRAGON_DANCE"
-      },
-      {
-        "Level": 40,
-        "Move": "MOVE_HYDRO_PUMP"
-      },
-      {
-        "Level": 44,
-        "Move": "MOVE_HURRICANE"
-      },
-      {
-        "Level": 48,
-        "Move": "MOVE_THRASH"
-      },
-      {
-        "Level": 52,
-        "Move": "MOVE_HYPER_BEAM"
-      }
+      { "Level": 0, "Move": "MOVE_BITE" },
+      { "Level": 1, "Move": "MOVE_TACKLE" },
+      { "Level": 1, "Move": "MOVE_LEER" },
+      { "Level": 1, "Move": "MOVE_TWISTER" },
+      { "Level": 1, "Move": "MOVE_SPLASH" },
+      { "Level": 1, "Move": "MOVE_FLAIL" },
+      { "Level": 4, "Move": "MOVE_WHIRLPOOL" },
+      { "Level": 8, "Move": "MOVE_ICE_FANG" },
+      { "Level": 12, "Move": "MOVE_BRINE" },
+      { "Level": 16, "Move": "MOVE_SCARY_FACE" },
+      { "Level": 21, "Move": "MOVE_WATERFALL" },
+      { "Level": 24, "Move": "MOVE_CRUNCH" },
+      { "Level": 28, "Move": "MOVE_RAIN_DANCE" },
+      { "Level": 30, "Move": "MOVE_TEMPEST_TAIL" },
+      { "Level": 32, "Move": "MOVE_AQUA_TAIL" },
+      { "Level": 36, "Move": "MOVE_DRAGON_DANCE" },
+      { "Level": 40, "Move": "MOVE_HYDRO_PUMP" },
+      { "Level": 44, "Move": "MOVE_HURRICANE" },
+      { "Level": 48, "Move": "MOVE_THRASH" },
+      { "Level": 52, "Move": "MOVE_HYPER_BEAM" }
     ],
     "MachineMoves": [
       "MOVE_ATTRACT",

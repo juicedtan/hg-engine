@@ -7428,7 +7428,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
                 .spDefense = 100,
                 .speed = 81,
             },
-            .types = { TYPE_WATER, TYPE_FLYING },
+            .types = { TYPE_WATER, TYPE_DRAGON },
             .catchRate = 45,
             .baseExpRewardPadding = 0,
             .evYields = {
@@ -61977,7 +61977,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
                 .spDefense = 130,
                 .speed = 81,
             },
-            .types = { TYPE_WATER, TYPE_DARK },
+            .types = { TYPE_WATER, TYPE_DRAGON },
             .catchRate = 45,
             .baseExpRewardPadding = 214,
             .evYields = {
