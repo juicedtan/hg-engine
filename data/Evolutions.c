@@ -2690,7 +2690,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_SUNKERN] = {
         .entries = {
-            { EVO_STONE, ITEM_SUN_STONE, SPECIES_SUNFLORA },
+            { EVO_LEVEL, 24, SPECIES_SUNFLORA },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },

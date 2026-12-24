@@ -946,9 +946,10 @@
 // ...
 
 #define MOVE_MIRAGE_REAVER (NUM_OF_CANONICAL_MOVES)
+#define MOVE_RIBBON_RUSH (NUM_OF_CANONICAL_MOVES + 1)
 
 // update this number yourself manually
-#define NUM_OF_CUSTOM_MOVES 1
+#define NUM_OF_CUSTOM_MOVES 2
 
 #define NUM_OF_MOVES (NUM_OF_CANONICAL_MOVES + NUM_OF_CUSTOM_MOVES)
 
