@@ -77402,30 +77402,7 @@
   },
   "SPECIES_GLACEON": {
     "LevelMoves": [
-      { "Level": 0, "Move": "MOVE_ICY_WIND" },
-      { "Level": 1, "Move": "MOVE_ICY_WIND" },
-      { "Level": 1, "Move": "MOVE_CHARM" },
-      { "Level": 1, "Move": "MOVE_TACKLE" },
-      { "Level": 1, "Move": "MOVE_TAKE_DOWN" },
-      { "Level": 1, "Move": "MOVE_DOUBLE_EDGE" },
-      { "Level": 1, "Move": "MOVE_TAIL_WHIP" },
-      { "Level": 1, "Move": "MOVE_GROWL" },
-      { "Level": 1, "Move": "MOVE_SWIFT" },
-      { "Level": 1, "Move": "MOVE_COPYCAT" },
-      { "Level": 1, "Move": "MOVE_COVET" },
-      { "Level": 1, "Move": "MOVE_BATON_PASS" },
-      { "Level": 1, "Move": "MOVE_HELPING_HAND" },
-      { "Level": 5, "Move": "MOVE_SAND_ATTACK" },
-      { "Level": 10, "Move": "MOVE_QUICK_ATTACK" },
-      { "Level": 15, "Move": "MOVE_ICE_SHARD" },
-      { "Level": 20, "Move": "MOVE_BITE" },
-      { "Level": 25, "Move": "MOVE_FROST_BREATH" },
-      { "Level": 30, "Move": "MOVE_SNOWSCAPE" },
-      { "Level": 35, "Move": "MOVE_FREEZE_DRY" },
-      { "Level": 40, "Move": "MOVE_MIRROR_COAT" },
-      { "Level": 45, "Move": "MOVE_SHADOW_BALL" },
-      { "Level": 50, "Move": "MOVE_ICE_BEAM" },
-      { "Level": 55, "Move": "MOVE_BLIZZARD" }
+      { "Level": 1, "Move": "MOVE_SNOWSCAPE" }
     ],
     "MachineMoves": [
       "MOVE_ALLURING_VOICE",
