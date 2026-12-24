@@ -4,6 +4,7 @@
 #   TREECKO abilities DRAGONS_MAW INFILTRATOR
 #   TREECKO hidden UNBURDEN
 #   TREECKO moves 1 POUND, 1 LEER, 4 ABSORB      level 0 = learned on evolving
+#   TREECKO learn 30 TWISTER                    adds one move, keeps the rest
 #   TYPHLOSION_HISUIAN tms_from TYPHLOSION       copy another Pokemon's TM list
 #   TREECKO,GROVYLE,SCEPTILE hidden UNBURDEN     several at once, no spaces
 import json, re, sys
@@ -58,12 +59,19 @@ def run(mon, what, rest):
         body = ',\n'.join('      { "Level": %s, "Move": "MOVE_%s" }' % tuple(x) for x in L)
         swap('J', '  "SPECIES_%s": {' % mon, '\n  "SPECIES_', r'"LevelMoves": \[.*?\]', '"LevelMoves": [\n' + body + '\n    ]')
         return '%d moves' % len(L)
+    elif what == 'learn':
+        need(len(w) == 2 and w[0].isdigit() and int(w[0]) <= 100, 'write it as: learn 30 TACKLE')
+        known('MOVE_', w[1:], MOVES); J = json.loads(T['J']); src = J.get('SPECIES_' + mon)
+        need(src and src.get('LevelMoves'), 'no level-up list found')
+        L = [[str(x['Level']), x['Move'][5:]] for x in src['LevelMoves']]
+        if w not in L: L.append(w)
+        return run(mon, 'moves', ', '.join(' '.join(x) for x in L)) + ', learns %s at %s' % (w[1], w[0])
     elif what == 'tms_from':
         J = json.loads(T['J']); src = J.get('SPECIES_' + rest.strip())
         need(src and src.get('MachineMoves'), 'no TM list to copy')
         swap('J', '  "SPECIES_%s": {' % mon, '\n  "SPECIES_', r'"MachineMoves": \[.*?\]', '"MachineMoves": [\n' + ',\n'.join('      "%s"' % m for m in src['MachineMoves']) + '\n    ]')
         return '%d TMs' % len(src['MachineMoves'])
-    else: need(False, 'use stats, types, abilities, hidden, moves or tms_from')
+    else: need(False, 'use stats, types, abilities, hidden, moves, learn or tms_from')
     return ' / '.join(w)
 
 for n, line in enumerate(sys.stdin, 1):
