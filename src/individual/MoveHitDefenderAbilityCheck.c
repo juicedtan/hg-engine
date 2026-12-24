@@ -129,7 +129,7 @@ BOOL __attribute__((section(".init"))) MoveHitDefenderAbilityCheckInternal(struc
             && (!CanBattlerAvoidContactEffects(GetBattlerAbility(sp, sp->attack_client), HeldItemHoldEffectGet(sp, sp->attack_client), sp->current_move_index, sp->moveTbl[sp->current_move_index].flag))
             && (sp->battlemon[sp->defence_client].hp)
 #ifndef DEBUG_BATTLE_SCENARIOS
-            && (BattleRand(bw) % 10 < 5)
+            && (BattleRand(bw) % 10 < 4)
 #endif
         ) {
             sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
