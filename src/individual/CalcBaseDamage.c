@@ -647,7 +647,7 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
                 && (AttackingMon.sex != DefendingMon.sex)
                 && (AttackingMon.sex != POKEMON_GENDER_UNKNOWN)
                 && (DefendingMon.sex != POKEMON_GENDER_UNKNOWN)) {
-                basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__0_75);
+                basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_0);
                 continue;
             }
 
