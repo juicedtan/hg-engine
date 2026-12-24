@@ -44,12 +44,12 @@ Prevents Steel-type\nPokémon from escaping.
 Gives full immunity to all\nsound-based moves.
 The Pokémon gradually\nrecovers HP in rain.
 The Pokémon summons a\nsandstorm in battle.
-The Pokémon raises the\nfoe’s PP usage.
+Foes’ moves use more PP\nand miss more often.
 Ups resistance to Fire-\nand Ice-type moves.
 The Pokémon awakens\nquickly from sleep.
 Contact with the Pokémon\nmay burn the foe.
 Enables sure getaway\nfrom wild Pokémon.
-Prevents the Pokémon\nfrom losing accuracy.
+Boosts accuracy and\nstops it being lowered.
 Prevents the Attack\nstat from being lowered.
 The Pokémon may\npick up items.
 Pokémon can’t attack\non consecutive turns.

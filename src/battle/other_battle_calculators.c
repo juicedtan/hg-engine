@@ -946,11 +946,28 @@ BOOL LONG_CALL CalcAccuracy(void *bw, struct BattleStruct *sp, int attacker, int
             continue;
         }
 
+        // Pressure (custom) - moves used against it have 0.9x accuracy
+
+        if ((defender == sp->rawSpeedNonRNGClientOrder[i])
+            && (attacker != defender)
+            && (attacker != BATTLER_ALLY(defender))
+            && (MoldBreakerAbilityCheck(sp, attacker, defender, ABILITY_PRESSURE) == TRUE)) {
+            accuracyModifier = QMul_RoundUp(accuracyModifier, UQ412__0_9);
+            continue;
+        }
+
         // Compound Eyes - 5325/4096
 
         if ((attacker == sp->rawSpeedNonRNGClientOrder[i])
             && (atk_ability == ABILITY_COMPOUND_EYES)) {
             accuracyModifier = QMul_RoundUp(accuracyModifier, UQ412__1_3);
+        }
+
+        // Keen Eye (custom) - 1.2x accuracy
+
+        if ((attacker == sp->rawSpeedNonRNGClientOrder[i])
+            && (atk_ability == ABILITY_KEEN_EYE)) {
+            accuracyModifier = QMul_RoundUp(accuracyModifier, UQ412__1_2);
         }
 
         // Victory Star - 4506/4096 for each Victory Star
