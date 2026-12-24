@@ -24921,7 +24921,32 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         },
         .description = "The user pours toxins\\ninto the target through\\na corrosive chain. This\\nmay also leave the\\ntarget badly poisoned.",
     },
-
+    [MOVE_MIRAGE_REAVER] = {
+        .names = {
+            .name = "Mirage Reaver",
+            .capsName = "MIRAGE REAVER",
+            .fullName = "Mirage Reaver",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_HIGH_CRITICAL_RAISE_SPEED_HIT,
+            .split = SPLIT_PHYSICAL,
+            .power = 90,
+            .type = TYPE_BUG,
+            .accuracy = 100,
+            .pp = 10,
+            .effectChance = 100,
+        },
+        .battle = {
+            .target = RANGE_SINGLE_TARGET,
+            .priority = 0,
+            .flags = FLAG_KEEP_HP_BAR | FLAG_MIRROR_MOVE | FLAG_PROTECT | FLAG_CONTACT,
+        },
+        .contest = {
+            .appeal = 0,
+            .contestType = CONTEST_COOL,
+        },
+        .description = "The user strikes from\\na desert mirage. This\\nmay also raise the\\nuser’s Speed.",
+    },
     [NUM_OF_MOVES] = {
         .names = {
             .name = "",

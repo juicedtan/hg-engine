@@ -27341,6 +27341,10 @@
         "Move": "MOVE_GROWL"
       },
       {
+        "Level": 1,
+        "Move": "MOVE_MIRAGE_REAVER"
+      },
+      {
         "Level": 6,
         "Move": "MOVE_RAZOR_LEAF"
       },
