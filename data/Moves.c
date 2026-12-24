@@ -24947,6 +24947,32 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         },
         .description = "The user strikes from\\na desert mirage. This\\nhas a high critical\\nhit ratio and will \\n raise the user’s Speed.",
     },
+        [MOVE_RIBBON_RUSH] = {
+        .names = {
+            .name = "Ribbon Rush",
+            .capsName = "RIBBON RUSH",
+            .fullName = "Ribbon Rush",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_LOWER_ATTACK_HIT,
+            .split = SPLIT_PHYSICAL,
+            .power = 60,
+            .type = TYPE_FAIRY,
+            .accuracy = 100,
+            .pp = 20,
+            .effectChance = 30,
+        },
+        .battle = {
+            .target = RANGE_SINGLE_TARGET,
+            .priority = 0,
+            .flags = FLAG_KEEP_HP_BAR | FLAG_MIRROR_MOVE | FLAG_PROTECT | FLAG_CONTACT,
+        },
+        .contest = {
+            .appeal = 0,
+            .contestType = CONTEST_CUTE,
+        },
+        .description = "The user darts in with\\na charming flourish.\\nThis may also lower\\nthe target’s Attack.",
+    },
     [NUM_OF_MOVES] = {
         .names = {
             .name = "",
