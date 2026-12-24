@@ -27259,10 +27259,6 @@
         "Move": "MOVE_GROWL"
       },
       {
-        "Level": 1,
-        "Move": "MOVE_MIRAGE_REAVER"
-      },
-      {
         "Level": 6,
         "Move": "MOVE_RAZOR_LEAF"
       },
@@ -29035,6 +29031,10 @@
       {
         "Level": 21,
         "Move": "MOVE_FOLLOW_ME"
+      },
+      {
+        "Level": 25,
+        "Move": "MOVE_RIBBON_RUSH"
       },
       {
         "Level": 28,
@@ -57234,6 +57234,10 @@
       {
         "Level": 44,
         "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_MIRAGE_REAVER"
       },
       {
         "Level": 52,

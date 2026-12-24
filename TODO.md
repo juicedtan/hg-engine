@@ -1,0 +1,1 @@
+- Sharpness: Kabutops, Leafeon, maybe Absol, Scyther, Bisharp

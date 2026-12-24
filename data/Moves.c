@@ -24945,7 +24945,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = 0,
             .contestType = CONTEST_COOL,
         },
-        .description = "The user strikes from\\na desert mirage. This\\nhas a high critical\\nhit ratio and will \\n raise the user’s Speed.",
+        .description = "The user strikes from\\na desert mirage. This\\nhas a high critical\\nhit ratio and will\\n raise the user’s Speed.",
     },
         [MOVE_RIBBON_RUSH] = {
         .names = {

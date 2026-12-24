@@ -447,7 +447,7 @@ u16 PunchingMoveTable[25] = {
     MOVE_DOUBLE_SHOCK,
 };
 
-u16 BitingMoveTable[10] = {
+u16 BitingMoveTable[11] = {
     MOVE_BITE,
     MOVE_CRUNCH,
     MOVE_FIRE_FANG,
@@ -458,6 +458,7 @@ u16 BitingMoveTable[10] = {
     MOVE_POISON_FANG,
     MOVE_PSYCHIC_FANGS,
     MOVE_THUNDER_FANG,
+    MOVE_LEECH_LIFE
 };
 
 u16 PulseMoveTable[7] = {
@@ -470,7 +471,7 @@ u16 PulseMoveTable[7] = {
     MOVE_WATER_PULSE,
 };
 
-u16 SlicingMoveTable[31] = {
+u16 SlicingMoveTable[34] = {
     MOVE_AERIAL_ACE,
     MOVE_AIR_CUTTER,
     MOVE_AIR_SLASH,
@@ -483,11 +484,14 @@ u16 SlicingMoveTable[31] = {
     MOVE_CUT,
     MOVE_DIRE_CLAW,
     MOVE_DRAGON_CLAW,
+    MOVE_FALSE_SWIPE,
     MOVE_FURY_CUTTER,
+    MOVE_FURY_SWIPES,
     MOVE_KOWTOW_CLEAVE,
     MOVE_LEAF_BLADE,
     MOVE_METAL_CLAW,
     MOVE_MIGHTY_CLEAVE,
+    MOVE_MIRAGE_REAVER,
     MOVE_NIGHT_SLASH,
     MOVE_POPULATION_BOMB,
     MOVE_PSYBLADE,

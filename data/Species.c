@@ -9366,7 +9366,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
                 .spDefense = 96,
                 .speed = 86,
             },
-            .types = { TYPE_NORMAL, TYPE_FLYING },
+            .types = { TYPE_PSYCHIC, TYPE_FLYING },
             .catchRate = 90,
             .baseExpRewardPadding = 0,
             .evYields = {
@@ -62198,7 +62198,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 90,
+                .hp = 95,
                 .attack = 85,
                 .defense = 110,
                 .spAttack = 175,

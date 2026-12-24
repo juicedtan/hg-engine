@@ -1887,11 +1887,11 @@ extern u8 HeldItemPowerUpTable[36][2];
 
 extern u16 PunchingMoveTable[25];
 
-extern u16 BitingMoveTable[10];
+extern u16 BitingMoveTable[11];
 
 extern u16 PulseMoveTable[7];
 
-extern u16 SlicingMoveTable[31];
+extern u16 SlicingMoveTable[34];
 
 extern u16 sLowKickWeightToPower[6][2];
 
