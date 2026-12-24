@@ -5419,90 +5419,28 @@
   },
   "SPECIES_CLEFAIRY": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_POUND"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_GROWL"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SING"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_DEFENSE_CURL"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_DISARMING_VOICE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SPLASH"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SWEET_KISS"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_CHARM"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_COPYCAT"
-      },
-      {
-        "Level": 4,
-        "Move": "MOVE_STORED_POWER"
-      },
-      {
-        "Level": 8,
-        "Move": "MOVE_ENCORE"
-      },
-      {
-        "Level": 12,
-        "Move": "MOVE_AFTER_YOU"
-      },
-      {
-        "Level": 16,
-        "Move": "MOVE_LIFE_DEW"
-      },
-      {
-        "Level": 20,
-        "Move": "MOVE_METRONOME"
-      },
-      {
-        "Level": 24,
-        "Move": "MOVE_MOONLIGHT"
-      },
-      {
-        "Level": 28,
-        "Move": "MOVE_GRAVITY"
-      },
-      {
-        "Level": 32,
-        "Move": "MOVE_METEOR_MASH"
-      },
-      {
-        "Level": 36,
-        "Move": "MOVE_FOLLOW_ME"
-      },
-      {
-        "Level": 40,
-        "Move": "MOVE_COSMIC_POWER"
-      },
-      {
-        "Level": 44,
-        "Move": "MOVE_MOONBLAST"
-      },
-      {
-        "Level": 48,
-        "Move": "MOVE_HEALING_WISH"
-      }
+      { "Level": 1, "Move": "MOVE_POUND" },
+      { "Level": 1, "Move": "MOVE_GROWL" },
+      { "Level": 1, "Move": "MOVE_SING" },
+      { "Level": 1, "Move": "MOVE_DEFENSE_CURL" },
+      { "Level": 1, "Move": "MOVE_DISARMING_VOICE" },
+      { "Level": 1, "Move": "MOVE_SPLASH" },
+      { "Level": 1, "Move": "MOVE_SWEET_KISS" },
+      { "Level": 1, "Move": "MOVE_CHARM" },
+      { "Level": 1, "Move": "MOVE_COPYCAT" },
+      { "Level": 4, "Move": "MOVE_STORED_POWER" },
+      { "Level": 8, "Move": "MOVE_ENCORE" },
+      { "Level": 12, "Move": "MOVE_AFTER_YOU" },
+      { "Level": 16, "Move": "MOVE_LIFE_DEW" },
+      { "Level": 20, "Move": "MOVE_METRONOME" },
+      { "Level": 24, "Move": "MOVE_MOONLIGHT" },
+      { "Level": 26, "Move": "MOVE_DRAINING_KISS" },
+      { "Level": 28, "Move": "MOVE_GRAVITY" },
+      { "Level": 32, "Move": "MOVE_METEOR_MASH" },
+      { "Level": 36, "Move": "MOVE_FOLLOW_ME" },
+      { "Level": 40, "Move": "MOVE_COSMIC_POWER" },
+      { "Level": 44, "Move": "MOVE_MOONBLAST" },
+      { "Level": 48, "Move": "MOVE_HEALING_WISH" }
     ],
     "MachineMoves": [
       "MOVE_ALLURING_VOICE",
@@ -5703,22 +5641,13 @@
   },
   "SPECIES_CLEFABLE": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_METRONOME"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_METEOR_MASH"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_MOONBLAST"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_LIFE_DEW"
-      }
+      { "Level": 1, "Move": "MOVE_METRONOME" },
+      { "Level": 1, "Move": "MOVE_METEOR_MASH" },
+      { "Level": 1, "Move": "MOVE_MOONBLAST" },
+      { "Level": 1, "Move": "MOVE_LIFE_DEW" },
+      { "Level": 24, "Move": "MOVE_MOONLIGHT" },
+      { "Level": 32, "Move": "MOVE_PSYSHOCK" },
+      { "Level": 40, "Move": "MOVE_MYSTICAL_FIRE" }
     ],
     "MachineMoves": [
       "MOVE_ALLURING_VOICE",
