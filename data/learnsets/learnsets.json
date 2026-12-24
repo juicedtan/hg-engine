@@ -163279,91 +163279,45 @@
   },
   "SPECIES_TYPHLOSION_HISUIAN": {
     "LevelMoves": [
-      {
-        "Level": 0,
-        "Move": "MOVE_INFERNAL_PARADE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_GYRO_BALL"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ERUPTION"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SMOKESCREEN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_TACKLE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_EMBER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_LEER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_DOUBLE_EDGE"
-      },
-      {
-        "Level": 13,
-        "Move": "MOVE_QUICK_ATTACK"
-      },
-      {
-        "Level": 20,
-        "Move": "MOVE_FLAME_WHEEL"
-      },
-      {
-        "Level": 24,
-        "Move": "MOVE_DEFENSE_CURL"
-      },
-      {
-        "Level": 31,
-        "Move": "MOVE_SWIFT"
-      },
-      {
-        "Level": 35,
-        "Move": "MOVE_FLAME_CHARGE"
-      },
-      {
-        "Level": 43,
-        "Move": "MOVE_LAVA_PLUME"
-      },
-      {
-        "Level": 48,
-        "Move": "MOVE_FLAMETHROWER"
-      },
-      {
-        "Level": 56,
-        "Move": "MOVE_INFERNO"
-      },
-      {
-        "Level": 61,
-        "Move": "MOVE_ROLLOUT"
-      },
-      {
-        "Level": 74,
-        "Move": "MOVE_OVERHEAT"
-      }
+      { "Level": 0, "Move": "MOVE_INFERNAL_PARADE" },
+      { "Level": 1, "Move": "MOVE_INFERNAL_PARADE" },
+      { "Level": 1, "Move": "MOVE_TACKLE" },
+      { "Level": 1, "Move": "MOVE_LEER" },
+      { "Level": 1, "Move": "MOVE_EMBER" },
+      { "Level": 1, "Move": "MOVE_SMOKESCREEN" },
+      { "Level": 12, "Move": "MOVE_QUICK_ATTACK" },
+      { "Level": 16, "Move": "MOVE_INCINERATE" },
+      { "Level": 20, "Move": "MOVE_HEX" },
+      { "Level": 25, "Move": "MOVE_FLAME_CHARGE" },
+      { "Level": 30, "Move": "MOVE_WILL_O_WISP" },
+      { "Level": 35, "Move": "MOVE_LAVA_PLUME" },
+      { "Level": 41, "Move": "MOVE_EXTRASENSORY" },
+      { "Level": 46, "Move": "MOVE_SHADOW_BALL" },
+      { "Level": 51, "Move": "MOVE_FLAMETHROWER" },
+      { "Level": 56, "Move": "MOVE_FOCUS_BLAST" },
+      { "Level": 61, "Move": "MOVE_OVERHEAT" },
+      { "Level": 66, "Move": "MOVE_ERUPTION" }
     ],
     "MachineMoves": [
       "MOVE_AERIAL_ACE",
+      "MOVE_ATTRACT",
       "MOVE_BLAST_BURN",
       "MOVE_BODY_SLAM",
       "MOVE_BRICK_BREAK",
       "MOVE_BULLDOZE",
       "MOVE_BURNING_JEALOUSY",
       "MOVE_CALM_MIND",
+      "MOVE_CAPTIVATE",
+      "MOVE_CONFIDE",
       "MOVE_CONFUSE_RAY",
       "MOVE_CURSE",
+      "MOVE_CUT",
+      "MOVE_DEFENSE_CURL",
+      "MOVE_DETECT",
       "MOVE_DIG",
       "MOVE_DOUBLE_EDGE",
+      "MOVE_DOUBLE_TEAM",
+      "MOVE_DYNAMIC_PUNCH",
       "MOVE_EARTHQUAKE",
       "MOVE_ENDEAVOR",
       "MOVE_ENDURE",
@@ -163376,39 +163330,65 @@
       "MOVE_FLAMETHROWER",
       "MOVE_FLAME_CHARGE",
       "MOVE_FLARE_BLITZ",
+      "MOVE_FLING",
       "MOVE_FOCUS_BLAST",
       "MOVE_FOCUS_PUNCH",
+      "MOVE_FRUSTRATION",
+      "MOVE_FURY_CUTTER",
       "MOVE_GIGA_IMPACT",
       "MOVE_GYRO_BALL",
+      "MOVE_HEADBUTT",
       "MOVE_HEAT_WAVE",
+      "MOVE_HELPING_HAND",
       "MOVE_HEX",
+      "MOVE_HIDDEN_POWER",
       "MOVE_HYPER_BEAM",
+      "MOVE_INCINERATE",
       "MOVE_IRON_HEAD",
+      "MOVE_IRON_TAIL",
       "MOVE_LOW_KICK",
+      "MOVE_MUD_SLAP",
+      "MOVE_NATURAL_GIFT",
+      "MOVE_NATURE_POWER",
       "MOVE_NIGHT_SHADE",
       "MOVE_OVERHEAT",
       "MOVE_PLAY_ROUGH",
       "MOVE_POLTERGEIST",
+      "MOVE_POWER_UP_PUNCH",
       "MOVE_PROTECT",
       "MOVE_REST",
+      "MOVE_RETURN",
       "MOVE_REVERSAL",
       "MOVE_ROAR",
+      "MOVE_ROCK_CLIMB",
       "MOVE_ROCK_SLIDE",
+      "MOVE_ROCK_SMASH",
+      "MOVE_ROCK_TOMB",
+      "MOVE_ROLLOUT",
+      "MOVE_ROUND",
+      "MOVE_SCORCHING_SANDS",
+      "MOVE_SECRET_POWER",
       "MOVE_SHADOW_BALL",
       "MOVE_SHADOW_CLAW",
       "MOVE_SLEEP_TALK",
+      "MOVE_SNORE",
       "MOVE_SOLAR_BEAM",
       "MOVE_SPITE",
       "MOVE_STOMPING_TANTRUM",
+      "MOVE_STRENGTH",
       "MOVE_SUBSTITUTE",
       "MOVE_SUNNY_DAY",
+      "MOVE_SWAGGER",
       "MOVE_SWIFT",
       "MOVE_TAKE_DOWN",
       "MOVE_TEMPER_FLARE",
       "MOVE_TERA_BLAST",
+      "MOVE_THROAT_CHOP",
       "MOVE_THUNDER_PUNCH",
+      "MOVE_TOXIC",
       "MOVE_WILD_CHARGE",
       "MOVE_WILL_O_WISP",
+      "MOVE_WORK_UP",
       "MOVE_ZEN_HEADBUTT"
     ],
     "EggMoves": [],
