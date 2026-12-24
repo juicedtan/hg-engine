@@ -8675,14 +8675,14 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 45,
+                .hp = 200,
                 .attack = 49,
                 .defense = 65,
                 .spAttack = 49,
                 .spDefense = 65,
                 .speed = 45,
             },
-            .types = { TYPE_GRASS, TYPE_GRASS },
+            .types = { TYPE_GRASS, TYPE_DRAGON },
             .catchRate = 45,
             .baseExpRewardPadding = 0,
             .evYields = {
@@ -8702,7 +8702,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
             .baseFriendship = 70,
             .expRate = GROWTH_MEDIUM_SLOW,
             .eggGroups = { EGG_GROUP_MONSTER, EGG_GROUP_GRASS },
-            .abilities = { ABILITY_OVERGROW, ABILITY_NONE },
+            .abilities = { ABILITY_THICK_FAT, ABILITY_NONE },
             .safariFleeRate = 0,
             .bodyColor = BODY_COLOR_GREEN,
             .flipSprite = 0,
