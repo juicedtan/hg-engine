@@ -760,7 +760,7 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
             if ((AttackingMon.ability == ABILITY_FLARE_BOOST)
                 && (AttackingMon.condition & STATUS_BURN)
                 && (movesplit == SPLIT_SPECIAL)) {
-                basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_5);
+                basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__2_0);
                 continue;
             }
 
