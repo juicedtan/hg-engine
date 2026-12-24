@@ -1799,6 +1799,24 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                         }
                         break;
                     }
+                    case ABILITY_VENOM_FEAST: { // custom: heal 1/8 max HP while any living foe is poisoned
+                        if (sp->battlemon[battlerId].hp
+                            && sp->battlemon[battlerId].hp < (s32)sp->battlemon[battlerId].maxhp
+                            && !sp->battlemon[battlerId].moveeffect.healBlockTurns) {
+                            for (int foe = 0; foe < client_set_max; foe++) {
+                                if (foe != battlerId && foe != BATTLER_ALLY(battlerId)
+                                    && sp->battlemon[foe].hp
+                                    && (sp->battlemon[foe].condition & STATUS_POISON_ALL)) {
+                                    sp->hp_calc_work = BattleDamageDivide(sp->battlemon[battlerId].maxhp, 8);
+                                    sp->battlerIdTemp = battlerId;
+                                    seq_no = BATTLE_SUBSCRIPT_ABILITY_HP_RESTORE_GRADUAL;
+                                    ret = TRUE;
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                    }
                     case ABILITY_BAD_DREAMS: {
                         while (sp->updateMonConditionData < client_set_max) {
                             if (sp->updateMonConditionData != battlerId && sp->updateMonConditionData != BATTLER_ALLY(battlerId) && (sp->battlemon[sp->updateMonConditionData].condition & STATUS_SLEEP) && GetBattlerAbility(sp, sp->updateMonConditionData) != ABILITY_MAGIC_GUARD && sp->battlemon[sp->updateMonConditionData].hp != 0) {

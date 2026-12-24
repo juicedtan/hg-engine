@@ -318,3 +318,4 @@ Powers up fire moves.
 Placeholder
 Burns the attacker upon\ntaking damage.
 Halves the damage from\ncontact moves.
+Restores HP each turn\nif a foe is poisoned.

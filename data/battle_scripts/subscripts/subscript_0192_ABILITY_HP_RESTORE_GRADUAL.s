@@ -9,5 +9,6 @@ _000:
     Call BATTLE_SUBSCRIPT_UPDATE_HP
     // {0} had its HP restored.
     PrintMessage 1396, TAG_NICKNAME_ABILITY, BATTLER_CATEGORY_MSG_TEMP, BATTLER_CATEGORY_MSG_BATTLER_TEMP
+    Wait
     WaitButtonABTime 30
     End
