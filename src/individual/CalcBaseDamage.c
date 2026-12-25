@@ -252,6 +252,9 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
     case MOVE_STORED_POWER:
         movepower = 20 + 20 * AttackingMon.positiveStatBoosts;
         break;
+    case MOVE_RAGE_FIST: // custom: 50 power, plus 50 for each hit taken this battle (up to 350)
+        movepower = 50 + 50 * sp->onceOnlyMoveConditionFlags[SanitizeClientForTeamAccess(bw, attacker)][sp->sel_mons_no[attacker]].timesHit;
+        break;
     // Dichotomous Base Power
     case MOVE_ACROBATICS:
         if (AttackingMon.item == ITEM_NONE) {

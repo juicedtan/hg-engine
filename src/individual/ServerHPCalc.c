@@ -149,6 +149,13 @@ void ServerHPCalc(struct BattleSystem *bw, struct BattleStruct *sp)
             if (sp->battlemon[sp->defence_client].hit_count < 255) {
                 sp->battlemon[sp->defence_client].hit_count++;
             }
+            if (sp->damage < 0 || negatedDamage) { // custom: count hits for Rage Fist, kept after switching out
+                OnceOnlyMoveConditionFlags *flags = &sp->onceOnlyMoveConditionFlags[SanitizeClientForTeamAccess(bw, sp->defence_client)][sp->sel_mons_no[sp->defence_client]];
+
+                if (flags->timesHit < 6) {
+                    flags->timesHit++;
+                }
+            }
             int storedDamage = sp->damage;
             if (storedDamage == 0 && negatedDamage) {
                 storedDamage = 1;

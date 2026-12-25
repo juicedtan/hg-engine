@@ -758,7 +758,8 @@ typedef struct OnceOnlyAbilityFlags {
 
 typedef struct OnceOnlyMoveConditionFlags {
     u8 berryEatenAndCanBelch : 1;
-    u8 padding : 7;
+    u8 timesHit : 3; // custom: hits taken this battle, up to 6 (Rage Fist)
+    u8 padding : 4;
 } OnceOnlyMoveConditionFlags;
 
 typedef struct OctolockFlags {
