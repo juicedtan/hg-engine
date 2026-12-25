@@ -22583,8 +22583,8 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 40,
-                .attack = 55,
+                .hp = 50,
+                .attack = 60,
                 .defense = 30,
                 .spAttack = 30,
                 .spDefense = 30,
@@ -22640,8 +22640,8 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 55,
-                .attack = 75,
+                .hp = 65,
+                .attack = 80,
                 .defense = 50,
                 .spAttack = 40,
                 .spDefense = 40,
@@ -22697,8 +22697,8 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 85,
-                .attack = 120,
+                .hp = 95,
+                .attack = 125,
                 .defense = 70,
                 .spAttack = 50,
                 .spDefense = 60,
@@ -22811,12 +22811,12 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 79,
-                .attack = 85,
+                .hp = 112,
+                .attack = 110,
                 .defense = 60,
                 .spAttack = 55,
                 .spDefense = 60,
-                .speed = 71,
+                .speed = 86,
             },
             .types = { TYPE_NORMAL, TYPE_WATER },
             .catchRate = 127,
@@ -22925,12 +22925,12 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 77,
-                .attack = 85,
-                .defense = 51,
-                .spAttack = 55,
-                .spDefense = 51,
-                .speed = 65,
+                .hp = 89,
+                .attack = 62,
+                .defense = 62,
+                .spAttack = 118,
+                .spDefense = 62,
+                .speed = 81,
             },
             .types = { TYPE_BUG, TYPE_BUG },
             .catchRate = 45,
@@ -23096,14 +23096,14 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 80,
+                .hp = 93,
                 .attack = 120,
-                .defense = 79,
-                .spAttack = 95,
-                .spDefense = 79,
-                .speed = 70,
+                .defense = 89,
+                .spAttack = 60,
+                .spDefense = 89,
+                .speed = 84,
             },
-            .types = { TYPE_ELECTRIC, TYPE_ELECTRIC },
+            .types = { TYPE_ELECTRIC, TYPE_DARK },
             .catchRate = 45,
             .baseExpRewardPadding = 0,
             .evYields = {
@@ -23213,9 +23213,9 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
                 .hp = 60,
                 .attack = 70,
                 .defense = 65,
-                .spAttack = 125,
+                .spAttack = 135,
                 .spDefense = 105,
-                .speed = 90,
+                .speed = 110,
             },
             .types = { TYPE_GRASS, TYPE_POISON },
             .catchRate = 75,
@@ -23329,7 +23329,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
                 .defense = 60,
                 .spAttack = 65,
                 .spDefense = 50,
-                .speed = 58,
+                .speed = 68,
             },
             .types = { TYPE_ROCK, TYPE_ROCK },
             .catchRate = 45,
@@ -23438,7 +23438,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 60,
+                .hp = 70,
                 .attack = 52,
                 .defense = 168,
                 .spAttack = 47,
@@ -81635,8 +81635,8 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 85,
-                .attack = 140,
+                .hp = 95,
+                .attack = 145,
                 .defense = 100,
                 .spAttack = 60,
                 .spDefense = 90,
