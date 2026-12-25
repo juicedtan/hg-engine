@@ -786,6 +786,11 @@ void CalcDamageOverall(void *bw, struct BattleStruct *sp)
 #endif
         }
 
+        // custom: Truant takes 20% less damage on the turn it loafs around
+        if ((sp->rawSpeedNonRNGClientOrder[i] == defender) && CheckTruant(sp, defender)) {
+            finalModifier = QMul_RoundUp(finalModifier, UQ412__0_8);
+        }
+
         // 6.9.7 Friend Guard
         if ((sp->rawSpeedNonRNGClientOrder[i] == BATTLER_ALLY(defender)) && MoldBreakerAbilityCheck(sp, attacker, BATTLER_ALLY(defender), ABILITY_FRIEND_GUARD)) {
             finalModifier = QMul_RoundUp(finalModifier, UQ412__0_75);

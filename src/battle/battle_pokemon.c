@@ -1311,9 +1311,8 @@ u32 LONG_CALL GetAdjustedMoveTypeBasics(struct BattleStruct *sp, u32 move, u32 a
 {
     u32 typeLocal;
 
-    if (ability == ABILITY_NORMALIZE) {
-        typeLocal = TYPE_NORMAL;
-    } else if (sp->moveTbl[move].type == TYPE_NORMAL && MoveIsAffectedByNormalizeVariants(sp->current_move_index)) {
+    // custom Normalize: no longer turns other moves into Normal moves
+    if (sp->moveTbl[move].type == TYPE_NORMAL && MoveIsAffectedByNormalizeVariants(sp->current_move_index)) {
         if (ability == ABILITY_PIXILATE) {
             typeLocal = TYPE_FAIRY;
         } else if (ability == ABILITY_REFRIGERATE) {

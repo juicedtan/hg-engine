@@ -727,6 +727,7 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                 if ((sp->battlemon[battlerId].effect_of_moves & MOVE_EFFECT_FLAG_LEECH_SEED)
                     && (sp->battlemon[sp->battlemon[battlerId].effect_of_moves & MOVE_EFFECT_FLAG_LEECH_SEED_RECIPIENT].hp != 0)
                     && (GetBattlerAbility(sp, battlerId) != ABILITY_MAGIC_GUARD)
+                    && (GetBattlerAbility(sp, battlerId) != ABILITY_WONDER_GUARD)
                     && IsBattlerOnField(sp, battlerId)) {
                     sp->attack_client_work = sp->battlemon[battlerId].effect_of_moves & MOVE_EFFECT_FLAG_LEECH_SEED_RECIPIENT;
                     sp->defence_client_work = battlerId;
@@ -1821,7 +1822,7 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                     }
                     case ABILITY_BAD_DREAMS: {
                         while (sp->updateMonConditionData < client_set_max) {
-                            if (sp->updateMonConditionData != battlerId && sp->updateMonConditionData != BATTLER_ALLY(battlerId) && (sp->battlemon[sp->updateMonConditionData].condition & STATUS_SLEEP) && GetBattlerAbility(sp, sp->updateMonConditionData) != ABILITY_MAGIC_GUARD && sp->battlemon[sp->updateMonConditionData].hp != 0) {
+                            if (sp->updateMonConditionData != battlerId && sp->updateMonConditionData != BATTLER_ALLY(battlerId) && (sp->battlemon[sp->updateMonConditionData].condition & STATUS_SLEEP) && GetBattlerAbility(sp, sp->updateMonConditionData) != ABILITY_MAGIC_GUARD && GetBattlerAbility(sp, sp->updateMonConditionData) != ABILITY_WONDER_GUARD && sp->battlemon[sp->updateMonConditionData].hp != 0) {
                                 seq_no = BATTLE_SUBSCRIPT_BAD_DREAMS;
                                 sp->hp_calc_work = BattleDamageDivide(sp->battlemon[sp->updateMonConditionData].maxhp * -1, 8); // 1/8 health drop, can probably put binding band in here too soon
 #ifdef DEBUG_ENDTURN_LOGIC

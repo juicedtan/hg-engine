@@ -55,6 +55,11 @@ void AITypeCalc(struct BattleStruct *sp, u32 move, u32 type, int atkAbility, int
     } else {
         i = 0;
         while (TypeEffectivenessTable[i][0] != TYPE_ENDTABLE) {
+            // custom Normalize: Normal moves skip every resistance and immunity
+            if (TypeEffectivenessTable[i][0] == TYPE_NORMAL && typeLocal == TYPE_NORMAL && atkAbility == ABILITY_NORMALIZE) {
+                i++;
+                continue;
+            }
             if (TypeEffectivenessTable[i][0] == TYPE_RING_TARGET) {
                 if (held_effect == HOLD_EFFECT_LOSE_TYPE_IMMUNITIES) {
                     break;

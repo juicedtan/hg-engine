@@ -685,9 +685,9 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
                     continue;
                 }
 
-                // handle Normalize - 20% boost if a Normal type move is used (and it changes types to Normal too)
+                // custom Normalize - 30% boost if a Normal type move is used
                 if (AttackingMon.ability == ABILITY_NORMALIZE && movetype == TYPE_NORMAL) {
-                    basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_2);
+                    basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_3);
                     continue;
                 }
             }

@@ -158,6 +158,13 @@ int MoveCheckDamageNegatingAbilities(struct BattleStruct *sp, int attacker, int 
         }
     }
 
+    // custom Water Compaction: immune to Water moves, raises Defense and Sp. Def by 1
+    if (MoldBreakerAbilityCheck(sp, attacker, defender, ABILITY_WATER_COMPACTION) == TRUE) {
+        if ((movetype == TYPE_WATER) && (attacker != defender) && ((sp->server_status_flag & SERVER_STATUS_FLAG_x20) == 0)) {
+            scriptnum = BATTLE_SUBSCRIPT_HANDLE_WATER_COMPACTION;
+        }
+    }
+
     // TODO: Confirm location in-game
     // Handle Earth Eater
     if (MoldBreakerAbilityCheck(sp, attacker, defender, ABILITY_EARTH_EATER) == TRUE) {
@@ -658,6 +665,7 @@ BOOL IsMoveAffectedByKingsRock(struct BattleStruct *sp, u32 move)
         u32 effect = sp->moveTbl[move].effect;
         switch (effect) {
         case MOVE_EFFECT_FLINCH_BURN_HIT:
+        case MOVE_EFFECT_FLINCH_POISON_HIT:
         case MOVE_EFFECT_FLINCH_FREEZE_HIT:
         case MOVE_EFFECT_FLINCH_PARALYZE_HIT:
         case MOVE_EFFECT_HIT_TWICE_AND_FLINCH:

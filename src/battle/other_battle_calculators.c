@@ -1989,6 +1989,12 @@ int LONG_CALL GetTypeEffectiveness(struct BattleSystem *bw, struct BattleStruct 
     while (TypeEffectivenessTable[typeTableEntryNo][0] != TYPE_ENDTABLE) {
         // Foresight and Ring Target are treated as fake custom types near the bottom of the type effectiveness table.
         // If an entry with TYPE_RING_TARGET or TYPE_FORESIGHT is read and the target is under the correct conditions, the table will stop being read before it detects the relevant immunities.
+        // custom Normalize: Normal moves skip every resistance and immunity
+        if (TypeEffectivenessTable[typeTableEntryNo][0] == TYPE_NORMAL && move_type == TYPE_NORMAL
+            && GetBattlerAbility(sp, attack_client) == ABILITY_NORMALIZE) {
+            typeTableEntryNo++;
+            continue;
+        }
         if (TypeEffectivenessTable[typeTableEntryNo][0] == TYPE_RING_TARGET) {
             if (defender_item_held_effect == HOLD_EFFECT_LOSE_TYPE_IMMUNITIES) {
                 break;

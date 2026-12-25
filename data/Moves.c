@@ -8162,13 +8162,13 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Needle Arm",
         },
         .data = {
-            .effect = MOVE_EFFECT_FLINCH_HIT,
+            .effect = MOVE_EFFECT_FLINCH_POISON_HIT,
             .split = SPLIT_PHYSICAL,
-            .power = 60,
+            .power = 90,
             .type = TYPE_GRASS,
             .accuracy = 100,
             .pp = 15,
-            .effectChance = 30,
+            .effectChance = 50,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
@@ -8179,7 +8179,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_BASIC,
             .contestType = CONTEST_SMART,
         },
-        .description = "The user attacks by\\nwildly swinging its\\nthorny arms.\\nIt may also make the\\ntarget flinch.",
+        .description = "The user swings its\\nthorny arms at foes.\\nIt may also poison\\nthe target or make\\nit flinch.",
     },
 
     [MOVE_SLACK_OFF] = {

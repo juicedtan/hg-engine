@@ -198,7 +198,7 @@ const AbilityFlags UNUSED sAbilityFlags[] = {
     [ABILITY_STAMINA] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_WIMP_OUT] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_EMERGENCY_EXIT] = { .disabledByNeutralizingGas = TRUE },
-    [ABILITY_WATER_COMPACTION] = { .disabledByNeutralizingGas = TRUE },
+    [ABILITY_WATER_COMPACTION] = { .ignoredByMoldBreaker = TRUE, .disabledByNeutralizingGas = TRUE },
     [ABILITY_MERCILESS] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_SHIELDS_DOWN] = { .disabledByNeutralizingGas = TRUE, .failsTrace = TRUE, .failsSwap = TRUE, .failsSuppress = TRUE, .failsReceiver = TRUE, .failsEntrainment = TRUE, .failsRolePlay = TRUE },
     [ABILITY_STAKEOUT] = { .disabledByNeutralizingGas = TRUE },
