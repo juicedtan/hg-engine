@@ -38,6 +38,7 @@ enum EndTurnResolutionOrder {
     ENDTURN_NIGHTMARE,
     ENDTURN_CURSE,
     ENDTURN_TRAPPING_DAMAGE,
+    ENDTURN_SALT_CURE,
     ENDTURN_OCTOLOCK,
     ENDTURN_SYRUP_BOMB,
     ENDTURN_TAUNT_FADING,
@@ -891,6 +892,34 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                     }
                     sp->waza_work = sp->battlemon[battlerId].moveeffect.bindingMove;
                     sp->battlerIdTemp = battlerId;
+                    sp->next_server_seq_no = sp->server_seq_no;
+                    sp->server_seq_no = 22;
+                    ret = 1;
+                }
+
+                sp->scc_work++;
+                break;
+            }
+
+            if (sp->scc_work >= client_set_max) {
+                sp->scc_work = 0;
+                sp->fcc_seq_no++;
+            }
+            break;
+        }
+        case ENDTURN_SALT_CURE: { // custom
+            while (sp->scc_work < client_set_max) {
+                battlerId = sp->turnOrder[sp->scc_work];
+
+                if (sp->moveConditionsFlags[battlerId].saltCured
+                    && sp->battlemon[battlerId].hp != 0
+                    && (GetBattlerAbility(sp, battlerId) != ABILITY_MAGIC_GUARD)
+                    && (GetBattlerAbility(sp, battlerId) != ABILITY_WONDER_GUARD)
+                    && IsBattlerOnField(sp, battlerId)) {
+                    sp->battlerIdTemp = battlerId;
+                    sp->waza_work = MOVE_SALT_CURE;
+                    sp->hp_calc_work = BattleDamageDivide(sp->battlemon[battlerId].maxhp * -1, (HasType(sp, battlerId, TYPE_WATER) || HasType(sp, battlerId, TYPE_STEEL)) ? 4 : 8);
+                    LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_SALT_CURE_DAMAGE);
                     sp->next_server_seq_no = sp->server_seq_no;
                     sp->server_seq_no = 22;
                     ret = 1;
@@ -1813,6 +1842,26 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                                     sp->hp_calc_work = BattleDamageDivide(sp->battlemon[battlerId].maxhp, 8);
                                     sp->battlerIdTemp = battlerId;
                                     seq_no = BATTLE_SUBSCRIPT_ABILITY_HP_RESTORE_GRADUAL;
+                                    ret = TRUE;
+                                    break;
+                                }
+                            }
+                        }
+                        break;
+                    }
+                    case ABILITY_WISH_MAKER: { // custom: makes a free Wish on the 1st, 4th, 7th... turn out
+                        int turnsOut = sp->total_turn - sp->battlemon[battlerId].moveeffect.fakeOutCount;
+
+                        if (sp->battlemon[battlerId].hp && turnsOut >= 0 && (turnsOut % 3) == 0 && !sp->fcc.wish_count[battlerId]) {
+                            for (int slot = 0; slot < CLIENT_MAX * FUTURE_CONDITION_MAX; slot++) {
+                                if (sp->futureConditionQueue[slot].conditionType.futureConditionType == FUTURE_CONDITION_NONE) {
+                                    sp->futureConditionQueue[slot].conditionType.futureConditionType = FUTURE_CONDITION_WISH;
+                                    sp->futureConditionQueue[slot].defenderSlot = battlerId;
+                                    sp->fcc.wish_count[battlerId] = 1; // comes true at the end of the next turn, like the move
+                                    sp->fcc.wish_sel_mons[battlerId] = sp->sel_mons_no[battlerId];
+                                    sp->fcc.wish_heal_amount[battlerId] = sp->battlemon[battlerId].maxhp / 2;
+                                    sp->battlerIdTemp = battlerId;
+                                    seq_no = BATTLE_SUBSCRIPT_WISH_MAKER;
                                     ret = TRUE;
                                     break;
                                 }

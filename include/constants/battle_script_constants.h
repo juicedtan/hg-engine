@@ -548,6 +548,9 @@
 #define BATTLE_SUBSCRIPT_TIME_WARP_SKIP_CHARGE                  (539)
 #define BATTLE_SUBSCRIPT_HANDLE_WATER_COMPACTION                (540)
 #define BATTLE_SUBSCRIPT_POISON_OR_FLINCH                       (541)
+#define BATTLE_SUBSCRIPT_SALT_CURE_START                        (542)
+#define BATTLE_SUBSCRIPT_SALT_CURE_DAMAGE                       (543)
+#define BATTLE_SUBSCRIPT_WISH_MAKER                             (544)
 
 #define MAX_BASE_SUBSCRIPT_NUM 538
 
@@ -779,6 +782,7 @@
 #define MAX_BASE_SUBSCRIPT_PTR_NUM (218)
 
 #define MOVE_SUBSCRIPT_PTR_POISON_OR_FLINCH (219)
+#define MOVE_SUBSCRIPT_PTR_SALT_CURE        (220)
 
 // define your custom subscripts below like this
 // #define MOVE_SUBSCRIPT_PTR_CUSTOM_1 (MAX_BASE_SUBSCRIPT_PTR_NUM + 1)

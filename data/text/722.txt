@@ -321,3 +321,5 @@ Halves the damage from\ncontact moves.
 Restores HP each turn\nif a foe is poisoned.
 Using sound moves\nraises a random stat.
 Skips charging turns and\nstretches field effects.
+Boosts Dragon and\nPsychic moves. Floats.
+Wishes every 3 turns.\nSwitching cures status.

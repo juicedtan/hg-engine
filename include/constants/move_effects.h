@@ -419,6 +419,7 @@
 #define MAX_BASE_MOVE_EFFECT_NUM 411
 
 #define MOVE_EFFECT_FLINCH_POISON_HIT 412
+#define MOVE_EFFECT_SALT_CURE         413
 
 // define your custom move effects below like this
 // #define MOVE_EFFECT_CUSTOM_1 (MAX_BASE_MOVE_EFFECT_NUM + 1)

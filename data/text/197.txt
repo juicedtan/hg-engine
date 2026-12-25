@@ -1826,3 +1826,6 @@ The effects of Water Sport have faded.
 The Sticky Barb attached itself\nto {STRVAR_1 1, 0, 0}!
 The Sticky Barb attached itself\nto the wild {STRVAR_1 1, 0, 0}!
 The Sticky Barb attached itself\nto the opposing {STRVAR_1 1, 0, 0}!
+{STRVAR_1 1, 0, 0} is being\nsalt cured!
+The wild {STRVAR_1 1, 0, 0} is being\nsalt cured!
+The opposing {STRVAR_1 1, 0, 0} is being\nsalt cured!

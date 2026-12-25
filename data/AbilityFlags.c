@@ -326,4 +326,6 @@ const AbilityFlags UNUSED sAbilityFlags[] = {
     [ABILITY_VENOM_FEAST] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_RESONANCE] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_TIME_WARP] = { .disabledByNeutralizingGas = TRUE },
+    [ABILITY_SOUL_LINKED] = { .ignoredByMoldBreaker = TRUE, .disabledByNeutralizingGas = TRUE },
+    [ABILITY_WISH_MAKER] = { .disabledByNeutralizingGas = TRUE },
 };

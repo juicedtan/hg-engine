@@ -1229,6 +1229,7 @@ void LONG_CALL ClearBattleMonFlags(struct BattleStruct *sp, int client)
     sp->binding_turns[client] = 0;
     sp->moveConditionsFlags[client].octolockFlags.isActive = 0;
     sp->moveConditionsFlags[client].syrupBombFlags.turns = 0;
+    sp->moveConditionsFlags[client].saltCured = 0;
     sp->moveConditionsFlags[client].swappedSpeed = 0;
     sp->protectSuccessTurns[client] = 0;
     sp->paradoxBoostedStat[client] = 0;

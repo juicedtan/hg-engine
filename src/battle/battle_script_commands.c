@@ -1162,6 +1162,7 @@ BOOL btl_scr_cmd_24_jumptocurmoveeffectscript(void *bw UNUSED, struct BattleStru
         case MOVE_EFFECT_BLEAKWIND_STORM:
         case MOVE_EFFECT_WILDBOLT_STORM:
         case MOVE_EFFECT_SYRUP_BOMB:
+        case MOVE_EFFECT_SALT_CURE:
             effect = MOVE_EFFECT_HIT;
             sheer_force_active = TRUE;
             break;
@@ -2122,6 +2123,7 @@ BOOL BtlCmd_TryRestoreStatusOnSwitch(struct BattleSystem *bw, struct BattleStruc
         // can be suppressed
         int battlerAbility = GetBattlerAbility(sp, client_no);
         if ((battlerAbility != ABILITY_NATURAL_CURE)
+            && (battlerAbility != ABILITY_WISH_MAKER)
             && (CheckStatusRecoverFromAbilityOnSwitchWrapper(sp, battlerAbility, condition) == FALSE)) {
             IncrementBattleScriptPtr(sp, address);
         }
@@ -2314,6 +2316,7 @@ BOOL LONG_CALL IsClientGrounded(struct BattleStruct *sp, u32 client_no)
 
     if ((sp->battlemon[client_no].ability != ABILITY_LEVITATE
             && sp->battlemon[client_no].ability != ABILITY_EELEVATE
+            && sp->battlemon[client_no].ability != ABILITY_SOUL_LINKED
             && holdeffect != HOLD_EFFECT_UNGROUND_DESTROYED_ON_HIT // not holding Air Balloon
             && (sp->battlemon[client_no].moveeffect.magnetRiseTurns) == 0 && !HasType(sp, client_no, TYPE_FLYING))
         || (holdeffect == HOLD_EFFECT_SPEED_DOWN_GROUNDED // holding Iron Ball
@@ -2342,8 +2345,9 @@ BOOL LONG_CALL MoldBreakerIsClientGrounded(struct BattleStruct *sp, u32 attacker
 
     BOOL hasLevitate = attacker == defender ? GetBattlerAbility(sp, defender) == ABILITY_LEVITATE : MoldBreakerAbilityCheck(sp, attacker, defender, ABILITY_LEVITATE);
     BOOL hasEelevate = attacker == defender ? GetBattlerAbility(sp, defender) == ABILITY_EELEVATE : MoldBreakerAbilityCheck(sp, attacker, defender, ABILITY_EELEVATE);
+    BOOL hasSoulLinked = attacker == defender ? GetBattlerAbility(sp, defender) == ABILITY_SOUL_LINKED : MoldBreakerAbilityCheck(sp, attacker, defender, ABILITY_SOUL_LINKED);
 
-    if ((!hasLevitate && !hasEelevate && holdeffect != HOLD_EFFECT_UNGROUND_DESTROYED_ON_HIT // not holding Air Balloon
+    if ((!hasLevitate && !hasEelevate && !hasSoulLinked && holdeffect != HOLD_EFFECT_UNGROUND_DESTROYED_ON_HIT // not holding Air Balloon
             && (sp->battlemon[defender].moveeffect.magnetRiseTurns) == 0 && !HasType(sp, defender, TYPE_FLYING))
         || (holdeffect == HOLD_EFFECT_SPEED_DOWN_GROUNDED // holding Iron Ball
             || (sp->battlemon[defender].effect_of_moves & MOVE_EFFECT_FLAG_INGRAIN) // is Ingrained
@@ -5122,6 +5126,9 @@ BOOL btl_scr_cmd_115_setMoveConditionFlag(void *bsys, struct BattleStruct *ctx)
     case MOVE_FICKLE_BEAM:
         ctx->moveConditionsFlags[client_no].fickleBeamBoosted = TRUE;
         break;
+    case MOVE_SALT_CURE:
+        ctx->moveConditionsFlags[client_no].saltCured = TRUE;
+        break;
     case MOVE_OCTOLOCK:
         ctx->moveConditionsFlags[client_no].octolockFlags.isActive = TRUE;
         ctx->moveConditionsFlags[client_no].octolockFlags.sourceBattler = ctx->attack_client;
@@ -5970,6 +5977,11 @@ BOOL btl_scr_cmd_12A_GoToIfMoveConditionFlagSet(void *bsys, struct BattleStruct 
     int isOn = read_battle_script_param(ctx);
 
     switch (move) {
+    case MOVE_SALT_CURE:
+        if (ctx->moveConditionsFlags[client_no].saltCured) {
+            IncrementBattleScriptPtr(ctx, isOn);
+        }
+        break;
     case MOVE_MIND_BLOWN:
     case MOVE_STEEL_BEAM:
         if (ctx->moveConditionsFlags[client_no].mindBlownOrSteelBeam) {

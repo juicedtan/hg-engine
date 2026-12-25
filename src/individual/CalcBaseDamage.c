@@ -1176,6 +1176,11 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
                 attackModifier = QMul_RoundUp(attackModifier, UQ412__1_5);
             }
 
+            // custom Soul Linked: 1.3x Dragon and Psychic
+            if (AttackingMon.ability == ABILITY_SOUL_LINKED && (movetype == TYPE_DRAGON || movetype == TYPE_PSYCHIC)) {
+                attackModifier = QMul_RoundUp(attackModifier, UQ412__1_3);
+            }
+
             // handle Transistor
             // TODO: confirm location
             if (AttackingMon.ability == ABILITY_TRANSISTOR && (movetype == TYPE_ELECTRIC)) {

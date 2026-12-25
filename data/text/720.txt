@@ -321,3 +321,5 @@ Aura Guard
 Venom Feast
 Resonance
 Time Warp
+Soul Linked
+Wish Maker

@@ -797,7 +797,8 @@ typedef struct MoveConditionsFlags {
 
     u8 usedRagePowder : 1;
     u8 fickleBeamBoosted : 1;
-    u8 padding : 6;
+    u8 saltCured : 1; // custom: hurt by Salt Cure every turn until it switches out
+    u8 padding : 5;
 
     OctolockFlags octolockFlags;
     SyrupBombFlags syrupBombFlags;
