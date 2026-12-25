@@ -21423,9 +21423,9 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .split = SPLIT_SPECIAL,
             .power = 90,
             .type = TYPE_FAIRY,
-            .accuracy = 95,
+            .accuracy = 100,
             .pp = 10,
-            .effectChance = 20,
+            .effectChance = 30,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
