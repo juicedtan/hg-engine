@@ -5140,9 +5140,9 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_LOWER_ACCURACY_HIT,
             .split = SPLIT_SPECIAL,
-            .power = 65,
+            .power = 75,
             .type = TYPE_WATER,
-            .accuracy = 85,
+            .accuracy = 95,
             .pp = 10,
             .effectChance = 50,
         },
