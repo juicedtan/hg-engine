@@ -1869,6 +1869,19 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                         }
                         break;
                     }
+                    case ABILITY_TRUANT: { // custom: heals 1/8 max HP at the end of a turn it loafs around
+                        if (CheckTruant(sp, battlerId)
+                            && sp->battlemon[battlerId].moveeffect.fakeOutCount != (sp->total_turn + 1) // not on the turn it switches in
+                            && sp->battlemon[battlerId].hp
+                            && sp->battlemon[battlerId].hp < (s32)sp->battlemon[battlerId].maxhp
+                            && !sp->battlemon[battlerId].moveeffect.healBlockTurns) {
+                            sp->hp_calc_work = BattleDamageDivide(sp->battlemon[battlerId].maxhp, 8);
+                            sp->battlerIdTemp = battlerId;
+                            seq_no = BATTLE_SUBSCRIPT_ABILITY_HP_RESTORE_GRADUAL;
+                            ret = TRUE;
+                        }
+                        break;
+                    }
                     case ABILITY_BAD_DREAMS: {
                         while (sp->updateMonConditionData < client_set_max) {
                             if (sp->updateMonConditionData != battlerId && sp->updateMonConditionData != BATTLER_ALLY(battlerId) && (sp->battlemon[sp->updateMonConditionData].condition & STATUS_SLEEP) && GetBattlerAbility(sp, sp->updateMonConditionData) != ABILITY_MAGIC_GUARD && GetBattlerAbility(sp, sp->updateMonConditionData) != ABILITY_WONDER_GUARD && sp->battlemon[sp->updateMonConditionData].hp != 0) {

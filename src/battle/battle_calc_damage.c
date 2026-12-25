@@ -787,7 +787,7 @@ void CalcDamageOverall(void *bw, struct BattleStruct *sp)
         }
 
         // custom: Truant takes 20% less damage on the turn it loafs around
-        if ((sp->rawSpeedNonRNGClientOrder[i] == defender) && CheckTruant(sp, defender)) {
+        if ((sp->rawSpeedNonRNGClientOrder[i] == defender) && CheckTruant(sp, defender) && sp->battlemon[defender].moveeffect.fakeOutCount != (sp->total_turn + 1)) {
             finalModifier = QMul_RoundUp(finalModifier, UQ412__0_8);
         }
 

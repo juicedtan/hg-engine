@@ -52,7 +52,7 @@ Enables sure getaway\nfrom wild Pokémon.
 Boosts accuracy and\nstops it being lowered.
 Prevents the Attack\nstat from being lowered.
 The Pokémon may\npick up items.
-Loafs every other turn,\ntaking 20% less damage.
+Loafs every other turn,\nhealing and guarding.
 Boosts the Attack stat,\nbut lowers accuracy.
 Contact with the Pokémon\nmay cause infatuation.
 Ups Sp. Atk if another\nPokémon has Minus.
