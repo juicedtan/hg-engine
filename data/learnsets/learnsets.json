@@ -124512,58 +124512,20 @@
   },
   "SPECIES_JANGMO_O": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_TACKLE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_LEER"
-      },
-      {
-        "Level": 4,
-        "Move": "MOVE_PROTECT"
-      },
-      {
-        "Level": 8,
-        "Move": "MOVE_DRAGON_TAIL"
-      },
-      {
-        "Level": 12,
-        "Move": "MOVE_SCARY_FACE"
-      },
-      {
-        "Level": 16,
-        "Move": "MOVE_HEADBUTT"
-      },
-      {
-        "Level": 20,
-        "Move": "MOVE_WORK_UP"
-      },
-      {
-        "Level": 24,
-        "Move": "MOVE_SCREECH"
-      },
-      {
-        "Level": 28,
-        "Move": "MOVE_IRON_DEFENSE"
-      },
-      {
-        "Level": 32,
-        "Move": "MOVE_DRAGON_CLAW"
-      },
-      {
-        "Level": 36,
-        "Move": "MOVE_NOBLE_ROAR"
-      },
-      {
-        "Level": 40,
-        "Move": "MOVE_DRAGON_DANCE"
-      },
-      {
-        "Level": 44,
-        "Move": "MOVE_OUTRAGE"
-      }
+      { "Level": 1, "Move": "MOVE_TACKLE" },
+      { "Level": 1, "Move": "MOVE_LEER" },
+      { "Level": 4, "Move": "MOVE_PROTECT" },
+      { "Level": 8, "Move": "MOVE_DRAGON_TAIL" },
+      { "Level": 12, "Move": "MOVE_SCARY_FACE" },
+      { "Level": 16, "Move": "MOVE_HEADBUTT" },
+      { "Level": 20, "Move": "MOVE_WORK_UP" },
+      { "Level": 24, "Move": "MOVE_SCREECH" },
+      { "Level": 28, "Move": "MOVE_IRON_DEFENSE" },
+      { "Level": 32, "Move": "MOVE_DRAGON_CLAW" },
+      { "Level": 36, "Move": "MOVE_NOBLE_ROAR" },
+      { "Level": 36, "Move": "MOVE_TEMPEST_TAIL" },
+      { "Level": 40, "Move": "MOVE_DRAGON_DANCE" },
+      { "Level": 44, "Move": "MOVE_OUTRAGE" }
     ],
     "MachineMoves": [
       "MOVE_AERIAL_ACE",
@@ -124646,62 +124608,22 @@
   },
   "SPECIES_HAKAMO_O": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_TACKLE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_LEER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_PROTECT"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_DRAGON_TAIL"
-      },
-      {
-        "Level": 12,
-        "Move": "MOVE_SCARY_FACE"
-      },
-      {
-        "Level": 16,
-        "Move": "MOVE_HEADBUTT"
-      },
-      {
-        "Level": 20,
-        "Move": "MOVE_WORK_UP"
-      },
-      {
-        "Level": 24,
-        "Move": "MOVE_SCREECH"
-      },
-      {
-        "Level": 28,
-        "Move": "MOVE_IRON_DEFENSE"
-      },
-      {
-        "Level": 32,
-        "Move": "MOVE_DRAGON_CLAW"
-      },
-      {
-        "Level": 38,
-        "Move": "MOVE_NOBLE_ROAR"
-      },
-      {
-        "Level": 44,
-        "Move": "MOVE_DRAGON_DANCE"
-      },
-      {
-        "Level": 50,
-        "Move": "MOVE_OUTRAGE"
-      },
-      {
-        "Level": 56,
-        "Move": "MOVE_CLOSE_COMBAT"
-      }
+      { "Level": 1, "Move": "MOVE_TACKLE" },
+      { "Level": 1, "Move": "MOVE_LEER" },
+      { "Level": 1, "Move": "MOVE_PROTECT" },
+      { "Level": 1, "Move": "MOVE_DRAGON_TAIL" },
+      { "Level": 12, "Move": "MOVE_SCARY_FACE" },
+      { "Level": 16, "Move": "MOVE_HEADBUTT" },
+      { "Level": 20, "Move": "MOVE_WORK_UP" },
+      { "Level": 24, "Move": "MOVE_SCREECH" },
+      { "Level": 28, "Move": "MOVE_IRON_DEFENSE" },
+      { "Level": 32, "Move": "MOVE_DRAGON_CLAW" },
+      { "Level": 36, "Move": "MOVE_TEMPEST_TAIL" },
+      { "Level": 38, "Move": "MOVE_NOBLE_ROAR" },
+      { "Level": 44, "Move": "MOVE_DRAGON_DANCE" },
+      { "Level": 45, "Move": "MOVE_WAR_CRY" },
+      { "Level": 50, "Move": "MOVE_OUTRAGE" },
+      { "Level": 56, "Move": "MOVE_CLOSE_COMBAT" }
     ],
     "MachineMoves": [
       "MOVE_AERIAL_ACE",
@@ -124798,74 +124720,25 @@
   },
   "SPECIES_KOMMO_O": {
     "LevelMoves": [
-      {
-        "Level": 0,
-        "Move": "MOVE_CLANGING_SCALES"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_TACKLE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_LEER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_PROTECT"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_DRAGON_TAIL"
-      },
-      {
-        "Level": 12,
-        "Move": "MOVE_SCARY_FACE"
-      },
-      {
-        "Level": 16,
-        "Move": "MOVE_HEADBUTT"
-      },
-      {
-        "Level": 20,
-        "Move": "MOVE_WORK_UP"
-      },
-      {
-        "Level": 24,
-        "Move": "MOVE_SCREECH"
-      },
-      {
-        "Level": 28,
-        "Move": "MOVE_IRON_DEFENSE"
-      },
-      {
-        "Level": 32,
-        "Move": "MOVE_DRAGON_CLAW"
-      },
-      {
-        "Level": 38,
-        "Move": "MOVE_NOBLE_ROAR"
-      },
-      {
-        "Level": 44,
-        "Move": "MOVE_DRAGON_DANCE"
-      },
-      {
-        "Level": 52,
-        "Move": "MOVE_OUTRAGE"
-      },
-      {
-        "Level": 60,
-        "Move": "MOVE_CLOSE_COMBAT"
-      },
-      {
-        "Level": 68,
-        "Move": "MOVE_CLANGOROUS_SOUL"
-      },
-      {
-        "Level": 76,
-        "Move": "MOVE_BOOMBURST"
-      }
+      { "Level": 0, "Move": "MOVE_CLANGING_SCALES" },
+      { "Level": 1, "Move": "MOVE_TACKLE" },
+      { "Level": 1, "Move": "MOVE_LEER" },
+      { "Level": 1, "Move": "MOVE_PROTECT" },
+      { "Level": 1, "Move": "MOVE_DRAGON_TAIL" },
+      { "Level": 12, "Move": "MOVE_SCARY_FACE" },
+      { "Level": 16, "Move": "MOVE_HEADBUTT" },
+      { "Level": 20, "Move": "MOVE_WORK_UP" },
+      { "Level": 24, "Move": "MOVE_SCREECH" },
+      { "Level": 28, "Move": "MOVE_IRON_DEFENSE" },
+      { "Level": 32, "Move": "MOVE_DRAGON_CLAW" },
+      { "Level": 36, "Move": "MOVE_TEMPEST_TAIL" },
+      { "Level": 38, "Move": "MOVE_NOBLE_ROAR" },
+      { "Level": 44, "Move": "MOVE_DRAGON_DANCE" },
+      { "Level": 45, "Move": "MOVE_WAR_CRY" },
+      { "Level": 52, "Move": "MOVE_OUTRAGE" },
+      { "Level": 60, "Move": "MOVE_CLOSE_COMBAT" },
+      { "Level": 68, "Move": "MOVE_CLANGOROUS_SOUL" },
+      { "Level": 76, "Move": "MOVE_BOOMBURST" }
     ],
     "MachineMoves": [
       "MOVE_AERIAL_ACE",

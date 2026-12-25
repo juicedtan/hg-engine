@@ -1295,7 +1295,8 @@ u16 SoundBasedMoveList[] = {
     MOVE_SPARKLING_ARIA,
     MOVE_SUPERSONIC,
     MOVE_TORCH_SONG,
-    MOVE_UPROAR
+    MOVE_UPROAR,
+    MOVE_WAR_CRY
 };
 
 /**

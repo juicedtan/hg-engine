@@ -148,7 +148,7 @@ a {COLOR 255}piece of Lunalium Z{COLOR 0}
 a {COLOR 255}piece of Ultranecrozium Z{COLOR 0}
 a {COLOR 255}piece of Mimikium Z{COLOR 0}
 a {COLOR 255}piece of Lycanium Z{COLOR 0}
-a {COLOR 255}piece of Kommonium Z{COLOR 0}
+a {COLOR 255}Kommonite{COLOR 0}
 a {COLOR 255}piece of Solganium Z{COLOR 0}
 a {COLOR 255}piece of Lunalium Z{COLOR 0}
 a {COLOR 255}piece of Ultranecrozium Z{COLOR 0}

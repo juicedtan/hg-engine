@@ -148,7 +148,7 @@ a {COLOR 255}Lunalium Z{COLOR 0}
 an {COLOR 255}Ultranecrozium Z{COLOR 0}
 a {COLOR 255}Mimikium Z{COLOR 0}
 a {COLOR 255}Lycanium Z{COLOR 0}
-a {COLOR 255}Kommonium Z{COLOR 0}
+a {COLOR 255}Kommonite{COLOR 0}
 a {COLOR 255}Solganium Z{COLOR 0}
 a {COLOR 255}Lunalium Z{COLOR 0}
 an {COLOR 255}Ultranecrozium Z{COLOR 0}

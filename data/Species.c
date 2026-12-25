@@ -47455,7 +47455,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
             },
             .wildHeldItems = {
                 .common = ITEM_NONE,
-                .rare = ITEM_RAZOR_CLAW,
+                .rare = ITEM_KOMMONIUM_Z_ITEM,
             },
             .genderRatio = 127,
             .hatchCycles = 40,
@@ -65847,11 +65847,11 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         .speciesData = {
             .baseStats = {
                 .hp = 75,
-                .attack = 110,
+                .attack = 140,
                 .defense = 125,
-                .spAttack = 100,
-                .spDefense = 105,
-                .speed = 85,
+                .spAttack = 130,
+                .spDefense = 130,
+                .speed = 100,
             },
             .types = { TYPE_DRAGON, TYPE_FIGHTING },
             .catchRate = 45,
@@ -65873,7 +65873,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
             .baseFriendship = 50,
             .expRate = GROWTH_SLOW,
             .eggGroups = { EGG_GROUP_DRAGON, EGG_GROUP_DRAGON },
-            .abilities = { ABILITY_OVERCOAT, ABILITY_NONE },
+            .abilities = { ABILITY_RESONANCE, ABILITY_RESONANCE },
             .safariFleeRate = 0,
             .bodyColor = BODY_COLOR_GRAY,
             .flipSprite = 0,

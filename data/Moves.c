@@ -24999,6 +24999,32 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         },
         .description = "The user lashes out\\nwith a storm-charged\\ntail. It may also\\nleave the target\\nparalyzed.",
     },
+    [MOVE_WAR_CRY] = {
+        .names = {
+            .name = "War Cry",
+            .capsName = "WAR CRY",
+            .fullName = "War Cry",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_HIT,
+            .split = SPLIT_PHYSICAL,
+            .power = 80,
+            .type = TYPE_FIGHTING,
+            .accuracy = 100,
+            .pp = 10,
+            .effectChance = 0,
+        },
+        .battle = {
+            .target = RANGE_SINGLE_TARGET,
+            .priority = 0,
+            .flags = FLAG_MIRROR_MOVE | FLAG_PROTECT,
+        },
+        .contest = {
+            .appeal = 0,
+            .contestType = CONTEST_COOL,
+        },
+        .description = "The user roars with\\nfighting spirit. It\\nuses the higher of\\nits Attack or\\nSp. Atk.",
+    },
     [NUM_OF_MOVES] = {
         .names = {
             .name = "",

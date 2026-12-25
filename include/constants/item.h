@@ -2709,7 +2709,7 @@
 #define IS_ITEM_MAIL(item) ((item >= ITEM_GRASS_MAIL && item <= ITEM_BRICK_MAIL))
 
 #define IS_ITEM_MEGA_STONE(item) \
-    (item >= ITEM_GENGARITE && item <= ITEM_LATIOSITE) || (item >= ITEM_SWAMPERTITE && item <= ITEM_DIANCITE) || (item >= ITEM_CAMERUPTITE && item <= ITEM_BEEDRILLITE) || (item >= ITEM_CLEFABLITE && item <= ITEM_FALINKSITE) || (item >= ITEM_RAICHUNITE_X && item <= ITEM_GLIMMORANITE)
+    (item >= ITEM_GENGARITE && item <= ITEM_LATIOSITE) || (item >= ITEM_SWAMPERTITE && item <= ITEM_DIANCITE) || (item >= ITEM_CAMERUPTITE && item <= ITEM_BEEDRILLITE) || (item >= ITEM_CLEFABLITE && item <= ITEM_FALINKSITE) || (item >= ITEM_RAICHUNITE_X && item <= ITEM_GLIMMORANITE) || (item == ITEM_KOMMONIUM_Z_ITEM)
 
 #define IS_ITEM_Z_CRYSTAL(item) ((item >= ITEM_NORMALIUM_Z_HELD && item <= ITEM_PIKANIUM_Z_HELD) || (item >= ITEM_DECIDIUM_Z_HELD && item <= ITEM_MEWNIUM_Z_HELD) || (item == ITEM_PIKASHUNIUM_Z_HELD) || (item >= ITEM_MIMIKIUM_Z_ITEM && item <= ITEM_ULTRANECROZIUM_Z_ITEM))
 

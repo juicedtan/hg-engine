@@ -393,7 +393,7 @@ const u16 UNUSED PokeFormDataTbl[][32] =
         SPECIES_TOGEDEMARU_LARGE,
     },
     [SPECIES_KOMMO_O] = {
-        SPECIES_KOMMO_O_LARGE,
+        NEEDS_REVERSION | SPECIES_KOMMO_O_LARGE, // used as Mega Kommo-o
     },
 
     /**galarian forms**/

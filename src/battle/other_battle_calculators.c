@@ -2608,6 +2608,7 @@ void LONG_CALL getEquivalentAttackAndDefense(struct BattleStruct *sp, u16 attack
         *equivalentDefense = rawPhysicalDefense;
         break;
     case MOVE_PHOTON_GEYSER:
+    case MOVE_WAR_CRY:
         if (tempPhysicalAttack > tempSpecialAttack) {
             *movesplit = SPLIT_PHYSICAL;
             *equivalentAttack = rawPhysicalAttack;

@@ -324,4 +324,5 @@ const AbilityFlags UNUSED sAbilityFlags[] = {
     [ABILITY_SPICY_SPRAY] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_AURA_GUARD] = { .ignoredByMoldBreaker = TRUE, .disabledByNeutralizingGas = TRUE },
     [ABILITY_VENOM_FEAST] = { .disabledByNeutralizingGas = TRUE },
+    [ABILITY_RESONANCE] = { .disabledByNeutralizingGas = TRUE },
 };

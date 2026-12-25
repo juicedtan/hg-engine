@@ -1588,6 +1588,37 @@ int LONG_CALL Activate_Moxie_BeastBoost_Others(void *bsys, struct BattleStruct *
             }
         }
         break;
+    case ABILITY_RESONANCE: // custom: using a sound move raises one random stat (never accuracy or evasion)
+        if (ctx->oneTurnFlag[ctx->attack_client].numberOfKOs) { // already done for this move
+            ctx->oneTurnFlag[ctx->attack_client].numberOfKOs = 0;
+        } else if (IsMoveSoundBased(ctx->current_move_index)
+            && !ctx->futureSightHitTurn
+            && ctx->battlemon[ctx->attack_client].hp
+            && (ctx->waza_status_flag & WAZA_STATUS_FLAG_NO_OUT) == 0) {
+            u8 options[5]; // Attack, Defense, Speed, Sp. Atk, Sp. Def
+            u8 count = 0;
+
+            for (u8 i = 0; i < 5; i++) {
+                if (ctx->battlemon[ctx->attack_client].states[STAT_ATTACK + i] < 12) { // skip maxed stats
+                    options[count++] = i;
+                }
+            }
+
+            if (count) {
+                u8 stat = options[BattleRand(bsys) % count];
+
+                ctx->oneTurnFlag[ctx->attack_client].numberOfKOs = 1;
+                ctx->addeffect_param = MOVE_SUBSCRIPT_PTR_ATTACK_UP_1_STAGE + stat;
+                ctx->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
+                ctx->state_client = ctx->attack_client;
+                ctx->battlerIdTemp = ctx->attack_client;
+                LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_HANDLE_ABILITY_STAT_CHANGE);
+                ctx->next_server_seq_no = ctx->server_seq_no;
+                ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+                return TRUE;
+            }
+        }
+        break;
     case ABILITY_BATTLE_BOND:
         break;
     default:

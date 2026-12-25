@@ -148,7 +148,7 @@
 {COLOR 255}pieces of Ultranecrozium Z{COLOR 0}
 {COLOR 255}pieces of Mimikium Z{COLOR 0}
 {COLOR 255}pieces of Lycanium Z{COLOR 0}
-{COLOR 255}pieces of Kommonium Z{COLOR 0}
+{COLOR 255}Kommonites{COLOR 0}
 {COLOR 255}pieces of Solganium Z{COLOR 0}
 {COLOR 255}pieces of Lunalium Z{COLOR 0}
 {COLOR 255}pieces of Ultranecrozium Z{COLOR 0}
