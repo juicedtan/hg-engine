@@ -1711,9 +1711,9 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_RECHARGE_AFTER,
             .split = SPLIT_SPECIAL,
-            .power = 150,
+            .power = 160,
             .type = TYPE_NORMAL,
-            .accuracy = 90,
+            .accuracy = 100,
             .pp = 5,
             .effectChance = 0,
         },
@@ -11242,9 +11242,9 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_RECHARGE_AFTER,
             .split = SPLIT_PHYSICAL,
-            .power = 150,
+            .power = 160,
             .type = TYPE_NORMAL,
-            .accuracy = 90,
+            .accuracy = 100,
             .pp = 5,
             .effectChance = 0,
         },
