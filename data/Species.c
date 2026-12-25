@@ -12387,7 +12387,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
                 .spDefense = 75,
                 .speed = 55,
             },
-            .types = { TYPE_NORMAL, TYPE_NORMAL },
+            .types = { TYPE_NORMAL, TYPE_GROUND },
             .catchRate = 60,
             .baseExpRewardPadding = 0,
             .evYields = {
@@ -12494,12 +12494,12 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 60,
+                .hp = 90,
                 .attack = 50,
                 .defense = 120,
-                .spAttack = 90,
+                .spAttack = 105,
                 .spDefense = 80,
-                .speed = 30,
+                .speed = 45,
             },
             .types = { TYPE_FIRE, TYPE_ROCK },
             .catchRate = 75,

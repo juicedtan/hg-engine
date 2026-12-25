@@ -25025,6 +25025,32 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         },
         .description = "The user roars with\\nfighting spirit. It\\nuses the higher of\\nits Attack or\\nSp. Atk.",
     },
+    [MOVE_STONE_CANNON] = {
+        .names = {
+            .name = "Stone Cannon",
+            .capsName = "STONE CANNON",
+            .fullName = "Stone Cannon",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_BURN_HIT,
+            .split = SPLIT_SPECIAL,
+            .power = 80,
+            .type = TYPE_ROCK,
+            .accuracy = 95,
+            .pp = 15,
+            .effectChance = 30,
+        },
+        .battle = {
+            .target = RANGE_SINGLE_TARGET,
+            .priority = 0,
+            .flags = FLAG_MIRROR_MOVE | FLAG_PROTECT,
+        },
+        .contest = {
+            .appeal = 0,
+            .contestType = CONTEST_COOL,
+        },
+        .description = "A stone spun so fast\\nit catches fire is\\nshot at the foe. It\\nmay leave the target\\nwith a burn.",
+    },
     [NUM_OF_MOVES] = {
         .names = {
             .name = "",
