@@ -1588,6 +1588,71 @@ int LONG_CALL Activate_Moxie_BeastBoost_Others(void *bsys, struct BattleStruct *
             }
         }
         break;
+    case ABILITY_TIME_WARP: { // custom: effects that last 5 turns last 8 when this Pokemon sets them
+        struct side_condition_work *side = &ctx->scw[IsClientEnemy(bsys, ctx->attack_client)];
+
+        if (ctx->waza_status_flag & WAZA_STATUS_FLAG_NO_OUT) {
+            break;
+        }
+        // the side counters only hold 0-7, so 0 counts down as 8 turns (Light Clay works the same way)
+        switch (ctx->current_move_index) {
+        case MOVE_REFLECT:
+            if (side->reflectCount == 5) {
+                side->reflectCount = 0;
+            }
+            break;
+        case MOVE_LIGHT_SCREEN:
+            if (side->lightScreenCount == 5) {
+                side->lightScreenCount = 0;
+            }
+            break;
+        case MOVE_AURORA_VEIL:
+            if (side->auroraVeilCount == 5) {
+                side->auroraVeilCount = 0;
+            }
+            break;
+        case MOVE_SAFEGUARD:
+            if (side->safeguardCount == 5) {
+                side->safeguardCount = 0;
+            }
+            break;
+        case MOVE_MIST:
+            if (side->mistCount == 5) {
+                side->mistCount = 0;
+            }
+            break;
+        case MOVE_TRICK_ROOM: // 7 turns, plus 1 more from the spare bit
+            if ((ctx->field_condition & FIELD_CONDITION_TRICK_ROOM) == FIELD_CONDITION_TRICK_ROOM_INIT) {
+                ctx->field_condition |= FIELD_CONDITION_TRICK_ROOM | FIELD_CONDITION_UNUSED_x80000;
+            }
+            break;
+        case MOVE_MAGIC_ROOM:
+            if (ctx->magicRoomCounter == 5) {
+                ctx->magicRoomCounter = 8;
+            }
+            break;
+        case MOVE_RAIN_DANCE:
+        case MOVE_SUNNY_DAY:
+        case MOVE_SANDSTORM:
+        case MOVE_HAIL:
+        case MOVE_SNOWSCAPE:
+            if (ctx->fcc.weather_count == 5) {
+                ctx->fcc.weather_count = 8;
+            }
+            break;
+        case MOVE_GRASSY_TERRAIN:
+        case MOVE_PSYCHIC_TERRAIN:
+        case MOVE_ELECTRIC_TERRAIN:
+        case MOVE_MISTY_TERRAIN:
+            if (ctx->terrainOverlay.numberOfTurnsLeft == 5) {
+                ctx->terrainOverlay.numberOfTurnsLeft = 8;
+            }
+            break;
+        default:
+            break;
+        }
+        break;
+    }
     case ABILITY_RESONANCE: // custom: using a sound move raises one random stat (never accuracy or evasion)
         if (ctx->oneTurnFlag[ctx->attack_client].numberOfKOs) { // already done for this move
             ctx->oneTurnFlag[ctx->attack_client].numberOfKOs = 0;

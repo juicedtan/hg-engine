@@ -1815,7 +1815,7 @@ BOOL BattlerController_DecrementPP(struct BattleSystem *bsys, struct BattleStruc
     }
 
     if (CheckMoveIsChargeMove(ctx, ctx->current_move_index)) {
-        if (((HeldItemHoldEffectGet(ctx, ctx->attack_client) == HOLD_EFFECT_CHARGE_SKIP) && ctx->current_move_index != MOVE_BIDE) || (ctx->battlemon[ctx->attack_client].condition2 & STATUS2_LOCKED_INTO_MOVE)) {
+        if (((HeldItemHoldEffectGet(ctx, ctx->attack_client) == HOLD_EFFECT_CHARGE_SKIP || GetBattlerAbility(ctx, ctx->attack_client) == ABILITY_TIME_WARP) && ctx->current_move_index != MOVE_BIDE) || (ctx->battlemon[ctx->attack_client].condition2 & STATUS2_LOCKED_INTO_MOVE)) {
             ctx->oneTurnFlag[ctx->attack_client].pp_dec_flag = 0;
         } else {
             needToDecrementPP = FALSE;
@@ -2414,7 +2414,7 @@ BOOL BattleController_CheckChargeMoves(struct BattleSystem *bsys, struct BattleS
         }
     }
     if (needToRunScript) {
-        if (continueMoveExecution || HeldItemHoldEffectGet(ctx, ctx->attack_client) == HOLD_EFFECT_CHARGE_SKIP) {
+        if (continueMoveExecution || HeldItemHoldEffectGet(ctx, ctx->attack_client) == HOLD_EFFECT_CHARGE_SKIP || GetBattlerAbility(ctx, ctx->attack_client) == ABILITY_TIME_WARP) {
             ctx->next_server_seq_no = ctx->server_seq_no;
         } else {
             ctx->next_server_seq_no = CONTROLLER_COMMAND_25;
@@ -2439,7 +2439,7 @@ BOOL BattleController_CheckPowerHerb(struct BattleSystem *bsys UNUSED, struct Ba
     // affected by Power Herb
     switch (moveEffect) {
     case MOVE_EFFECT_CHARGE_TURN_SUN_SKIPS:
-        if ((ctx->battlemon[ctx->attack_client].condition2 & STATUS2_LOCKED_INTO_MOVE) && HeldItemHoldEffectGet(ctx, ctx->attack_client) == HOLD_EFFECT_CHARGE_SKIP) {
+        if ((ctx->battlemon[ctx->attack_client].condition2 & STATUS2_LOCKED_INTO_MOVE) && (HeldItemHoldEffectGet(ctx, ctx->attack_client) == HOLD_EFFECT_CHARGE_SKIP || GetBattlerAbility(ctx, ctx->attack_client) == ABILITY_TIME_WARP)) {
             needToRunScript = TRUE;
 
             if (weather & FIELD_CONDITION_SUN_ALL) {
@@ -2448,7 +2448,7 @@ BOOL BattleController_CheckPowerHerb(struct BattleSystem *bsys UNUSED, struct Ba
         }
         break;
     case MOVE_EFFECT_CHARGE_TURN_SP_ATK_UP_RAIN_SKIPS:
-        if ((ctx->battlemon[ctx->attack_client].condition2 & STATUS2_LOCKED_INTO_MOVE) && HeldItemHoldEffectGet(ctx, ctx->attack_client) == HOLD_EFFECT_CHARGE_SKIP) {
+        if ((ctx->battlemon[ctx->attack_client].condition2 & STATUS2_LOCKED_INTO_MOVE) && (HeldItemHoldEffectGet(ctx, ctx->attack_client) == HOLD_EFFECT_CHARGE_SKIP || GetBattlerAbility(ctx, ctx->attack_client) == ABILITY_TIME_WARP)) {
             needToRunScript = TRUE;
 
             if (weather & FIELD_CONDITION_RAIN_ALL) {
@@ -2466,7 +2466,7 @@ BOOL BattleController_CheckPowerHerb(struct BattleSystem *bsys UNUSED, struct Ba
     case MOVE_EFFECT_CHARGE_TURN_HIGH_CRIT_FLINCH:
     case MOVE_EFFECT_CHARGE_TURN_DEF_UP:
     case MOVE_EFFECT_CHARGE_TURN_SP_ATK_UP:
-        if ((ctx->battlemon[ctx->attack_client].condition2 & STATUS2_LOCKED_INTO_MOVE) && HeldItemHoldEffectGet(ctx, ctx->attack_client) == HOLD_EFFECT_CHARGE_SKIP) {
+        if ((ctx->battlemon[ctx->attack_client].condition2 & STATUS2_LOCKED_INTO_MOVE) && (HeldItemHoldEffectGet(ctx, ctx->attack_client) == HOLD_EFFECT_CHARGE_SKIP || GetBattlerAbility(ctx, ctx->attack_client) == ABILITY_TIME_WARP)) {
             needToRunScript = TRUE;
         }
         break;
@@ -2478,7 +2478,7 @@ BOOL BattleController_CheckPowerHerb(struct BattleSystem *bsys UNUSED, struct Ba
     if (needToRunScript) {
         ctx->next_server_seq_no = ctx->server_seq_no;
         ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
-        LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_ITEM_SKIP_CHARGE_TURN_NEW);
+        LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, GetBattlerAbility(ctx, ctx->attack_client) == ABILITY_TIME_WARP ? BATTLE_SUBSCRIPT_TIME_WARP_SKIP_CHARGE : BATTLE_SUBSCRIPT_ITEM_SKIP_CHARGE_TURN_NEW);
         return TRUE;
     }
 

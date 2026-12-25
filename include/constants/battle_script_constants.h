@@ -545,6 +545,7 @@
 #define BATTLE_SUBSCRIPT_SPEED_SWAP                             (536)
 #define BATTLE_SUBSCRIPT_MUD_SPORT_END                          (537)
 #define BATTLE_SUBSCRIPT_WATER_SPORT_END                        (538)
+#define BATTLE_SUBSCRIPT_TIME_WARP_SKIP_CHARGE                  (539)
 
 #define MAX_BASE_SUBSCRIPT_NUM 538
 

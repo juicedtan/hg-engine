@@ -320,3 +320,4 @@ Burns the attacker upon\ntaking damage.
 Halves the damage from\ncontact moves.
 Restores HP each turn\nif a foe is poisoned.
 Using sound moves\nraises a random stat.
+Skips charging turns and\nstretches field effects.

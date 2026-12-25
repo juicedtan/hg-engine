@@ -1543,7 +1543,9 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
 
 #endif
 
-            if (sp->field_condition & FIELD_CONDITION_TRICK_ROOM) {
+            if (sp->field_condition & FIELD_CONDITION_UNUSED_x80000) { // Time Warp: Trick Room's 8th turn
+                sp->field_condition &= ~FIELD_CONDITION_UNUSED_x80000;
+            } else if (sp->field_condition & FIELD_CONDITION_TRICK_ROOM) {
                 sp->field_condition -= 1 << FIELD_CONDITION_TRICK_ROOM_SHIFT;
                 if (!(sp->field_condition & FIELD_CONDITION_TRICK_ROOM)) {
                     LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, 251);
