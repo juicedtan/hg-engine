@@ -25051,6 +25051,32 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         },
         .description = "A stone spun so fast\\nit catches fire is\\nshot at the foe. It\\nmay leave the target\\nwith a burn.",
     },
+    [MOVE_NIGHT_SIPHON] = {
+        .names = {
+            .name = "Night Siphon",
+            .capsName = "NIGHT SIPHON",
+            .fullName = "Night Siphon",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_RECOVER_HALF_DAMAGE_DEALT,
+            .split = SPLIT_SPECIAL,
+            .power = 75,
+            .type = TYPE_DARK,
+            .accuracy = 100,
+            .pp = 10,
+            .effectChance = 0,
+        },
+        .battle = {
+            .target = RANGE_SINGLE_TARGET,
+            .priority = 0,
+            .flags = FLAG_MIRROR_MOVE | FLAG_PROTECT,
+        },
+        .contest = {
+            .appeal = 0,
+            .contestType = CONTEST_COOL,
+        },
+        .description = "The user feeds on\\nthe fears of a foe.\\nIt recovers half the\\nHP the target lost.",
+    },
     [NUM_OF_MOVES] = {
         .names = {
             .name = "",

@@ -14365,62 +14365,22 @@
   },
   "SPECIES_DROWZEE": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_POUND"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HYPNOSIS"
-      },
-      {
-        "Level": 5,
-        "Move": "MOVE_DISABLE"
-      },
-      {
-        "Level": 9,
-        "Move": "MOVE_CONFUSION"
-      },
-      {
-        "Level": 13,
-        "Move": "MOVE_HEADBUTT"
-      },
-      {
-        "Level": 17,
-        "Move": "MOVE_POISON_GAS"
-      },
-      {
-        "Level": 21,
-        "Move": "MOVE_PSYBEAM"
-      },
-      {
-        "Level": 25,
-        "Move": "MOVE_PSYCH_UP"
-      },
-      {
-        "Level": 29,
-        "Move": "MOVE_ZEN_HEADBUTT"
-      },
-      {
-        "Level": 33,
-        "Move": "MOVE_SWAGGER"
-      },
-      {
-        "Level": 37,
-        "Move": "MOVE_PSYCHIC"
-      },
-      {
-        "Level": 41,
-        "Move": "MOVE_NASTY_PLOT"
-      },
-      {
-        "Level": 45,
-        "Move": "MOVE_PSYSHOCK"
-      },
-      {
-        "Level": 49,
-        "Move": "MOVE_FUTURE_SIGHT"
-      }
+      { "Level": 1, "Move": "MOVE_POUND" },
+      { "Level": 1, "Move": "MOVE_HYPNOSIS" },
+      { "Level": 5, "Move": "MOVE_DISABLE" },
+      { "Level": 9, "Move": "MOVE_CONFUSION" },
+      { "Level": 13, "Move": "MOVE_NIGHT_SHADE" },
+      { "Level": 17, "Move": "MOVE_DRAINING_KISS" },
+      { "Level": 21, "Move": "MOVE_PSYBEAM" },
+      { "Level": 25, "Move": "MOVE_DREAM_EATER" },
+      { "Level": 30, "Move": "MOVE_SNARL" },
+      { "Level": 34, "Move": "MOVE_YAWN" },
+      { "Level": 38, "Move": "MOVE_PSYCHIC" },
+      { "Level": 40, "Move": "MOVE_NIGHT_SIPHON" },
+      { "Level": 42, "Move": "MOVE_CALM_MIND" },
+      { "Level": 46, "Move": "MOVE_DARK_PULSE" },
+      { "Level": 50, "Move": "MOVE_NIGHTMARE" },
+      { "Level": 54, "Move": "MOVE_MOONLIGHT" }
     ],
     "MachineMoves": [
       "MOVE_ATTRACT",
@@ -14432,6 +14392,7 @@
       "MOVE_CONFIDE",
       "MOVE_COUNTER",
       "MOVE_CURSE",
+      "MOVE_DARK_PULSE",
       "MOVE_DAZZLING_GLEAM",
       "MOVE_DOUBLE_EDGE",
       "MOVE_DOUBLE_TEAM",
@@ -14452,6 +14413,7 @@
       "MOVE_FOUL_PLAY",
       "MOVE_FRUSTRATION",
       "MOVE_FUTURE_SIGHT",
+      "MOVE_GIGA_DRAIN",
       "MOVE_GRASS_KNOT",
       "MOVE_HAZE",
       "MOVE_HEADBUTT",
@@ -14494,6 +14456,7 @@
       "MOVE_SKILL_SWAP",
       "MOVE_SKULL_BASH",
       "MOVE_SLEEP_TALK",
+      "MOVE_SNARL",
       "MOVE_SNATCH",
       "MOVE_SNORE",
       "MOVE_STORED_POWER",
@@ -14571,66 +14534,24 @@
   },
   "SPECIES_HYPNO": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_POUND"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_DISABLE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_CONFUSION"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HYPNOSIS"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SWITCHEROO"
-      },
-      {
-        "Level": 13,
-        "Move": "MOVE_HEADBUTT"
-      },
-      {
-        "Level": 17,
-        "Move": "MOVE_POISON_GAS"
-      },
-      {
-        "Level": 21,
-        "Move": "MOVE_PSYBEAM"
-      },
-      {
-        "Level": 25,
-        "Move": "MOVE_PSYCH_UP"
-      },
-      {
-        "Level": 32,
-        "Move": "MOVE_ZEN_HEADBUTT"
-      },
-      {
-        "Level": 37,
-        "Move": "MOVE_SWAGGER"
-      },
-      {
-        "Level": 42,
-        "Move": "MOVE_PSYCHIC"
-      },
-      {
-        "Level": 47,
-        "Move": "MOVE_NASTY_PLOT"
-      },
-      {
-        "Level": 51,
-        "Move": "MOVE_PSYSHOCK"
-      },
-      {
-        "Level": 56,
-        "Move": "MOVE_FUTURE_SIGHT"
-      }
+      { "Level": 1, "Move": "MOVE_POUND" },
+      { "Level": 1, "Move": "MOVE_DISABLE" },
+      { "Level": 1, "Move": "MOVE_CONFUSION" },
+      { "Level": 1, "Move": "MOVE_HYPNOSIS" },
+      { "Level": 1, "Move": "MOVE_SWITCHEROO" },
+      { "Level": 13, "Move": "MOVE_NIGHT_SHADE" },
+      { "Level": 17, "Move": "MOVE_DRAINING_KISS" },
+      { "Level": 21, "Move": "MOVE_PSYBEAM" },
+      { "Level": 25, "Move": "MOVE_DREAM_EATER" },
+      { "Level": 30, "Move": "MOVE_SNARL" },
+      { "Level": 34, "Move": "MOVE_YAWN" },
+      { "Level": 38, "Move": "MOVE_PSYCHIC" },
+      { "Level": 40, "Move": "MOVE_NIGHT_SIPHON" },
+      { "Level": 42, "Move": "MOVE_CALM_MIND" },
+      { "Level": 46, "Move": "MOVE_DARK_PULSE" },
+      { "Level": 50, "Move": "MOVE_NIGHTMARE" },
+      { "Level": 54, "Move": "MOVE_MOONLIGHT" },
+      { "Level": 58, "Move": "MOVE_FUTURE_SIGHT" }
     ],
     "MachineMoves": [
       "MOVE_ATTRACT",
@@ -14645,6 +14566,7 @@
       "MOVE_CONFUSE_RAY",
       "MOVE_COUNTER",
       "MOVE_CURSE",
+      "MOVE_DARK_PULSE",
       "MOVE_DAZZLING_GLEAM",
       "MOVE_DOUBLE_EDGE",
       "MOVE_DOUBLE_TEAM",
@@ -14665,6 +14587,7 @@
       "MOVE_FOUL_PLAY",
       "MOVE_FRUSTRATION",
       "MOVE_FUTURE_SIGHT",
+      "MOVE_GIGA_DRAIN",
       "MOVE_GIGA_IMPACT",
       "MOVE_GRASS_KNOT",
       "MOVE_HAZE",
@@ -14711,6 +14634,7 @@
       "MOVE_SKILL_SWAP",
       "MOVE_SKULL_BASH",
       "MOVE_SLEEP_TALK",
+      "MOVE_SNARL",
       "MOVE_SNATCH",
       "MOVE_SNORE",
       "MOVE_STORED_POWER",
