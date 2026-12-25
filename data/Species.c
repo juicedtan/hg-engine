@@ -1949,7 +1949,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 81,
+                .hp = 82,
                 .attack = 102,
                 .defense = 77,
                 .spAttack = 97,
