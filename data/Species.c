@@ -12950,7 +12950,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 65,
+                .hp = 85,
                 .attack = 80,
                 .defense = 140,
                 .spAttack = 40,
@@ -81491,7 +81491,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
             .baseFriendship = 50,
             .expRate = GROWTH_SLOW,
             .eggGroups = { EGG_GROUP_FLYING, EGG_GROUP_FLYING },
-            .abilities = { ABILITY_STALWART, ABILITY_STALWART },
+            .abilities = { ABILITY_TOUGH_CLAWS, ABILITY_TOUGH_CLAWS },
             .safariFleeRate = 0,
             .bodyColor = BODY_COLOR_GRAY,
             .flipSprite = 0,

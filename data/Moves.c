@@ -3265,7 +3265,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_ALL_SAME_JUDGE,
             .contestType = CONTEST_BEAUTY,
         },
-        .description = "The user blows up to\\ninflict damage on all\\nPokémon in battle.\\nThe user faints upon\\nusing this move.",
+        .description = "The user blows up to\\ndamage all around it.\\nNo type is immune to\\nthis move. The user\\nfaints afterward.",
     },
 
     [MOVE_EGG_BOMB] = {
@@ -4156,7 +4156,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_ALL_SAME_JUDGE,
             .contestType = CONTEST_BEAUTY,
         },
-        .description = "The user explodes to\\ninflict damage on all\\nPokémon in battle.\\nThe user faints upon\\nusing this move.",
+        .description = "The user explodes to\\ndamage all around it.\\nNo type is immune to\\nthis move. The user\\nfaints afterward.",
     },
 
     [MOVE_FURY_SWIPES] = {
