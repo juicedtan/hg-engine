@@ -3401,6 +3401,11 @@ int BattleController_CheckAbilityFailures4_StatBasedFailures(struct BattleSystem
             subscriptToRun = BATTLE_SUBSCRIPT_STAT_WONT_GO_HIGHER;
         }
         break;
+    case MOVE_EFFECT_CELEBRATE: // custom: ally gets Attack, Sp. Atk and Speed
+        if (ctx->battlemon[defender].states[STAT_ATTACK] == 12 && ctx->battlemon[defender].states[STAT_SPECIAL_ATTACK] == 12 && ctx->battlemon[defender].states[STAT_SPEED] == 12) {
+            subscriptToRun = BATTLE_SUBSCRIPT_STAT_WONT_GO_HIGHER;
+        }
+        break;
     case MOVE_EFFECT_DECORATE:
         if (ctx->battlemon[defender].states[STAT_ATTACK] == 12 && ctx->battlemon[defender].states[STAT_SPECIAL_ATTACK] == 12) {
             subscriptToRun = BATTLE_SUBSCRIPT_STAT_WONT_GO_HIGHER;
@@ -4815,7 +4820,7 @@ BOOL BattleController_CheckMoveFailures3(struct BattleSystem *bsys UNUSED, struc
         // Worry Seed when target has Insomnia / Truant
         || (moveEffect == MOVE_EFFECT_SET_ABILITY_TO_INSOMNIA && (GetBattlerAbility(ctx, ctx->defence_client) == ABILITY_INSOMNIA || GetBattlerAbility(ctx, ctx->defence_client) == ABILITY_TRUANT))
         // Coaching in singles or when there is no ally target available in doubles
-        || ((moveEffect == MOVE_EFFECT_COACHING) && (!(BattleTypeGet(bsys) & BATTLE_TYPE_DOUBLES) || (ctx->battlemon[BATTLER_ALLY(ctx->attack_client)].hp == 0)))) {
+        || ((moveEffect == MOVE_EFFECT_COACHING || moveEffect == MOVE_EFFECT_CELEBRATE) && (!(BattleTypeGet(bsys) & BATTLE_TYPE_DOUBLES) || (ctx->battlemon[BATTLER_ALLY(ctx->attack_client)].hp == 0)))) {
         BattleController_ResetGeneralMoveFailureFlags(ctx, ctx->attack_client, TRUE);
         ctx->battlerIdTemp = defender;
         ctx->moveStatusFlagForSpreadMoves[defender] = MOVE_STATUS_FAILED;
@@ -4951,6 +4956,11 @@ int BattleController_CheckMoveFailures3_StatsChanges(struct BattleSystem *bsys U
         case MOVE_EFFECT_ATK_DEF_UP:
         case MOVE_EFFECT_COACHING:
             if (ctx->battlemon[defender].states[STAT_ATTACK] == 12 && ctx->battlemon[defender].states[STAT_DEFENSE] == 12) {
+                result = 1;
+            }
+            break;
+        case MOVE_EFFECT_CELEBRATE:
+            if (ctx->battlemon[defender].states[STAT_ATTACK] == 12 && ctx->battlemon[defender].states[STAT_SPECIAL_ATTACK] == 12 && ctx->battlemon[defender].states[STAT_SPEED] == 12) {
                 result = 1;
             }
             break;

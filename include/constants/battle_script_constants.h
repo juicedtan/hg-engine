@@ -551,6 +551,7 @@
 #define BATTLE_SUBSCRIPT_SALT_CURE_START                        (542)
 #define BATTLE_SUBSCRIPT_SALT_CURE_DAMAGE                       (543)
 #define BATTLE_SUBSCRIPT_WISH_MAKER                             (544)
+#define BATTLE_SUBSCRIPT_CELEBRATE                              (545)
 
 #define MAX_BASE_SUBSCRIPT_NUM 538
 
@@ -783,6 +784,7 @@
 
 #define MOVE_SUBSCRIPT_PTR_POISON_OR_FLINCH (219)
 #define MOVE_SUBSCRIPT_PTR_SALT_CURE        (220)
+#define MOVE_SUBSCRIPT_PTR_CELEBRATE        (221)
 
 // define your custom subscripts below like this
 // #define MOVE_SUBSCRIPT_PTR_CUSTOM_1 (MAX_BASE_SUBSCRIPT_PTR_NUM + 1)

@@ -16451,24 +16451,24 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Celebrate",
         },
         .data = {
-            .effect = MOVE_EFFECT_DO_NOTHING,
+            .effect = MOVE_EFFECT_CELEBRATE,
             .split = SPLIT_STATUS,
             .power = 0,
             .type = TYPE_NORMAL,
             .accuracy = 0,
-            .pp = 40,
+            .pp = 10,
             .effectChance = 0,
         },
         .battle = {
-            .target = RANGE_USER,
+            .target = RANGE_ALLY,
             .priority = 0,
-            .flags = FLAG_MIRROR_MOVE | FLAG_PROTECT | FLAG_MAGIC_COAT,
+            .flags = FLAG_MIRROR_MOVE | FLAG_MAGIC_COAT,
         },
         .contest = {
             .appeal = 0,
             .contestType = CONTEST_CUTE,
         },
-        .description = "The Pokémon\\ncongratulates you on\\nyour special day!",
+        .description = "The user throws a\\nparty for its ally,\\nraising its Attack,\\nSp. Atk and Speed.",
     },
 
     [MOVE_HOLD_HANDS] = {
