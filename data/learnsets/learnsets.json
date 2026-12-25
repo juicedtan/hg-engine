@@ -34245,6 +34245,7 @@
       { "Level": 22, "Move": "MOVE_RIBBON_RUSH" },
       { "Level": 25, "Move": "MOVE_ROAR" },
       { "Level": 31, "Move": "MOVE_LAST_RESORT" },
+      { "Level": 34, "Move": "MOVE_DRAIN_PUNCH" },
       { "Level": 37, "Move": "MOVE_PLAY_ROUGH" },
       { "Level": 43, "Move": "MOVE_PAYBACK" },
       { "Level": 49, "Move": "MOVE_CRUNCH" }
@@ -34267,6 +34268,7 @@
       "MOVE_DIG",
       "MOVE_DOUBLE_EDGE",
       "MOVE_DOUBLE_TEAM",
+      "MOVE_DRAIN_PUNCH",
       "MOVE_DYNAMIC_PUNCH",
       "MOVE_EARTHQUAKE",
       "MOVE_ENCORE",
@@ -34402,6 +34404,7 @@
       { "Level": 22, "Move": "MOVE_RIBBON_RUSH" },
       { "Level": 27, "Move": "MOVE_ROAR" },
       { "Level": 35, "Move": "MOVE_LAST_RESORT" },
+      { "Level": 39, "Move": "MOVE_DRAIN_PUNCH" },
       { "Level": 43, "Move": "MOVE_PLAY_ROUGH" },
       { "Level": 51, "Move": "MOVE_PAYBACK" },
       { "Level": 59, "Move": "MOVE_CRUNCH" }
@@ -34424,6 +34427,7 @@
       "MOVE_DIG",
       "MOVE_DOUBLE_EDGE",
       "MOVE_DOUBLE_TEAM",
+      "MOVE_DRAIN_PUNCH",
       "MOVE_DYNAMIC_PUNCH",
       "MOVE_EARTHQUAKE",
       "MOVE_ENCORE",
