@@ -10556,11 +10556,11 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 70,
+                .hp = 85,
                 .attack = 100,
-                .defense = 115,
+                .defense = 130,
                 .spAttack = 30,
-                .spDefense = 65,
+                .spDefense = 90,
                 .speed = 30,
             },
             .types = { TYPE_ROCK, TYPE_ROCK },
@@ -12152,7 +12152,7 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 30,
+                .hp = 45,
                 .attack = 10,
                 .defense = 230,
                 .spAttack = 10,
@@ -20474,12 +20474,12 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 65,
+                .hp = 70,
                 .attack = 130,
-                .defense = 60,
+                .defense = 65,
                 .spAttack = 75,
-                .spDefense = 60,
-                .speed = 75,
+                .spDefense = 65,
+                .speed = 80,
             },
             .types = { TYPE_DARK, TYPE_DARK },
             .catchRate = 30,
@@ -63281,14 +63281,14 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
         .speciesData = {
             .baseStats = {
-                .hp = 65,
+                .hp = 70,
                 .attack = 150,
-                .defense = 60,
+                .defense = 65,
                 .spAttack = 115,
-                .spDefense = 60,
-                .speed = 115,
+                .spDefense = 65,
+                .speed = 120,
             },
-            .types = { TYPE_DARK, TYPE_DARK },
+            .types = { TYPE_DARK, TYPE_FAIRY },
             .catchRate = 30,
             .baseExpRewardPadding = 174,
             .evYields = {
