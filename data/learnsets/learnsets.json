@@ -70040,34 +70040,15 @@
   },
   "SPECIES_MISMAGIUS": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_GROWL"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SPITE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ASTONISH"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_MAGICAL_LEAF"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_POWER_GEM"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_PHANTOM_FORCE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_MYSTICAL_FIRE"
-      }
+      { "Level": 1, "Move": "MOVE_GROWL" },
+      { "Level": 1, "Move": "MOVE_SPITE" },
+      { "Level": 1, "Move": "MOVE_ASTONISH" },
+      { "Level": 1, "Move": "MOVE_MAGICAL_LEAF" },
+      { "Level": 1, "Move": "MOVE_POWER_GEM" },
+      { "Level": 1, "Move": "MOVE_PHANTOM_FORCE" },
+      { "Level": 1, "Move": "MOVE_MYSTICAL_FIRE" },
+      { "Level": 41, "Move": "MOVE_SHADOW_BALL" },
+      { "Level": 46, "Move": "MOVE_DAZZLING_GLEAM" }
     ],
     "MachineMoves": [
       "MOVE_AERIAL_ACE",
@@ -70191,50 +70172,19 @@
   },
   "SPECIES_HONCHKROW": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_WING_ATTACK"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HAZE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ASTONISH"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SUCKER_PUNCH"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_NIGHT_SLASH"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_QUASH"
-      },
-      {
-        "Level": 25,
-        "Move": "MOVE_SWAGGER"
-      },
-      {
-        "Level": 35,
-        "Move": "MOVE_NASTY_PLOT"
-      },
-      {
-        "Level": 45,
-        "Move": "MOVE_FOUL_PLAY"
-      },
-      {
-        "Level": 55,
-        "Move": "MOVE_DARK_PULSE"
-      },
-      {
-        "Level": 65,
-        "Move": "MOVE_COMEUPPANCE"
-      }
+      { "Level": 1, "Move": "MOVE_WING_ATTACK" },
+      { "Level": 1, "Move": "MOVE_HAZE" },
+      { "Level": 1, "Move": "MOVE_ASTONISH" },
+      { "Level": 1, "Move": "MOVE_SUCKER_PUNCH" },
+      { "Level": 1, "Move": "MOVE_NIGHT_SLASH" },
+      { "Level": 1, "Move": "MOVE_QUASH" },
+      { "Level": 25, "Move": "MOVE_SWAGGER" },
+      { "Level": 35, "Move": "MOVE_NASTY_PLOT" },
+      { "Level": 42, "Move": "MOVE_DRILL_PECK" },
+      { "Level": 45, "Move": "MOVE_FOUL_PLAY" },
+      { "Level": 50, "Move": "MOVE_BRAVE_BIRD" },
+      { "Level": 55, "Move": "MOVE_DARK_PULSE" },
+      { "Level": 65, "Move": "MOVE_COMEUPPANCE" }
     ],
     "MachineMoves": [
       "MOVE_ACROBATICS",
