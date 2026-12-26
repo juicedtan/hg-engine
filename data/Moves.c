@@ -12401,11 +12401,11 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Roar of Time",
         },
         .data = {
-            .effect = MOVE_EFFECT_RECHARGE_AFTER,
+            .effect = MOVE_EFFECT_HIT,
             .split = SPLIT_SPECIAL,
-            .power = 150,
+            .power = 120,
             .type = TYPE_DRAGON,
-            .accuracy = 90,
+            .accuracy = 100,
             .pp = 5,
             .effectChance = 0,
         },
@@ -12418,7 +12418,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_AFTER_MAX_VOLTAGE_HEARTS,
             .contestType = CONTEST_COOL,
         },
-        .description = "The user blasts the\\nfoe with power that\\ndistorts even time.\\nThe user must rest\\non the next turn.",
+        .description = "The user blasts the\\nfoe with power that\\ndistorts even time.",
     },
 
     [MOVE_SPACIAL_REND] = {
@@ -12432,7 +12432,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .split = SPLIT_SPECIAL,
             .power = 100,
             .type = TYPE_DRAGON,
-            .accuracy = 95,
+            .accuracy = 100,
             .pp = 5,
             .effectChance = 0,
         },
@@ -12619,7 +12619,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_SHADOW_FORCE,
             .split = SPLIT_PHYSICAL,
-            .power = 120,
+            .power = 140,
             .type = TYPE_GHOST,
             .accuracy = 100,
             .pp = 5,

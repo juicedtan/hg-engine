@@ -110,7 +110,7 @@ Determines what moves\nthe foe has.
 Ignores any change in\nability by the foe.
 Powers up “not very\neffective” moves.
 Reduces damage from\nsupereffective attacks.
-Temporarily halves\nAttack and Speed.
+Slow for 3 turns, then\nshatters the earth.
 Enables moves to hit\nGhost-type foes.
 The Pokémon draws in all\nWater-type moves.
 The Pokémon regains HP in\na hailstorm.

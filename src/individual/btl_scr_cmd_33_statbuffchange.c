@@ -241,6 +241,11 @@ BOOL __attribute__((section(".init"))) btl_scr_cmd_33_statbuffchange(void *bw, s
                     sp->mp.tag = TAG_NICKNAME;
                     sp->mp.param[0] = CreateNicknameTag(sp, sp->state_client);
                     flag = 3;
+                } else if (IsTectonicTitanAwake(sp, sp->state_client) && ((STAT_ATTACK + stattochange) == STAT_SPEED)) { // custom
+                    sp->mp.id = BATTLE_MSG_STATS_NOT_LOWERED;
+                    sp->mp.tag = TAG_NICKNAME;
+                    sp->mp.param[0] = CreateNicknameTag(sp, sp->state_client);
+                    flag = 3;
                 } else if ((StatStageAbilityCheck(sp, sp->state_client, ABILITY_BIG_PECKS) == TRUE) && ((STAT_ATTACK + stattochange) == STAT_DEFENSE)) {
                     sp->mp.id = BATTLE_MSG_DEFENSE_NOT_LOWERED;
                     sp->mp.tag = TAG_NICKNAME;
@@ -359,6 +364,11 @@ BOOL __attribute__((section(".init"))) btl_scr_cmd_33_statbuffchange(void *bw, s
                     prevented = TRUE;
                 } else if ((GetBattlerAbility(sp, sp->state_client) == ABILITY_HYPER_CUTTER) && ((STAT_ATTACK + stattochange) == STAT_ATTACK)) {
                     sp->mp.id = BATTLE_MSG_ATTACK_NOT_LOWERED;
+                    sp->mp.tag = TAG_NICKNAME;
+                    sp->mp.param[0] = CreateNicknameTag(sp, sp->state_client);
+                    prevented = TRUE;
+                } else if (IsTectonicTitanAwake(sp, sp->state_client) && ((STAT_ATTACK + stattochange) == STAT_SPEED)) { // custom
+                    sp->mp.id = BATTLE_MSG_STATS_NOT_LOWERED;
                     sp->mp.tag = TAG_NICKNAME;
                     sp->mp.param[0] = CreateNicknameTag(sp, sp->state_client);
                     prevented = TRUE;

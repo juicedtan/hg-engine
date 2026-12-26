@@ -552,6 +552,7 @@
 #define BATTLE_SUBSCRIPT_SALT_CURE_DAMAGE                       (543)
 #define BATTLE_SUBSCRIPT_WISH_MAKER                             (544)
 #define BATTLE_SUBSCRIPT_CELEBRATE                              (545)
+#define BATTLE_SUBSCRIPT_TECTONIC_TITAN_STAYS                   (546)
 
 #define MAX_BASE_SUBSCRIPT_NUM 538
 

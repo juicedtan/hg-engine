@@ -1110,12 +1110,12 @@ The opposing {STRVAR_1 1, 1, 0}’s\n{STRVAR_1 5, 0, 0} made it shudder!
 {STRVAR_1 1, 0, 0}’s {STRVAR_1 5, 1, 0}\nalerted it to {STRVAR_1 6, 2, 0}!
 The wild {STRVAR_1 1, 0, 0}’s Forewarn\nalerted it to {STRVAR_1 6, 2, 0}!
 The opposing {STRVAR_1 1, 0, 0}’s Forewarn\nalerted it to {STRVAR_1 6, 2, 0}!
-{STRVAR_1 1, 0, 0} is slow\nto get going!
-The wild {STRVAR_1 1, 0, 0} is slow\nto get going!
-The opposing {STRVAR_1 1, 0, 0} is slow\nto get going!
-{STRVAR_1 1, 0, 0} finally got\nits act together!
-The wild {STRVAR_1 1, 0, 0} finally got\nits act together!
-The opposing {STRVAR_1 1, 0, 0} finally got\nits act together!
+{STRVAR_1 1, 0, 0} is slowly\ngathering strength!
+The wild {STRVAR_1 1, 0, 0} is slowly\ngathering strength!
+The opposing {STRVAR_1 1, 0, 0} is slowly\ngathering strength!
+{STRVAR_1 1, 0, 0} awakened\nits Earth Shatter power!
+The wild {STRVAR_1 1, 0, 0} awakened\nits Earth Shatter power!
+The opposing {STRVAR_1 1, 0, 0} awakened\nits Earth Shatter power!
 {STRVAR_1 1, 0, 0} frisked its\nfoe and found one {STRVAR_1 8, 1, 0}!
 The wild {STRVAR_1 1, 0, 0} frisked its\nfoe and found one {STRVAR_1 8, 1, 0}!
 The opposing {STRVAR_1 1, 0, 0} frisked its\nfoe and found one {STRVAR_1 8, 1, 0}!
@@ -1829,3 +1829,6 @@ The Sticky Barb attached itself\nto the opposing {STRVAR_1 1, 0, 0}!
 {STRVAR_1 1, 0, 0} is being\nsalt cured!
 The wild {STRVAR_1 1, 0, 0} is being\nsalt cured!
 The opposing {STRVAR_1 1, 0, 0} is being\nsalt cured!
+{STRVAR_1 1, 0, 0}\nstood its ground!
+The wild {STRVAR_1 1, 0, 0}\nstood its ground!
+The opposing {STRVAR_1 1, 0, 0}\nstood its ground!

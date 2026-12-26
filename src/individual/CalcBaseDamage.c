@@ -1074,9 +1074,15 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
         if (attacker == damageCalc->rawSpeedNonRNGClientOrder[i]) {
             // handle Slow Start
             if ((AttackingMon.ability == ABILITY_SLOW_START)
-                && ((BattleWorkMonDataGet(bw, sp, 3, 0) - BattlePokemonParamGet(sp, attacker, BATTLE_MON_DATA_SLOW_START_COUNTER, NULL)) < 5)
+                && ((int)(BattleWorkMonDataGet(bw, sp, 3, 0) - BattlePokemonParamGet(sp, attacker, BATTLE_MON_DATA_SLOW_START_COUNTER, NULL)) < 3)
                 && (movesplit == SPLIT_PHYSICAL || MoveIsZMove(moveno))) {
-                attackModifier = QMul_RoundUp(attackModifier, UQ412__0_5);
+                attackModifier = QMul_RoundUp(attackModifier, UQ412__0_75);
+            }
+            // custom Tectonic Titan: 1.5x Rock and Ground moves after the first 3 turns
+            if ((AttackingMon.ability == ABILITY_SLOW_START)
+                && ((int)(BattleWorkMonDataGet(bw, sp, 3, 0) - BattlePokemonParamGet(sp, attacker, BATTLE_MON_DATA_SLOW_START_COUNTER, NULL)) >= 3)
+                && (movetype == TYPE_ROCK || movetype == TYPE_GROUND)) {
+                attackModifier = QMul_RoundUp(attackModifier, UQ412__1_5);
             }
 
             // handle Defeatist

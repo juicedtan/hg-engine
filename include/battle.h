@@ -1889,7 +1889,7 @@ extern u8 HeldItemPowerUpTable[36][2];
 
 extern u16 PunchingMoveTable[25];
 
-extern u16 BitingMoveTable[11];
+extern u16 BitingMoveTable[12];
 
 extern u16 PulseMoveTable[7];
 
@@ -2765,6 +2765,7 @@ BOOL LONG_CALL BattleFormChangeCheck(void *bw, struct BattleStruct *sp, int *seq
  *  @param client battler to read data from
  *  @param move index of the move to grab type for
  */
+BOOL LONG_CALL IsTectonicTitanAwake(struct BattleStruct *sp, int client); // custom
 u32 LONG_CALL GetAdjustedMoveType(struct BattleStruct *sp, u32 client, u32 move); // account for normalize and such
 
 /**

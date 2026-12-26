@@ -3103,6 +3103,17 @@ BOOL BattleController_CheckWhirlwindFailures(struct BattleSystem *bsys UNUSED, s
             return TRUE;
         }
 
+        // custom: Tectonic Titan cannot be forced out after its first 3 turns
+        if (IsTectonicTitanAwake(ctx, defender)) {
+            BattleController_ResetGeneralMoveFailureFlags(ctx, ctx->attack_client, FALSE);
+            ctx->battlerIdTemp = defender;
+            LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_TECTONIC_TITAN_STAYS);
+            ctx->next_server_seq_no = ctx->server_seq_no;
+            ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+            ctx->moveStatusFlagForSpreadMoves[defender] = MOVE_STATUS_NO_MORE_WORK;
+            return TRUE;
+        }
+
         // 2. Handle Suction Cups
         if (MoldBreakerAbilityCheck(ctx, ctx->attack_client, defender, ABILITY_SUCTION_CUPS)) {
             BattleController_ResetGeneralMoveFailureFlags(ctx, ctx->attack_client, FALSE);
@@ -3541,6 +3552,10 @@ int BattleController_CheckAbilityFailures4_StatBasedFailures(struct BattleSystem
     case MOVE_EFFECT_SPEED_DOWN_3:
         if (ctx->battlemon[defender].states[STAT_SPEED] == 0) {
             subscriptToRun = BATTLE_SUBSCRIPT_STAT_WONT_GO_LOWER;
+            break;
+        }
+        if (IsTectonicTitanAwake(ctx, defender)) { // custom
+            subscriptToRun = BATTLE_SUBSCRIPT_STATS_NOT_LOWERED;
             break;
         }
         if (hasFlowerVeil) {

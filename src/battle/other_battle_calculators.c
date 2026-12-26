@@ -447,7 +447,14 @@ u16 PunchingMoveTable[25] = {
     MOVE_DOUBLE_SHOCK,
 };
 
-u16 BitingMoveTable[11] = {
+// custom Tectonic Titan (was Slow Start): TRUE once the first 3 turns on the field are over
+BOOL LONG_CALL IsTectonicTitanAwake(struct BattleStruct *sp, int client)
+{
+    return GetBattlerAbility(sp, client) == ABILITY_SLOW_START
+        && (sp->total_turn - sp->battlemon[client].moveeffect.slowStartTurns) >= 3;
+}
+
+u16 BitingMoveTable[12] = {
     MOVE_BITE,
     MOVE_CRUNCH,
     MOVE_FIRE_FANG,
@@ -458,7 +465,8 @@ u16 BitingMoveTable[11] = {
     MOVE_POISON_FANG,
     MOVE_PSYCHIC_FANGS,
     MOVE_THUNDER_FANG,
-    MOVE_LEECH_LIFE
+    MOVE_LEECH_LIFE,
+    MOVE_SNAP_TRAP
 };
 
 u16 PulseMoveTable[7] = {
@@ -1261,13 +1269,13 @@ u8 LONG_CALL CalcSpeed(struct BattleSystem *bsys, struct BattleStruct *ctx, int 
     // Step 3: Slow Start
 
     if ((ability1 == ABILITY_SLOW_START)
-        && ((ctx->total_turn - ctx->battlemon[client1].moveeffect.slowStartTurns) < 5)) {
-        speedModifier1 = QMul_RoundUp(speedModifier1, UQ412__0_5);
+        && ((ctx->total_turn - ctx->battlemon[client1].moveeffect.slowStartTurns) < 3)) { // custom Tectonic Titan: 75% Speed for 3 turns
+        speedModifier1 = QMul_RoundUp(speedModifier1, UQ412__0_75);
     }
 
     if ((ability2 == ABILITY_SLOW_START)
-        && ((ctx->total_turn - ctx->battlemon[client2].moveeffect.slowStartTurns) < 5)) {
-        speedModifier2 = QMul_RoundUp(speedModifier2, UQ412__0_5);
+        && ((ctx->total_turn - ctx->battlemon[client2].moveeffect.slowStartTurns) < 3)) {
+        speedModifier2 = QMul_RoundUp(speedModifier2, UQ412__0_75);
     }
 #ifdef DEBUG_SPEED_CALC
     debug_printf("\n=================\n");
