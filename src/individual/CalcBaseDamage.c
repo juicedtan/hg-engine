@@ -804,6 +804,9 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
 
             // handle Steely Spirit for the attacker--can stack
             // TODO: confirm location
+            if (AttackingMon.ability == ABILITY_VICTORY_STAR) { // custom: 1.15x damage
+                basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_15);
+            }
             if (movetype == TYPE_STEEL && AttackingMon.ability == ABILITY_STEELY_SPIRIT) {
                 basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_5);
             }
@@ -818,6 +821,9 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
         if (BATTLER_ALLY(attacker) == damageCalc->rawSpeedNonRNGClientOrder[i]) {
             // handle Power Spot
             // TODO: confirm location
+            if (AttackingMonAlly.ability == ABILITY_VICTORY_STAR) { // custom: 1.15x damage
+                basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_15);
+            }
             if (AttackingMonAlly.ability == ABILITY_POWER_SPOT) {
                 basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_3);
                 continue;

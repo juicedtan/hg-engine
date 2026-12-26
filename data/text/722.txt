@@ -160,7 +160,7 @@ Gives priority to\na status move.
 Boosts certain moves’\npower in a sandstorm.
 Inflicts damage to\nthe Pokémon on contact.
 Changes the Pokémon’s\nshape when HP is halved.
-Boosts the accuracy of\nits allies and itself.
+Boosts its and allies’\ndamage and accuracy.
 Moves can be used\nregardless of Abilities.
 Moves can be used\nregardless of Abilities.
 Protects against attacks\nthat limit move choices.

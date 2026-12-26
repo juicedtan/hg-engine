@@ -978,11 +978,11 @@ BOOL LONG_CALL CalcAccuracy(void *bw, struct BattleStruct *sp, int attacker, int
             accuracyModifier = QMul_RoundUp(accuracyModifier, UQ412__1_2);
         }
 
-        // Victory Star - 4506/4096 for each Victory Star
+        // Victory Star (custom) - 1.15x for each Victory Star
 
         if (((attacker == sp->rawSpeedNonRNGClientOrder[i]) && atk_ability == ABILITY_VICTORY_STAR)
             || ((BATTLER_ALLY(attacker) == sp->rawSpeedNonRNGClientOrder[i]) && GetBattlerAbility(sp, BATTLER_ALLY(attacker)) == ABILITY_VICTORY_STAR)) {
-            accuracyModifier = QMul_RoundUp(accuracyModifier, UQ412__1_1_BUT_HIGHER);
+            accuracyModifier = QMul_RoundUp(accuracyModifier, UQ412__1_15);
         }
     }
 

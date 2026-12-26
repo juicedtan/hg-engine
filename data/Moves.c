@@ -14427,8 +14427,8 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         },
         .data = {
             .effect = MOVE_EFFECT_FLINCH_HIT,
-            .split = SPLIT_PHYSICAL,
-            .power = 60,
+            .split = SPLIT_SPECIAL,
+            .power = 75,
             .type = TYPE_PSYCHIC,
             .accuracy = 100,
             .pp = 25,
