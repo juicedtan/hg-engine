@@ -21745,7 +21745,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_HALVE_DEFENSE,
             .split = SPLIT_SPECIAL,
-            .power = 100,
+            .power = 150,
             .type = TYPE_FAIRY,
             .accuracy = 100,
             .pp = 5,
@@ -22661,11 +22661,11 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Mountain Gale",
         },
         .data = {
-            .effect = MOVE_EFFECT_FLINCH_HIT,
+            .effect = MOVE_EFFECT_LOWER_DEFENSE_HIT,
             .split = SPLIT_PHYSICAL,
-            .power = ((CHAMPIONS_POWER_CHANGES) ? (120) : (100)),
+            .power = 120,
             .type = TYPE_ICE,
-            .accuracy = 85,
+            .accuracy = 100,
             .pp = 10,
             .effectChance = 30,
         },
@@ -22678,7 +22678,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = 0,
             .contestType = CONTEST_COOL,
         },
-        .description = "The user hurls giant\\nchunks of ice at the\\ntarget to inflict\\ndamage. This may also\\nmake the target flinch.",
+        .description = "The user hurls giant\\nchunks of ice at the\\ntarget to inflict\\ndamage. This may also\\nlower its Defense.",
     },
 
     [MOVE_VICTORY_DANCE] = {

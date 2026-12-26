@@ -1742,8 +1742,13 @@ void LONG_CALL CalcPriorityAndQuickClawCustapBerry(void *bsys, struct BattleStru
 
         // Handle Gale Wings
         if (
-            GetBattlerAbility(ctx, client) == ABILITY_GALE_WINGS && ctx->moveTbl[move].type == TYPE_FLYING && ctx->battlemon[client].hp == (s32)ctx->battlemon[client].maxhp) {
+            GetBattlerAbility(ctx, client) == ABILITY_GALE_WINGS && ctx->moveTbl[move].type == TYPE_FLYING) { // custom: works at any HP
             priority++;
+        }
+
+        // custom: Misty Surge gives Misty Explosion +2 priority
+        if (move == MOVE_MISTY_EXPLOSION && GetBattlerAbility(ctx, client) == ABILITY_MISTY_SURGE) {
+            priority += 2;
         }
 
         // handle Triage
@@ -3885,9 +3890,12 @@ int LONG_CALL GetClientActionPriority(struct BattleSystem *bsys UNUSED, struct B
         priority++;
     }
 
-    if ((GetBattlerAbility(ctx, battlerId) == ABILITY_GALE_WINGS) && (ctx->moveTbl[move].type == TYPE_FLYING)
-        && ctx->battlemon[battlerId].hp == (s32)ctx->battlemon[battlerId].maxhp) {
+    if ((GetBattlerAbility(ctx, battlerId) == ABILITY_GALE_WINGS) && (ctx->moveTbl[move].type == TYPE_FLYING)) { // custom: works at any HP
         priority++;
+    }
+
+    if (move == MOVE_MISTY_EXPLOSION && GetBattlerAbility(ctx, battlerId) == ABILITY_MISTY_SURGE) { // custom
+        priority += 2;
     }
 
     if ((GetBattlerAbility(ctx, battlerId) == ABILITY_TRIAGE) && (isTriageMove)) {
