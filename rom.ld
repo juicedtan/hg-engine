@@ -930,3 +930,4 @@ sub_0207294C = 0x0207294C | 1;
 sub_02017068 = 0x02017068 | 1;
 MapObjectManager_RestoreFromSave = 0x0205E648 | 1;
 Save_MapObjects_Get = 0x0203B9D0 | 1;
+PartyMenu_RefreshMonIcon = 0x0207ECE0 | 1;

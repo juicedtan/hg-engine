@@ -6,10 +6,12 @@
 #include "../include/constants/file.h"
 #include "../include/constants/item.h"
 #include "../include/constants/moves.h"
+#include "../include/constants/sndseq.h"
 #include "../include/constants/species.h"
 #include "../include/message.h"
 #include "../include/overlay.h"
 #include "../include/pokemon.h"
+#include "../include/sound.h"
 #include "../include/types.h"
 #include "../include/window.h"
 
@@ -31,6 +33,11 @@ extern u32 partyMenuSignal;
 // custom: scripts/testmode.py makes this file, so Shiny Swap only exists while test mode is on
 #if __has_include("../include/testmode_on.h")
 #define TESTMODE_SHINY_SWAP
+#define PARTY_MON_CONTEXT_MENU_ABILITY_SWAP (PARTY_MON_CONTEXT_MENU_MAX + 2)
+#define MSG_ABILITY_SWAP                    229
+#define MSG_ABILITY_IS_NOW                  230
+#define NARC_FILE_ABILITY_NAMES             720
+void LONG_CALL PartyMonContextMenuAction_AbilitySwap(struct PartyMenu *partyMenu, int *pState);
 #define PARTY_MON_CONTEXT_MENU_SHINY_SWAP (PARTY_MON_CONTEXT_MENU_MAX + 1)
 #define MSG_SHINY_SWAP                    227
 #define MSG_COLORS_CHANGED                228
@@ -88,6 +95,12 @@ u8 LONG_CALL sub_0207B0B0(struct PartyMenu *wk, u8 *buf)
                 buf[count] = PARTY_MON_CONTEXT_MENU_SHINY_SWAP;
                 ++count;
                 ReadMsgDataIntoString(wk->msgData, MSG_SHINY_SWAP, wk->contextMenuStrings[PARTY_MON_CONTEXT_MENU_FIELD_MOVES_BEGIN + fieldMoveIndex]);
+                ++fieldMoveIndex;
+            }
+            if (fieldMoveIndex < MAX_MON_MOVES) {
+                buf[count] = PARTY_MON_CONTEXT_MENU_ABILITY_SWAP;
+                ++count;
+                ReadMsgDataIntoString(wk->msgData, MSG_ABILITY_SWAP, wk->contextMenuStrings[PARTY_MON_CONTEXT_MENU_FIELD_MOVES_BEGIN + fieldMoveIndex]);
             }
 #endif
         } else {
@@ -148,6 +161,9 @@ void LONG_CALL sub_0207AFC4(struct PartyMenu *wk)
 #ifdef TESTMODE_SHINY_SWAP
             if (buf[i] == PARTY_MON_CONTEXT_MENU_SHINY_SWAP) {
                 wk->listMenuItems[i].value = (int)PartyMonContextMenuAction_ShinySwap;
+            }
+            if (buf[i] == PARTY_MON_CONTEXT_MENU_ABILITY_SWAP) {
+                wk->listMenuItems[i].value = (int)PartyMonContextMenuAction_AbilitySwap;
             }
 #endif
         }
@@ -231,19 +247,36 @@ void LONG_CALL PartyMonContextMenuAction_RotomCatalog(struct PartyMenu *partyMen
     *pState = PARTY_MENU_STATE_FORM_CHANGE_ANIM;
 }
 
+#define MSG_CHANGED_FORME 188
+void LONG_CALL PartyMenu_RefreshMonIcon(struct PartyMenu *partyMenu, u8 partySlot);
+
+// custom: closes the little menu, prints a message that starts with the pokémon's name, then goes back to picking a party member
+static void PartyMenu_PrintSwapMessageAndStay(struct PartyMenu *partyMenu, int *pState, struct PartyPokemon *mon, u32 msgId)
+{
+    ClearFrameAndWindow2(&partyMenu->windows[PARTY_MENU_WINDOW_ID_33], TRUE);
+    PartyMenu_DeleteContextMenuAndList(partyMenu);
+    PartyMenu_DisableMainScreenBlend_AfterYesNo();
+
+    String *string = NewString_ReadMsgData(partyMenu->msgData, msgId);
+    BufferBoxMonNickname(partyMenu->msgFormat, 0, &mon->box);
+    StringExpandPlaceholders(partyMenu->msgFormat, partyMenu->formattedStrBuf, string);
+    String_Delete(string);
+    PartyMenu_PrintMessageOnWindow34(partyMenu, -1, TRUE);
+    partyMenu->afterTextPrinterState = PARTY_MENU_STATE_3;
+    *pState = PARTY_MENU_STATE_WAIT_TEXT_PRINTER;
+}
+
 // custom: using relic song from the party menu swaps meloetta between its aria and pirouette forms
 void LONG_CALL PartyMonContextMenuAction_RelicSong(struct PartyMenu *partyMenu, int *pState)
 {
     struct PartyPokemon *mon = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
 
-    ClearFrameAndWindow2(&partyMenu->windows[PARTY_MENU_WINDOW_ID_33], TRUE);
-    PartyMenu_DeleteContextMenuAndList(partyMenu);
-    PartyMenu_DisableMainScreenBlend_AfterYesNo();
-    partyMenuSignal = 0;
-    partyMenu->args->species = GetMonData(mon, MON_DATA_FORM, NULL) ^ 1;
-    ChangePartyPokemonToForm(mon, partyMenu->args->species);
-    PartyMenu_FormChangeScene_Begin(partyMenu);
-    *pState = PARTY_MENU_STATE_FORM_CHANGE_ANIM;
+    u32 form = GetMonData(mon, MON_DATA_FORM, NULL) ^ 1;
+
+    ChangePartyPokemonToForm(mon, form);
+    PartyMenu_RefreshMonIcon(partyMenu, partyMenu->partyMonIndex);
+    PlayCry(SPECIES_MELOETTA, form);
+    PartyMenu_PrintSwapMessageAndStay(partyMenu, pState, mon, MSG_CHANGED_FORME);
 }
 
 #ifdef TESTMODE_SHINY_SWAP
@@ -277,14 +310,55 @@ void LONG_CALL PartyMonContextMenuAction_ShinySwap(struct PartyMenu *partyMenu, 
     struct PartyPokemon *mon = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
     u32 pid = GetShinySwapPID(mon);
 
-    ClearFrameAndWindow2(&partyMenu->windows[PARTY_MENU_WINDOW_ID_33], TRUE);
-    PartyMenu_DeleteContextMenuAndList(partyMenu);
-    PartyMenu_DisableMainScreenBlend_AfterYesNo();
-    partyMenuSignal = MSG_COLORS_CHANGED;
-    partyMenu->args->species = GetMonData(mon, MON_DATA_FORM, NULL); // no form change
     SetMonData(mon, MON_DATA_PERSONALITY, &pid);
-    PartyMenu_FormChangeScene_Begin(partyMenu);
-    *pState = PARTY_MENU_STATE_FORM_CHANGE_ANIM;
+    PlaySE(SEQ_SE_PL_W363);
+    PartyMenu_PrintSwapMessageAndStay(partyMenu, pState, mon, MSG_COLORS_CHANGED);
+}
+
+// goes first ability -> second ability -> hidden ability -> first ability, skipping empty and repeated ones
+void LONG_CALL PartyMonContextMenuAction_AbilitySwap(struct PartyMenu *partyMenu, int *pState)
+{
+    struct PartyPokemon *mon = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
+    u32 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    u32 form = GetMonData(mon, MON_DATA_FORM, NULL);
+    u32 pidSlot = GetMonData(mon, MON_DATA_PERSONALITY, NULL) & 1;
+    u32 current = GetMonData(mon, MON_DATA_ABILITY, NULL);
+    u32 abilities[3];
+    u32 slot;
+
+    abilities[0] = PokeFormNoPersonalParaGet(species, form, PERSONAL_ABILITY_1);
+    abilities[1] = PokeFormNoPersonalParaGet(species, form, PERSONAL_ABILITY_2);
+    abilities[2] = GetMonHiddenAbility(species, form);
+
+    if (GET_MON_HIDDEN_ABILITY_BIT(mon) && abilities[2] != 0) {
+        slot = 2;
+    } else if (abilities[1] != 0) {
+        slot = pidSlot ^ (GET_MON_SWAP_ABILITY_SLOT_BIT(mon) != 0);
+    } else {
+        slot = 0;
+    }
+
+    for (u32 i = 1; i < 3; i++) {
+        u32 next = (slot + i) % 3;
+        if (abilities[next] != 0 && abilities[next] != current) {
+            if ((GET_MON_HIDDEN_ABILITY_BIT(mon) != 0) != (next == 2)) {
+                TOGGLE_MON_HIDDEN_ABILITY_BIT(mon)
+            }
+            if (next != 2 && abilities[1] != 0 && (pidSlot ^ (GET_MON_SWAP_ABILITY_SLOT_BIT(mon) != 0)) != next) {
+                TOGGLE_MON_SWAP_ABILITY_SLOT_BIT(mon)
+            }
+            ResetPartyPokemonAbility(mon);
+            break;
+        }
+    }
+
+    MsgData *names = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, ARC_MSG_DATA, NARC_FILE_ABILITY_NAMES, HEAP_ID_PARTY_MENU);
+    String *name = NewString_ReadMsgData(names, GetMonData(mon, MON_DATA_ABILITY, NULL));
+    SetStringAsPlaceholder(partyMenu->msgFormat, 1, name, NULL);
+    String_Delete(name);
+    DestroyMsgData(names);
+    PlaySE(SEQ_SE_PL_W363);
+    PartyMenu_PrintSwapMessageAndStay(partyMenu, pState, mon, MSG_ABILITY_IS_NOW);
 }
 #endif
 
