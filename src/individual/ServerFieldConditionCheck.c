@@ -885,7 +885,7 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                     // sp->battlemon[battlerId].condition2 -= 1 << 13;
                     sp->binding_turns[battlerId]--;
                     if (sp->binding_turns[battlerId]) {
-                        sp->hp_calc_work = BattleDamageDivide(sp->battlemon[battlerId].maxhp * -1, 8);
+                        sp->hp_calc_work = BattleDamageDivide(sp->battlemon[battlerId].maxhp * -1, (sp->battlemon[battlerId].moveeffect.bindingMove == MOVE_SNAP_TRAP) ? 6 : 8); // custom: Snap Trap does 1/6
                         LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_BIND_EFFECT);
                     } else {
                         LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_BIND_END);
