@@ -33,7 +33,7 @@ _paralysis:
     GoTo _end
 
 _freeze:
-    // {0} thawed out!
+    // {0}’s frostbite was cured!
     PrintMessage 114, TAG_NICKNAME, BATTLER_CATEGORY_MSG_BATTLER_TEMP
     GoTo _end
 

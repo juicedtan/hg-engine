@@ -5,7 +5,7 @@
 
 _000:
     UpdateMonData OPCODE_FLAG_OFF, BATTLER_CATEGORY_MSG_TEMP, BMON_DATA_STATUS, STATUS_FREEZE
-    // {0} thawed out!
+    // {0}’s frostbite was cured!
     PrintMessage 114, TAG_NICKNAME, BATTLER_CATEGORY_MSG_TEMP
     Wait 
     SetHealthbarStatus BATTLER_CATEGORY_MSG_TEMP, BATTLE_ANIMATION_NONE

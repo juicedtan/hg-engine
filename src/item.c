@@ -8,7 +8,7 @@
 #include "../include/script.h"
 #include "../include/types.h"
 
-#define GFX_ITEM_DUMMY_ID  ((MAX_TOTAL_ITEM_NUM) * 2 + 2)
+#define GFX_ITEM_DUMMY_ID  ((MAX_TOTAL_ITEM_NUM + 1) * 2 + 2)
 #define GFX_ITEM_RETURN_ID ((MAX_TOTAL_ITEM_NUM + 1) * 2 + 4)
 #define NEW_ITEM_GFX       (797)
 

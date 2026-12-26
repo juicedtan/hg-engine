@@ -230,7 +230,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .type = TYPE_ICE,
             .accuracy = 100,
             .pp = 15,
-            .effectChance = 10,
+            .effectChance = 30,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
@@ -241,7 +241,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_FIRST_HEARTS,
             .contestType = CONTEST_BEAUTY,
         },
-        .description = "The foe is punched\\nwith an icy fist.\\nIt may leave the\\ntarget frozen.\\n",
+        .description = "The foe is punched\\nwith an icy fist.\\nIt may leave the\\ntarget frostbitten.\\n",
     },
 
     [MOVE_THUNDER_PUNCH] = {
@@ -1580,7 +1580,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .type = TYPE_ICE,
             .accuracy = 100,
             .pp = 10,
-            .effectChance = 10,
+            .effectChance = 30,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
@@ -1591,7 +1591,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_FIRST_HEARTS,
             .contestType = CONTEST_BEAUTY,
         },
-        .description = "The foe is struck\\nwith an icy-cold\\nbeam of energy.\\nIt may also freeze\\nthe target solid.",
+        .description = "The foe is struck\\nwith an icy-cold\\nbeam of energy.\\nIt may leave the\\ntarget frostbitten.",
     },
 
     [MOVE_BLIZZARD] = {
@@ -1607,7 +1607,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .type = TYPE_ICE,
             .accuracy = 70,
             .pp = 5,
-            .effectChance = 10,
+            .effectChance = 30,
         },
         .battle = {
             .target = RANGE_ADJACENT_OPPONENTS,
@@ -1618,7 +1618,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_FIRST_HEARTS,
             .contestType = CONTEST_BEAUTY,
         },
-        .description = "A howling blizzard is\\nsummoned to strike\\nthe foe.\\nIt may also freeze\\nthe target solid.",
+        .description = "A howling blizzard is\\nsummoned to strike\\nthe foe.\\nIt may leave the\\ntarget frostbitten.",
     },
 
     [MOVE_PSYBEAM] = {
@@ -4372,7 +4372,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_BASIC,
             .contestType = CONTEST_BEAUTY,
         },
-        .description = "The user strikes with\\na simultaneous three-\\nbeam attack. May also\\nparalyze, burn, or\\nfreeze the target.",
+        .description = "The user strikes with\\na simultaneous three-\\nbeam attack. May also\\nparalyze, burn, or\\nfrostbite the target.",
     },
 
     [MOVE_SUPER_FANG] = {
@@ -4901,7 +4901,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .type = TYPE_ICE,
             .accuracy = 100,
             .pp = 25,
-            .effectChance = 10,
+            .effectChance = 30,
         },
         .battle = {
             .target = RANGE_ADJACENT_OPPONENTS,
@@ -4912,7 +4912,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_BASIC,
             .contestType = CONTEST_BEAUTY,
         },
-        .description = "The user attacks with\\na chilling gust of\\npowdery snow.\\nIt may also freeze\\nthe target.",
+        .description = "The user attacks with\\na chilling gust of\\npowdery snow.\\nIt may leave the\\ntarget frostbitten.",
     },
 
     [MOVE_PROTECT] = {
@@ -11435,7 +11435,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .type = TYPE_ICE,
             .accuracy = 95,
             .pp = 15,
-            .effectChance = 10,
+            .effectChance = 30,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
@@ -11446,7 +11446,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_BASIC,
             .contestType = CONTEST_COOL,
         },
-        .description = "The user bites with\\ncold-infused fangs.\\nIt may also make the\\nfoe flinch or freeze.\\n",
+        .description = "The user bites with\\ncold-infused fangs.\\nIt may make the foe\\nflinch or leave it\\nfrostbitten.",
     },
 
     [MOVE_FIRE_FANG] = {
@@ -15566,7 +15566,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .type = TYPE_ICE,
             .accuracy = 100,
             .pp = 20,
-            .effectChance = 10,
+            .effectChance = 30,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
@@ -15577,7 +15577,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = 0,
             .contestType = CONTEST_BEAUTY,
         },
-        .description = "The user rapidly cools\\nthe target, possibly\\nleaving them frozen.\\nThis move is super\\neffective on Water.",
+        .description = "The user rapidly cools\\nthe target and may\\nleave it frostbitten.\\nThis move is super\\neffective on Water.",
     },
 
     [MOVE_DISARMING_VOICE] = {
@@ -22262,7 +22262,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .type = TYPE_PSYCHIC,
             .accuracy = 100,
             .pp = 10,
-            .effectChance = 10,
+            .effectChance = 30,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
@@ -22273,7 +22273,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = 0,
             .contestType = CONTEST_COOL,
         },
-        .description = "The user shoots its\\npsychic power from\\nits eyes to attack.\\nThis may also leave\\nthe target frozen.",
+        .description = "The user shoots its\\npsychic power from\\nits eyes to attack.\\nThis may leave the\\ntarget frostbitten.",
     },
 
     [MOVE_FIERY_WRATH] = {
@@ -22798,11 +22798,11 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_FREEZE_HIT,
             .split = SPLIT_SPECIAL,
-            .power = 80,
+            .power = 70,
             .type = TYPE_GHOST,
             .accuracy = 100,
             .pp = 10,
-            .effectChance = 20,
+            .effectChance = 30,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
@@ -22813,7 +22813,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = 0,
             .contestType = CONTEST_COOL,
         },
-        .description = "The user attacks the\\ntarget with spine-\\nchilling resentment.\\nIt may also freeze\\nthe target solid.",
+        .description = "Its power doubles if\\nthe target has a\\nstatus condition.\\nIt may leave the\\ntarget frostbitten.",
     },
 
     [MOVE_SHELTER] = {
@@ -25102,6 +25102,32 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .contestType = CONTEST_COOL,
         },
         .description = "The user swings its\\ntusks like a heavy\\naxe. It has a high\\ncritical-hit ratio.",
+    },
+    [MOVE_CHARADE] = {
+        .names = {
+            .name = "Charade",
+            .capsName = "CHARADE",
+            .fullName = "Charade",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_HIT,
+            .split = SPLIT_SPECIAL,
+            .power = 70,
+            .type = TYPE_NORMAL,
+            .accuracy = 100,
+            .pp = 20,
+            .effectChance = 0,
+        },
+        .battle = {
+            .target = RANGE_SINGLE_TARGET,
+            .priority = 0,
+            .flags = FLAG_MIRROR_MOVE | FLAG_PROTECT,
+        },
+        .contest = {
+            .appeal = 0,
+            .contestType = CONTEST_COOL,
+        },
+        .description = "This attack doubles\\nin power if the user\\nis poisoned, burned,\\nparalyzed or has\\nfrostbite.",
     },
     [NUM_OF_MOVES] = {
         .names = {

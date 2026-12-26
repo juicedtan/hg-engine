@@ -1232,7 +1232,9 @@ void BattleController_CheckRecharge(struct BattleSystem *bsys, struct BattleStru
 
 void BattleController_CheckSleepOrFrozen(struct BattleSystem *bsys, struct BattleStruct *ctx)
 {
+#ifndef FROSTBITE
     int effect = ctx->moveTbl[ctx->current_move_index].effect;
+#endif
 
     if (ctx->battlemon[ctx->attack_client].condition & STATUS_SLEEP) {
         if (ctx->field_condition & FIELD_CONDITION_UPROAR && GetBattlerAbility(ctx, ctx->attack_client) != ABILITY_SOUNDPROOF) {
@@ -1276,6 +1278,7 @@ void BattleController_CheckSleepOrFrozen(struct BattleSystem *bsys, struct Battl
         }
     }
 
+#ifndef FROSTBITE // custom: frostbite never stops a move
     if (ctx->battlemon[ctx->attack_client].condition & STATUS_FREEZE) {
         BOOL stayFrozen;
 #if FREEZE_GENERATION > 9
@@ -1312,6 +1315,7 @@ void BattleController_CheckSleepOrFrozen(struct BattleSystem *bsys, struct Battl
             return;
         }
     }
+#endif // FROSTBITE
 }
 
 void BattleController_CheckPP(struct BattleSystem *bsys, struct BattleStruct *ctx)

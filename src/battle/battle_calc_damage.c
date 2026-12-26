@@ -596,6 +596,15 @@ void CalcDamageOverall(void *bw, struct BattleStruct *sp)
 #endif // DEBUG_DAMAGE_ROLLS
         }
     }
+    // custom: frostbite halves special damage. this is ignored by charade
+    if (movesplit == SPLIT_SPECIAL && (sp->battlemon[attacker].condition & STATUS_FREEZE) && (moveno != MOVE_CHARADE)) {
+        damage = QMul_RoundDown(damage, UQ412__0_5);
+#ifdef DEBUG_DAMAGE_ROLLS
+        for (int u = 0; u < 16; u++) {
+            predamage[u] = QMul_RoundDown(predamage[u], UQ412__0_5);
+        }
+#endif // DEBUG_DAMAGE_ROLLS
+    }
 
 #ifdef DEBUG_DAMAGE_CALC
     debug_printf("\n=================\n");

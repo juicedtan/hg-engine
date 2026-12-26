@@ -1,1 +1,1 @@
-Custom item description
+An item to be held by a Pokémon.\nIt’s a bizarre orb that will afflict the\nholder with frostbite during battle.

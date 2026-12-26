@@ -670,6 +670,11 @@ void GetFlingOrPluckItemEffect(struct BattleSystem *bsys, struct BattleStruct *s
         sp->addeffect_type = SIDE_EFFECT_TYPE_INDIRECT;
         sp->flingScript = BATTLE_SUBSCRIPT_BURN;
         break;
+    case STEAL_EFFECT_FROSTBITE: // Frosted Orb
+        sp->state_client = target;
+        sp->addeffect_type = SIDE_EFFECT_TYPE_INDIRECT;
+        sp->flingScript = BATTLE_SUBSCRIPT_FREEZE;
+        break;
     case STEAL_EFFECT_ATK_UP: // Liechi Berry
         if (sp->battlemon[target].states[STAT_ATTACK] < 12) {
             sp->msg_work = STAT_ATTACK;

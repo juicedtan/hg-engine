@@ -44,6 +44,7 @@ testmode_elm:
     faceplayer
     giveitem_no_check ITEM_MASTER_BALL, 10
     giveitem_no_check ITEM_RARE_CANDY, 100
+    giveitem_no_check ITEM_FROSTED_ORB, 1
     closemsg
     goto orig + %d
     .balign 4, 0
@@ -96,7 +97,7 @@ def on(args):
         if p not in ex.split('\n'): ex = ex.rstrip('\n') + '\n' + p + '\n'
     write(EXCLUDE, ex)
     write(HOOK, '#!/bin/sh\n%s\necho "STOP: test mode is on. Run: python3 scripts/testmode.py off"\nexit 1\n' % MARK); os.chmod(HOOK, 0o755)
-    print('Test mode is ON. Talk to Elm for 10 Master Balls and 100 Rare Candies.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
+    print('Test mode is ON. Talk to Elm for 10 Master Balls, 100 Rare Candies and a Frosted Orb.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
     print('Now run: make -j4')
 
 if __name__ == '__main__':

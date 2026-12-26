@@ -211,6 +211,9 @@
 // Gen 9: a flat 20% chance to thaw every turn
 #define FREEZE_GENERATION GEN_LATEST
 
+// custom: FROSTBITE turns freeze into frostbite: it is burn for special attackers (1/16 max HP each turn, special damage halved)
+#define FROSTBITE
+
 // BLOCK_LEARNING_UNIMPLEMENTED_MOVES prevents learning moves that are not implemented
 // based on the move having FLAG_UNUSABLE_UNIMPLEMENTED
 #define BLOCK_LEARNING_UNIMPLEMENTED_MOVES

@@ -638,6 +638,8 @@ BOOL LONG_CALL TryGetSynchronizeStatusSubsequence(struct BattleStruct *sp, int *
         *seq_no = BATTLE_SUBSCRIPT_BURN;
     } else if (sp->battlemon[sp->battlerIdTemp].condition & STATUS_PARALYSIS) {
         *seq_no = BATTLE_SUBSCRIPT_PARALYZE;
+    } else if (sp->battlemon[sp->battlerIdTemp].condition & STATUS_FREEZE) {
+        *seq_no = BATTLE_SUBSCRIPT_FREEZE;
     }
 
     return *seq_no != 0;

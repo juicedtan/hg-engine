@@ -448,7 +448,7 @@ u32 __attribute__((section(".init"))) CalculateBallShakesInternal(void *bw, stru
 #ifdef DEBUG_CAPTURE_RATE_PERCENTAGES
         debug_printf("Need to apply status modifier\n");
 #endif
-        if (sp->battlemon[sp->defence_client].condition & (STATUS_SLEEP | STATUS_FREEZE)) {
+        if (sp->battlemon[sp->defence_client].condition & STATUS_SLEEP) { // custom: frostbite counts like burn
             statusModifier = UQ412__2_5;
         } else {
             statusModifier = UQ412__1_5;

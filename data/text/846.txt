@@ -59,8 +59,8 @@ The user drops onto the target with\nits full body weight. This may also\nleave 
 The target is scorched with an\nintense blast of fire. This may also\nleave the target with a burn.
 The target is blasted by a huge\nvolume of water launched under great\npressure.
 The user attacks everything around\nit by swamping its surroundings with\na giant wave.
-The target is struck with an\nicy-cold beam of energy. This may\nalso leave the target frozen.
-A howling blizzard is summoned to strike\nopposing Pokémon. This may also leave\nthe opposing Pokémon frozen.
+The target is struck with an\nicy-cold beam of energy. This may\nalso leave the target frostbitten.
+A howling blizzard is summoned to strike\nopposing Pokémon. This may also leave\nthe opposing Pokémon frostbitten.
 A powerful low kick that makes the target\nfall over. The heavier the target, the\ngreater the move’s power.
 A strong electric blast crashes down\non the target. This may also leave\nthe target with paralysis.
 A wicked thunderbolt is dropped on the\ntarget to inflict damage. This may also\nleave the target with paralysis.
@@ -73,7 +73,7 @@ The target is attacked with an intense\nblast of all-consuming fire.\nThis may a
 The user charges at the target and\nmay make it flinch.
 The user temporarily empties its mind\nto forget its concerns.\nThis sharply raises the user’s Sp. Def stat.
 The user drains the target’s blood.\nThe user’s HP is restored by half\nthe damage taken by the target.
-The user strikes with a simultaneous\nthree-beam attack. This may also\nburn, freeze, or paralyze the target.
+The user strikes with a simultaneous\nthree-beam attack. This may also\nburn, frostbite, or paralyze the target.
 The user creates a substitute for itself\nusing some of its own HP.\nThe substitute serves as the user’s decoy.
 An all-out attack that becomes more\npowerful the less HP the user has.
 Unsanitary sludge is hurled at the\ntarget. This may also poison the\ntarget.

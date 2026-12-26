@@ -16,15 +16,16 @@ a061_004:
     loadspritemaybe 6, 0, 2, 2
     loadspritemaybe 7, 0, 3, 3
     callfunction 78, 1, 0, "NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN", "NaN"
-    loadparticle 0, 27
+    loadparticle 0, 545
     waitstate
     unloadspriteresource
     resetsprite 0
     resetsprite 1
     resetsprite 2
     resetsprite 3
-    repeatse 2052, -117, 8, 2
-    addparticle 0, 6, 3
+    playsepan 2010, -117
+    addparticle 0, 2, 3
+    callfunction 34, 6, 2, 0, 1, 32594, 10, 0, "NaN", "NaN", "NaN", "NaN"
     waitparticle
     unloadparticle 0
     end

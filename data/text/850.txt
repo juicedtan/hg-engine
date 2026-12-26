@@ -364,7 +364,7 @@ The user attacks the enemy\nwith a pollen puff that\nexplodes.\rIf the target is
 The user switches places with a\nparty Pokémon in waiting, passing\nalong any stat changes.
 The user makes the ground under the\nfoe erupt with power. It may also\nlower the target’s Sp. Def.
 An all-out attack that becomes more\npowerful the less HP the user has.
-The foe is struck with an icy-cold\nbeam of energy. It may also freeze\nthe target solid.
+The foe is struck with an icy-cold\nbeam of energy. It may also leave\nthe target frostbitten.
 The user turns the ground into\nElectric Terrain for five turns,\npowering up Electric-type moves.\rPokémon on the ground can no longer\nfall asleep.
 The user turns the ground into\nGrassy Terrain for five turns.\nThis powers up Grass-type moves.
 This protects Pokémon on the ground\nfrom priority moves and powers up\nPsychic-type moves for five turns.
@@ -372,7 +372,7 @@ This protects Pokémon on the ground from\nstatus conditions and halves damage f
 The user stimulates its brain by\nthinking bad thoughts. It sharply\nraises the user’s Sp. Atk.
 The foe is attacked with an intense\nblast of all-consuming fire. It may\nalso leave the target with a burn.
 The foe is blasted by a huge volume\nof water launched under great\npressure.
-A howling blizzard is summoned to\nstrike the foe. It may also freeze\nthe target solid.
+A howling blizzard is summoned to\nstrike the foe. It may also leave\nthe target frostbitten.
 When used with its grass equivalent,\nits power increases and a vast sea\nof fire appears.
 When combined with its fire\nequivalent, its power increases and\na rainbow appears.
 When used with its water equivalent,\nits power increases and a vast swamp\nappears.

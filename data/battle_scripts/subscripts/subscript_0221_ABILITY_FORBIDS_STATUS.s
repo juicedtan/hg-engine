@@ -37,7 +37,7 @@ _paralysis:
     GoTo _updateHealthbar
 
 _freeze:
-    // {0} thawed out!
+    // {0}’s frostbite was cured!
     PrintMessage 114, TAG_NICKNAME, BATTLER_CATEGORY_MSG_TEMP
     GoTo _updateHealthbar
 

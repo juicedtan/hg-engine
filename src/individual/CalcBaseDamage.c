@@ -305,6 +305,7 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
         }
         break;
     case MOVE_HEX:
+    case MOVE_BITTER_MALICE: // custom
         if (DefendingMon.condition & STATUS_ALL || MoldBreakerAbilityCheck(sp, defender, defender, ABILITY_COMATOSE)) { // not affected by Mold Breaker
             movepower *= 2;
         }
@@ -456,6 +457,11 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
     switch (moveno) {
     case MOVE_FACADE:
         if (AttackingMon.condition & STATUS_FACADE_BOOST) {
+            basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__2_0);
+        }
+        break;
+    case MOVE_CHARADE: // custom: facade for special attackers, frostbite counts too
+        if (AttackingMon.condition & (STATUS_FACADE_BOOST | STATUS_FREEZE)) {
             basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__2_0);
         }
         break;

@@ -796,9 +796,9 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
             while (sp->scc_work < client_set_max) {
                 battlerId = sp->turnOrder[sp->scc_work];
 
-                if ((sp->battlemon[battlerId].condition & STATUS_BURN) && IsBattlerOnField(sp, battlerId)) {
+                if ((sp->battlemon[battlerId].condition & (STATUS_BURN | STATUS_FREEZE)) && IsBattlerOnField(sp, battlerId)) {
                     sp->battlerIdTemp = battlerId;
-                    LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_BURN_DAMAGE);
+                    LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, (sp->battlemon[battlerId].condition & STATUS_BURN) ? BATTLE_SUBSCRIPT_BURN_DAMAGE : BATTLE_SUBSCRIPT_FROSTBITE_DAMAGE);
                     sp->next_server_seq_no = sp->server_seq_no;
                     sp->server_seq_no = 22;
                     ret = 1;
@@ -1926,6 +1926,17 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                     // Handle Toxic Orb, Flame Orb, Sticky Barb
                     if (TryHeldItemNegativeEffect(bw, sp, battlerId) == TRUE) { // come back to this
                         ret = 1;
+                    } else if (HeldItemHoldEffectGet(sp, battlerId) == HOLD_EFFECT_FRZ_USER) { // custom: Frosted Orb
+                        if (sp->battlemon[battlerId].hp && sp->battlemon[battlerId].condition == 0) {
+                            sp->battlerIdTemp = battlerId;
+                            sp->state_client = battlerId;
+                            sp->item_work = sp->battlemon[battlerId].item;
+                            sp->addeffect_type = SIDE_EFFECT_TYPE_HELD_ITEM;
+                            LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_FREEZE);
+                            sp->next_server_seq_no = sp->server_seq_no;
+                            sp->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+                            ret = 1;
+                        }
                     } else {
                         // Handle White Herb
                         switch (HeldItemHoldEffectGet(sp, battlerId)) {
