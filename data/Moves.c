@@ -1281,7 +1281,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .split = SPLIT_STATUS,
             .power = 0,
             .type = TYPE_NORMAL,
-            .accuracy = 55,
+            .accuracy = 70,
             .pp = 15,
             .effectChance = 0,
         },
@@ -14860,11 +14860,11 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_SLEEP_HIT,
             .split = SPLIT_SPECIAL,
-            .power = 75,
+            .power = 85,
             .type = TYPE_NORMAL,
             .accuracy = 100,
             .pp = 10,
-            .effectChance = 10,
+            .effectChance = 20,
         },
         .battle = {
             .target = RANGE_ADJACENT_OPPONENTS,
@@ -14875,7 +14875,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = 0,
             .contestType = CONTEST_BEAUTY,
         },
-        .description = "The user sings an\\nancient song and\\nattacks the hearts of\\nthe listeners. It\\nmay induce sleep.",
+        .description = "An ancient song that\\nmay cause sleep. It\\nuses the higher of the\\nuser’s Attack or\\nSp. Atk.",
     },
 
     [MOVE_SECRET_SWORD] = {
@@ -18449,7 +18449,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Fire Lash",
         },
         .data = {
-            .effect = MOVE_EFFECT_LOWER_DEFENSE_HIT,
+            .effect = MOVE_EFFECT_LOWER_DEFENSE_2_HIT,
             .split = SPLIT_PHYSICAL,
             .power = ((CHAMPIONS_POWER_CHANGES) ? (90) : (80)),
             .type = TYPE_FIRE,
@@ -18466,7 +18466,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = 0,
             .contestType = CONTEST_COOL,
         },
-        .description = "The user strikes the\\ntarget with a burning\\nlash.\\nThis also lowers the\\ntarget’s Defense stat.",
+        .description = "The user strikes the\\ntarget with a burning\\nlash. This harshly\\nlowers the target’s\\nDefense stat.",
     },
 
     [MOVE_POWER_TRIP] = {
@@ -24767,18 +24767,18 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Alluring Voice",
         },
         .data = {
-            .effect = MOVE_EFFECT_HIT,
+            .effect = MOVE_EFFECT_CONFUSE_HIT,
             .split = SPLIT_SPECIAL,
             .power = 80,
             .type = TYPE_FAIRY,
             .accuracy = 100,
             .pp = 10,
-            .effectChance = 0,
+            .effectChance = 100,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
             .priority = 0,
-            .flags = FLAG_KEEP_HP_BAR | FLAG_MIRROR_MOVE | FLAG_UNUSABLE_IN_GEN_8 | FLAG_UNUSABLE_IN_GEN_9 | FLAG_UNUSABLE_UNIMPLEMENTED | FLAG_PROTECT,
+            .flags = FLAG_KEEP_HP_BAR | FLAG_MIRROR_MOVE | FLAG_PROTECT,
         },
         .contest = {
             .appeal = 0,
@@ -25076,6 +25076,32 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .contestType = CONTEST_COOL,
         },
         .description = "The user feeds on\\nthe fears of a foe.\\nIt recovers half the\\nHP the target lost.",
+    },
+    [MOVE_IRON_AXE] = {
+        .names = {
+            .name = "Iron Axe",
+            .capsName = "IRON AXE",
+            .fullName = "Iron Axe",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_HIGH_CRITICAL,
+            .split = SPLIT_PHYSICAL,
+            .power = 80,
+            .type = TYPE_STEEL,
+            .accuracy = 95,
+            .pp = 10,
+            .effectChance = 0,
+        },
+        .battle = {
+            .target = RANGE_SINGLE_TARGET,
+            .priority = 0,
+            .flags = FLAG_MIRROR_MOVE | FLAG_PROTECT | FLAG_CONTACT,
+        },
+        .contest = {
+            .appeal = 0,
+            .contestType = CONTEST_COOL,
+        },
+        .description = "The user swings its\\ntusks like a heavy\\naxe. It has a high\\ncritical-hit ratio.",
     },
     [NUM_OF_MOVES] = {
         .names = {

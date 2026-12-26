@@ -479,7 +479,7 @@ u16 PulseMoveTable[7] = {
     MOVE_WATER_PULSE,
 };
 
-u16 SlicingMoveTable[34] = {
+u16 SlicingMoveTable[35] = {
     MOVE_AERIAL_ACE,
     MOVE_AIR_CUTTER,
     MOVE_AIR_SLASH,
@@ -495,6 +495,7 @@ u16 SlicingMoveTable[34] = {
     MOVE_FALSE_SWIPE,
     MOVE_FURY_CUTTER,
     MOVE_FURY_SWIPES,
+    MOVE_IRON_AXE,
     MOVE_KOWTOW_CLEAVE,
     MOVE_LEAF_BLADE,
     MOVE_METAL_CLAW,
@@ -2627,6 +2628,7 @@ void LONG_CALL getEquivalentAttackAndDefense(struct BattleStruct *sp, u16 attack
         break;
     case MOVE_PHOTON_GEYSER:
     case MOVE_WAR_CRY:
+    case MOVE_RELIC_SONG: // custom
         if (tempPhysicalAttack > tempSpecialAttack) {
             *movesplit = SPLIT_PHYSICAL;
             *equivalentAttack = rawPhysicalAttack;
@@ -2634,7 +2636,7 @@ void LONG_CALL getEquivalentAttackAndDefense(struct BattleStruct *sp, u16 attack
         } else {
             *movesplit = SPLIT_SPECIAL;
             *equivalentAttack = rawSpecialAttack;
-            *equivalentDefense = rawPhysicalDefense;
+            *equivalentDefense = rawSpecialDefense;
         }
         break;
 

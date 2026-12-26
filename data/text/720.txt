@@ -323,3 +323,4 @@ Resonance
 Time Warp
 Soul Linked
 Wish Maker
+Resolve

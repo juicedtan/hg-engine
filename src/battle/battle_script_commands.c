@@ -1133,6 +1133,7 @@ BOOL btl_scr_cmd_24_jumptocurmoveeffectscript(void *bw UNUSED, struct BattleStru
         case MOVE_EFFECT_LOWER_SPEED_HIT:
         case MOVE_EFFECT_CONFUSE_HIT:
         case MOVE_EFFECT_LOWER_DEFENSE_HIT:
+        case MOVE_EFFECT_LOWER_DEFENSE_2_HIT: // custom: fire lash
         case MOVE_EFFECT_LOWER_SP_DEF_HIT:
         case MOVE_EFFECT_BURN_HIT:
         case MOVE_EFFECT_FLINCH_BURN_HIT:
@@ -1255,6 +1256,11 @@ BOOL btl_scr_cmd_24_jumptocurmoveeffectscript(void *bw UNUSED, struct BattleStru
                 sp->battlemon[sp->attack_client].sheer_force_flag = 1;
             }
         }
+    }
+
+    if (sp->current_move_index == MOVE_ALLURING_VOICE && effect == MOVE_EFFECT_CONFUSE_HIT
+        && (sp->defence_client >= 4 || !sp->moveConditionsFlags[sp->defence_client].anyStatRaisedThisTurn)) { // custom
+        effect = MOVE_EFFECT_HIT;
     }
 
     JumpToMoveEffectScript(sp, 30, effect);
@@ -2111,15 +2117,6 @@ BOOL BtlCmd_TryRestoreStatusOnSwitch(struct BattleSystem *bw, struct BattleStruc
     if ((sp->battlemon[client_no].hp) && (sp->sel_mons_no[client_no] != 6)) {
         pp = BattleWorkPokemonParamGet(bw, client_no, sp->sel_mons_no[client_no]);
         condition = GetMonData(pp, MON_DATA_STATUS, NULL);
-
-        // handle meloetta pirouette form changing back to normal when switched out
-        if ((sp->battlemon[client_no].species == SPECIES_MELOETTA)
-            && (sp->battlemon[client_no].form_no != 0)) {
-            u32 form_no = 0;
-            sp->battlemon[client_no].form_no = form_no;
-            BattleFormChange(client_no, sp->battlemon[client_no].form_no, bw, sp, 1);
-            SetMonData(pp, MON_DATA_FORM, (u8 *)&form_no);
-        }
 
         // can be suppressed
         int battlerAbility = GetBattlerAbility(sp, client_no);

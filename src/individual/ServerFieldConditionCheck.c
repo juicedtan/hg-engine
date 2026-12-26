@@ -2147,6 +2147,7 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                     sp->moveConditionsFlags[i].laserFocusTimer--;
                 }
                 sp->moveConditionsFlags[i].anyStatLoweredThisTurn = 0;
+                sp->moveConditionsFlags[i].anyStatRaisedThisTurn = 0;
                 sp->moveConditionsFlags[i].ejectPackFlag = 0;
 
                 if (sp->moveConditionsFlags[i].throatChopTimer > 0) {

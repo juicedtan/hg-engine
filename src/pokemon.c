@@ -597,6 +597,7 @@ void LoadIconChangeAnim(struct IconFormChangeData *work, struct PartyPokemon *mo
             GiratinaBoxPokemonFormChange(&mon->box);
             break;
         case SPECIES_SHAYMIN:
+        case SPECIES_MELOETTA: // custom
             work->duration = 35;
             work->fileId = 1;
             break;
@@ -618,6 +619,7 @@ void _EmitParticles(struct IconFormChangeData *partyMenu)
             PlaySE(SEQ_SE_PL_W467109);
             break;
         case SPECIES_SHAYMIN:
+        case SPECIES_MELOETTA: // custom
             QueueEmitterWithCallback(partyMenu->particleSystem, 0, particleEmitCallback, partyMenu);
             QueueEmitterWithCallback(partyMenu->particleSystem, 1, particleEmitCallback, partyMenu);
             PlaySE(SEQ_SE_PL_W363);

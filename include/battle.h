@@ -798,7 +798,8 @@ typedef struct MoveConditionsFlags {
     u8 usedRagePowder : 1;
     u8 fickleBeamBoosted : 1;
     u8 saltCured : 1; // custom: hurt by Salt Cure every turn until it switches out
-    u8 padding : 5;
+    u8 anyStatRaisedThisTurn : 1; // custom: for Alluring Voice
+    u8 padding : 4;
 
     OctolockFlags octolockFlags;
     SyrupBombFlags syrupBombFlags;
@@ -1893,7 +1894,7 @@ extern u16 BitingMoveTable[12];
 
 extern u16 PulseMoveTable[7];
 
-extern u16 SlicingMoveTable[34];
+extern u16 SlicingMoveTable[35];
 
 extern u16 sLowKickWeightToPower[6][2];
 

@@ -422,6 +422,7 @@
 #define MOVE_EFFECT_SALT_CURE         413
 #define MOVE_EFFECT_CELEBRATE         414
 #define MOVE_EFFECT_ATTACK_ORDER      415
+#define MOVE_EFFECT_LOWER_DEFENSE_2_HIT 416
 
 // define your custom move effects below like this
 // #define MOVE_EFFECT_CUSTOM_1 (MAX_BASE_MOVE_EFFECT_NUM + 1)

@@ -187,6 +187,7 @@ BOOL __attribute__((section(".init"))) btl_scr_cmd_33_statbuffchange(void *bw, s
             sp->mp.param[0] = CreateNicknameTag(sp, sp->state_client);
             sp->mp.param[1] = STAT_ATTACK + stattochange;
 
+            sp->moveConditionsFlags[sp->state_client].anyStatRaisedThisTurn = TRUE; // custom
             battlemon->states[STAT_ATTACK + stattochange] += statchange;
             if (battlemon->states[STAT_ATTACK + stattochange] > 12) {
                 battlemon->states[STAT_ATTACK + stattochange] = 12;

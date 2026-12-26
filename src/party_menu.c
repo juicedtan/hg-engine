@@ -25,6 +25,9 @@ u32 LONG_CALL getButtonColorDepressed(int selection);
 u32 LONG_CALL getButtonColorRaised(int selection);
 void PartyMenu_ShowRotomCatalogList(struct PartyMenu *partyMenu);
 
+void LONG_CALL PartyMonContextMenuAction_RelicSong(struct PartyMenu *partyMenu, int *pState);
+extern u32 partyMenuSignal;
+
 u8 LONG_CALL sub_0207B0B0(struct PartyMenu *wk, u8 *buf)
 {
     struct PartyPokemon *pp = Party_GetMonByIndex(wk->args->party, wk->partyMonIndex);
@@ -61,6 +64,9 @@ u8 LONG_CALL sub_0207B0B0(struct PartyMenu *wk, u8 *buf)
                 }
 
                 fieldEffect = MoveId_GetFieldEffectId(move);
+                if (move == MOVE_RELIC_SONG && GetMonData(pp, MON_DATA_SPECIES, NULL) == SPECIES_MELOETTA) { // custom: swaps form, see sub_0207AFC4
+                    fieldEffect = PARTY_MON_CONTEXT_MENU_MAX;
+                }
                 if (fieldEffect != 0xFF) {
                     buf[count] = fieldEffect;
                     ++count;
@@ -118,6 +124,13 @@ void LONG_CALL sub_0207AFC4(struct PartyMenu *wk)
     }
 
     PartyMenu_OpenContextMenu(wk, buf, numItems);
+    if (wk->args->context == PARTY_MENU_CONTEXT_0) { // custom: relic song gets its own action
+        for (u32 i = 0; i < numItems; i++) {
+            if (buf[i] == PARTY_MON_CONTEXT_MENU_MAX) {
+                wk->listMenuItems[i].value = (int)PartyMonContextMenuAction_RelicSong;
+            }
+        }
+    }
     Heap_FreeExplicit(HEAP_ID_PARTY_MENU, buf);
     sub_0207D1C8(wk);
     PartyMenu_PrintMessageOnWindow33(wk, -1, TRUE);
@@ -194,6 +207,21 @@ void LONG_CALL PartyMonContextMenuAction_RotomCatalog(struct PartyMenu *partyMen
     // TODO eventually expand PartyMenu_FormChangeScene_Begin with animations for Rotom
     PartyMenu_FormChangeScene_Begin(partyMenu);
     PartyMenu_DeleteContextMenuAndList(partyMenu);
+    *pState = PARTY_MENU_STATE_FORM_CHANGE_ANIM;
+}
+
+// custom: using relic song from the party menu swaps meloetta between its aria and pirouette forms
+void LONG_CALL PartyMonContextMenuAction_RelicSong(struct PartyMenu *partyMenu, int *pState)
+{
+    struct PartyPokemon *mon = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
+
+    ClearFrameAndWindow2(&partyMenu->windows[PARTY_MENU_WINDOW_ID_33], TRUE);
+    PartyMenu_DeleteContextMenuAndList(partyMenu);
+    PartyMenu_DisableMainScreenBlend_AfterYesNo();
+    partyMenuSignal = 0;
+    partyMenu->args->species = GetMonData(mon, MON_DATA_FORM, NULL) ^ 1;
+    ChangePartyPokemonToForm(mon, partyMenu->args->species);
+    PartyMenu_FormChangeScene_Begin(partyMenu);
     *pState = PARTY_MENU_STATE_FORM_CHANGE_ANIM;
 }
 

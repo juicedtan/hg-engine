@@ -230,22 +230,6 @@ BOOL BattleFormChangeCheck(void *bw, struct BattleStruct *sp, int *seq_no)
             break;
         }
 
-        // handle meloetta - change to/from pirouette form when using relic song
-        if ((sp->battlemon[client].species == SPECIES_MELOETTA)
-            && (sp->battlemon[client].hp)
-            && !(sp->waza_status_flag & MOVE_STATUS_FAILED)
-            && (sp->current_move_index == MOVE_RELIC_SONG && sp->waza_no_old[client] == MOVE_RELIC_SONG)
-            && (sp->battlemon[client].form_no < 2)
-            && (sp->relic_song_tracker & No2Bit(client)) // MoveCheckDamageNegatingAbilities triggers meloetta's form change if it can happen
-            && (sp->multiHitCount <= 1)) {
-            sp->relic_song_tracker &= ~No2Bit(client);
-            sp->battlemon[client].form_no ^= 1;
-            BattleFormChange(client, sp->battlemon[client].form_no, bw, sp, 1);
-            *seq_no = BATTLE_SUBSCRIPT_FORM_CHANGE;
-            ret = TRUE;
-            break;
-        }
-
         // handle genesect
         if ((sp->battlemon[client].species == SPECIES_GENESECT)
             && (sp->battlemon[client].hp)) {
