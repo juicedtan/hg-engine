@@ -150784,98 +150784,28 @@
   },
   "SPECIES_LILLIGANT_HISUIAN": {
     "LevelMoves": [
-      {
-        "Level": 0,
-        "Move": "MOVE_VICTORY_DANCE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_TEETER_DANCE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SOLAR_BLADE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_PETAL_BLIZZARD"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_AFTER_YOU"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ENTRAINMENT"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_LEAF_STORM"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_DEFOG"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ENERGY_BALL"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_LEAF_BLADE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_MAGICAL_LEAF"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_MEGA_KICK"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SUNNY_DAY"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SYNTHESIS"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_GIGA_DRAIN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SLEEP_POWDER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_STUN_SPORE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_GROWTH"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_LEECH_SEED"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_MEGA_DRAIN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ABSORB"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HELPING_HAND"
-      },
-      {
-        "Level": 5,
-        "Move": "MOVE_AXE_KICK"
-      }
+      { "Level": 0, "Move": "MOVE_VICTORY_DANCE" },
+      { "Level": 1, "Move": "MOVE_ABSORB" },
+      { "Level": 1, "Move": "MOVE_AFTER_YOU" },
+      { "Level": 1, "Move": "MOVE_ENTRAINMENT" },
+      { "Level": 1, "Move": "MOVE_TEETER_DANCE" },
+      { "Level": 1, "Move": "MOVE_GROWTH" },
+      { "Level": 1, "Move": "MOVE_SUNNY_DAY" },
+      { "Level": 1, "Move": "MOVE_HELPING_HAND" },
+      { "Level": 1, "Move": "MOVE_DEFOG" },
+      { "Level": 5, "Move": "MOVE_MAGICAL_LEAF" },
+      { "Level": 10, "Move": "MOVE_MEGA_DRAIN" },
+      { "Level": 15, "Move": "MOVE_LEECH_SEED" },
+      { "Level": 20, "Move": "MOVE_STUN_SPORE" },
+      { "Level": 24, "Move": "MOVE_SLEEP_POWDER" },
+      { "Level": 28, "Move": "MOVE_GIGA_DRAIN" },
+      { "Level": 32, "Move": "MOVE_LEAF_BLADE" },
+      { "Level": 36, "Move": "MOVE_SYNTHESIS" },
+      { "Level": 40, "Move": "MOVE_AXE_KICK" },
+      { "Level": 44, "Move": "MOVE_PETAL_BLIZZARD" },
+      { "Level": 48, "Move": "MOVE_VICTORY_DANCE" },
+      { "Level": 53, "Move": "MOVE_SOLAR_BLADE" },
+      { "Level": 58, "Move": "MOVE_CLOSE_COMBAT" }
     ],
     "MachineMoves": [
       "MOVE_ACROBATICS",

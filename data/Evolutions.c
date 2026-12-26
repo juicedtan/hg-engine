@@ -8389,7 +8389,7 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
     [SPECIES_PETILIL] = {
         .entries = {
             { EVO_STONE, ITEM_SUN_STONE, SPECIES_LILLIGANT },
-            { EVO_NONE, 0, SPECIES_NONE },
+            { EVO_STONE, ITEM_DAWN_STONE, MON_WITH_FORM(SPECIES_LILLIGANT, 1) },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
