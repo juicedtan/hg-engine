@@ -8416,8 +8416,8 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_BASCULIN] = {
         .entries = {
-            { EVO_NONE, 0, SPECIES_NONE },
-            { EVO_NONE, 0, SPECIES_NONE },
+            { EVO_LEVEL_MALE, 36, SPECIES_BASCULEGION },
+            { EVO_LEVEL_FEMALE, 36, MON_WITH_FORM(SPECIES_BASCULEGION, 1) },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -16774,8 +16774,8 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_BASCULIN_BLUE_STRIPED] = {
         .entries = {
-            { EVO_NONE, 0, SPECIES_NONE },
-            { EVO_NONE, 0, SPECIES_NONE },
+            { EVO_LEVEL_MALE, 36, SPECIES_BASCULEGION },
+            { EVO_LEVEL_FEMALE, 36, MON_WITH_FORM(SPECIES_BASCULEGION, 1) },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
@@ -16788,8 +16788,8 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_BASCULIN_WHITE_STRIPED] = {
         .entries = {
-            { EVO_LEVEL_MALE, 0, SPECIES_BASCULEGION },
-            { EVO_LEVEL_FEMALE, 0, MON_WITH_FORM(SPECIES_BASCULEGION, 1) },
+            { EVO_LEVEL_MALE, 36, SPECIES_BASCULEGION },
+            { EVO_LEVEL_FEMALE, 36, MON_WITH_FORM(SPECIES_BASCULEGION, 1) },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },

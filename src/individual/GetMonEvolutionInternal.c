@@ -412,7 +412,7 @@ u16 GetMonEvolutionInternal(struct Party *party, struct PartyPokemon *pokemon, u
     if (target) {
         u32 form = (evoTable[i].target & 0xF800) >> 11;
 
-        if (form) {
+        if (form || target == SPECIES_BASCULEGION) { // custom: Basculin keeps its stripes only if it does not evolve
             gEvolutionSceneOverride[0][0] = GetMonData(pokemon, MON_DATA_SPECIES, NULL);
             gEvolutionSceneOverride[0][1] = GetMonData(pokemon, MON_DATA_FORM, NULL);
             gEvolutionSceneOverride[1][0] = target;

@@ -73,7 +73,7 @@ void SetPartyPokemonParamsForEvoCutscene(struct PartyPokemon *mon, u16 *targetSp
         form = gEvolutionSceneOverride[1][1];
     }
     SetMonData(mon, MON_DATA_SPECIES, targetSpecies);
-    if (form) {
+    if (form || *targetSpecies == SPECIES_BASCULEGION || *targetSpecies == SPECIES_BASCULIN) { // custom
         SetMonData(mon, MON_DATA_FORM, &form);
     }
     if (clearEvoStructure) {
