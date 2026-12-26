@@ -255,6 +255,19 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
     case MOVE_RAGE_FIST: // custom: 50 power, plus 50 for each hit taken this battle (up to 350)
         movepower = 50 + 50 * sp->onceOnlyMoveConditionFlags[SanitizeClientForTeamAccess(bw, attacker)][sp->sel_mons_no[attacker]].timesHit;
         break;
+    case MOVE_LAST_RESPECTS: // custom: 50 power, plus 50 for each fainted ally in the party, up to 300
+        movepower = 50;
+        for (int i = 0; i < attackerPartySize; i++) {
+            struct PartyPokemon *mon = damageCalc->attackerParty[i];
+            u32 allySpecies = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, NULL);
+            if (i != sp->sel_mons_no[attacker] && allySpecies != SPECIES_NONE && allySpecies != SPECIES_EGG && GetMonData(mon, MON_DATA_HP, NULL) == 0) {
+                movepower += 50;
+            }
+        }
+        if (movepower > 300) {
+            movepower = 300;
+        }
+        break;
     // Dichotomous Base Power
     case MOVE_ACROBATICS:
         if (AttackingMon.item == ITEM_NONE) {
