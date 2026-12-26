@@ -28,6 +28,15 @@ void PartyMenu_ShowRotomCatalogList(struct PartyMenu *partyMenu);
 void LONG_CALL PartyMonContextMenuAction_RelicSong(struct PartyMenu *partyMenu, int *pState);
 extern u32 partyMenuSignal;
 
+// custom: scripts/testmode.py makes this file, so Shiny Swap only exists while test mode is on
+#if __has_include("../include/testmode_on.h")
+#define TESTMODE_SHINY_SWAP
+#define PARTY_MON_CONTEXT_MENU_SHINY_SWAP (PARTY_MON_CONTEXT_MENU_MAX + 1)
+#define MSG_SHINY_SWAP                    227
+#define MSG_COLORS_CHANGED                228
+void LONG_CALL PartyMonContextMenuAction_ShinySwap(struct PartyMenu *partyMenu, int *pState);
+#endif
+
 u8 LONG_CALL sub_0207B0B0(struct PartyMenu *wk, u8 *buf)
 {
     struct PartyPokemon *pp = Party_GetMonByIndex(wk->args->party, wk->partyMonIndex);
@@ -74,6 +83,13 @@ u8 LONG_CALL sub_0207B0B0(struct PartyMenu *wk, u8 *buf)
                     ++fieldMoveIndex;
                 }
             }
+#ifdef TESTMODE_SHINY_SWAP
+            if (fieldMoveIndex < MAX_MON_MOVES) { // there is only room for 4 of these
+                buf[count] = PARTY_MON_CONTEXT_MENU_SHINY_SWAP;
+                ++count;
+                ReadMsgDataIntoString(wk->msgData, MSG_SHINY_SWAP, wk->contextMenuStrings[PARTY_MON_CONTEXT_MENU_FIELD_MOVES_BEGIN + fieldMoveIndex]);
+            }
+#endif
         } else {
             buf[count] = PARTY_MON_CONTEXT_MENU_QUIT;
             ++count;
@@ -129,6 +145,11 @@ void LONG_CALL sub_0207AFC4(struct PartyMenu *wk)
             if (buf[i] == PARTY_MON_CONTEXT_MENU_MAX) {
                 wk->listMenuItems[i].value = (int)PartyMonContextMenuAction_RelicSong;
             }
+#ifdef TESTMODE_SHINY_SWAP
+            if (buf[i] == PARTY_MON_CONTEXT_MENU_SHINY_SWAP) {
+                wk->listMenuItems[i].value = (int)PartyMonContextMenuAction_ShinySwap;
+            }
+#endif
         }
     }
     Heap_FreeExplicit(HEAP_ID_PARTY_MENU, buf);
@@ -224,6 +245,48 @@ void LONG_CALL PartyMonContextMenuAction_RelicSong(struct PartyMenu *partyMenu, 
     PartyMenu_FormChangeScene_Begin(partyMenu);
     *pState = PARTY_MENU_STATE_FORM_CHANGE_ANIM;
 }
+
+#ifdef TESTMODE_SHINY_SWAP
+// finds a personality value with the opposite shininess that keeps the nature, the sex, the ability bit and the order the data is stored in
+static u32 GetShinySwapPID(struct PartyPokemon *mon)
+{
+    u32 pid = GetMonData(mon, MON_DATA_PERSONALITY, NULL);
+    u32 otid = GetMonData(mon, MON_DATA_OTID, NULL);
+    u32 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    u32 form = GetMonData(mon, MON_DATA_FORM, NULL);
+    u32 ids = (otid >> 16) ^ (otid & 0xFFFF);
+    u32 sex = GrabSexFromSpeciesAndForm(species, pid, form);
+    u32 first = MonIsShiny(mon) ? 0x100 : 0; // 0-7 is shiny
+    u32 last = MonIsShiny(mon) ? 0x200 : 8;
+
+    for (u32 i = 0; i < 0x1000; i++) {
+        u32 low = (pid & 0xE001) | ((((pid >> 1) + i) & 0xFFF) << 1);
+        for (u32 value = first; value < last; value++) {
+            u32 high = low ^ ids ^ value;
+            u32 newPid = (high << 16) | low;
+            if (((newPid ^ pid) & 0x3E001) == 0 && newPid % 25 == pid % 25 && GrabSexFromSpeciesAndForm(species, newPid, form) == sex) {
+                return newPid;
+            }
+        }
+    }
+    return pid;
+}
+
+void LONG_CALL PartyMonContextMenuAction_ShinySwap(struct PartyMenu *partyMenu, int *pState)
+{
+    struct PartyPokemon *mon = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
+    u32 pid = GetShinySwapPID(mon);
+
+    ClearFrameAndWindow2(&partyMenu->windows[PARTY_MENU_WINDOW_ID_33], TRUE);
+    PartyMenu_DeleteContextMenuAndList(partyMenu);
+    PartyMenu_DisableMainScreenBlend_AfterYesNo();
+    partyMenuSignal = MSG_COLORS_CHANGED;
+    partyMenu->args->species = GetMonData(mon, MON_DATA_FORM, NULL); // no form change
+    SetMonData(mon, MON_DATA_PERSONALITY, &pid);
+    PartyMenu_FormChangeScene_Begin(partyMenu);
+    *pState = PARTY_MENU_STATE_FORM_CHANGE_ANIM;
+}
+#endif
 
 void LONG_CALL PartyMonContextMenuAction_QuitToBag(struct PartyMenu *partyMenu, int *pState)
 {

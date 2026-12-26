@@ -225,3 +225,5 @@ Lawn Mower
 Light Bulb
 Microwave Oven
 Washing Machine
+Shiny Swap
+{STRVAR_1 0, 0, 0}’s colors changed!\r

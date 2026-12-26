@@ -10,6 +10,7 @@ ROM, ENC = 'rom.nds', 'data/Encounters.c'
 ELM = 'data/scr_seq/scr_seq_00843_testmode_elm.s'  # script 843 is Elm's lab, entry 0 is talking to Elm
 SAVED, HOOK, EXCLUDE = '.git/testmode_Encounters.c', '.git/hooks/pre-commit', '.git/info/exclude'
 MARK = '# made by testmode.py'
+FLAG, MENU = 'include/testmode_on.h', 'src/party_menu.c'  # adds Shiny Swap to the party menu
 ELM_START = struct.pack('<HHHH', 73, 1500, 96, 104)  # play_se select, lockall, faceplayer
 
 def stop(msg): sys.exit('STOP, nothing was changed: ' + msg)
@@ -42,6 +43,7 @@ testmode_elm:
     lockall
     faceplayer
     giveitem_no_check ITEM_MASTER_BALL, 10
+    giveitem_no_check ITEM_RARE_CANDY, 100
     closemsg
     goto orig + %d
     .balign 4, 0
@@ -68,6 +70,8 @@ def encounters(level, names):
 def put_back():
     if os.path.exists(SAVED): os.replace(SAVED, ENC)
     if os.path.exists(ELM): os.remove(ELM)
+    if os.path.exists(FLAG): os.remove(FLAG)
+    os.utime(MENU)  # so make builds it again
     if os.path.exists(HOOK) and MARK in read(HOOK): os.remove(HOOK)
 
 def on(args):
@@ -86,10 +90,13 @@ def on(args):
     if new:
         write(SAVED, read(ENC)); write(ENC, new)
     write(ELM, source)
+    write(FLAG, '// made by scripts/testmode.py, never commit this\n'); os.utime(MENU)
     ex = read(EXCLUDE) if os.path.exists(EXCLUDE) else ''
-    if ELM not in ex: write(EXCLUDE, ex.rstrip('\n') + '\n' + ELM + '\n')
+    for p in (ELM, FLAG):
+        if p not in ex.split('\n'): ex = ex.rstrip('\n') + '\n' + p + '\n'
+    write(EXCLUDE, ex)
     write(HOOK, '#!/bin/sh\n%s\necho "STOP: test mode is on. Run: python3 scripts/testmode.py off"\nexit 1\n' % MARK); os.chmod(HOOK, 0o755)
-    print('Test mode is ON. Talk to Elm for 10 Master Balls.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
+    print('Test mode is ON. Talk to Elm for 10 Master Balls and 100 Rare Candies.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
     print('Now run: make -j4')
 
 if __name__ == '__main__':
