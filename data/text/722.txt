@@ -120,7 +120,7 @@ The Pokémon may gather\nHoney from somewhere.
 The Pokémon can check\nthe foe’s held item.
 Powers up moves that\nhave recoil damage.
 Changes type to match\nthe held Plate.
-Powers up party Pokémon\nwhen it is sunny.
+Grass moves bring sun.\nBoosts allies in sun.
 Reduces a sleeping\nfoe’s HP.
 Steals an item when\nhit by another Pokémon.
 Removes added effects to\nincrease move damage.

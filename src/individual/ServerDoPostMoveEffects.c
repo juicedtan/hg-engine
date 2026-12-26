@@ -1653,6 +1653,22 @@ int LONG_CALL Activate_Moxie_BeastBoost_Others(void *bsys, struct BattleStruct *
         }
         break;
     }
+    case ABILITY_FLOWER_GIFT: // custom: using a Grass move brings the sun
+        if (GetAdjustedMoveType(ctx, ctx->attack_client, ctx->current_move_index) == TYPE_GRASS
+            && !ctx->futureSightHitTurn
+            && ctx->battlemon[ctx->attack_client].hp
+            && (ctx->waza_status_flag & WAZA_STATUS_FLAG_NO_OUT) == 0
+            // already sunny, or weather that cannot be replaced
+            && (ctx->field_condition & (FIELD_CONDITION_SUN_ALL | FIELD_CONDITION_HEAVY_RAIN | FIELD_CONDITION_STRONG_WINDS | FIELD_CONDITION_OVERWORLD_WEATHER_ANY)) == 0) {
+            ctx->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
+            ctx->state_client = ctx->attack_client;
+            ctx->battlerIdTemp = ctx->attack_client;
+            LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_DROUGHT);
+            ctx->next_server_seq_no = ctx->server_seq_no;
+            ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+            return TRUE;
+        }
+        break;
     case ABILITY_RESONANCE: // custom: using a sound move raises one random stat (never accuracy or evasion)
         if (ctx->oneTurnFlag[ctx->attack_client].numberOfKOs) { // already done for this move
             ctx->oneTurnFlag[ctx->attack_client].numberOfKOs = 0;

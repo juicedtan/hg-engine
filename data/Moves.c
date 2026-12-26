@@ -12266,13 +12266,13 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Attack Order",
         },
         .data = {
-            .effect = MOVE_EFFECT_HIGH_CRITICAL,
+            .effect = MOVE_EFFECT_ATTACK_ORDER,
             .split = SPLIT_PHYSICAL,
             .power = 90,
             .type = TYPE_BUG,
             .accuracy = 100,
             .pp = 15,
-            .effectChance = 0,
+            .effectChance = 100,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
@@ -12283,7 +12283,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_VOLTAGE_HEARTS,
             .contestType = CONTEST_SMART,
         },
-        .description = "The user calls out\\nits underlings to\\npummel the foe.\\nIt has a high\\ncritical-hit ratio.",
+        .description = "The user calls its\\nunderlings to pummel\\nthe foe. High crit\\nratio. Raises the\\nuser’s Attack.",
     },
 
     [MOVE_DEFEND_ORDER] = {

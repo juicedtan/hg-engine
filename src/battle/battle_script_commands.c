@@ -1230,6 +1230,7 @@ BOOL btl_scr_cmd_24_jumptocurmoveeffectscript(void *bw UNUSED, struct BattleStru
                 sheer_force_active = TRUE;
                 break;
             case MOVE_EFFECT_HIGH_CRITICAL_RAISE_SPEED_HIT: // esper wing
+            case MOVE_EFFECT_ATTACK_ORDER: // custom
                 effect = MOVE_EFFECT_HIGH_CRITICAL;
                 sheer_force_active = TRUE;
                 break;
