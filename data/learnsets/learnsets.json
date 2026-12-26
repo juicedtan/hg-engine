@@ -62182,70 +62182,24 @@
   },
   "SPECIES_FLOATZEL": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_GROWL"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_QUICK_ATTACK"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_CRUNCH"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_ICE_FANG"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SOAK"
-      },
-      {
-        "Level": 15,
-        "Move": "MOVE_WATER_GUN"
-      },
-      {
-        "Level": 18,
-        "Move": "MOVE_BITE"
-      },
-      {
-        "Level": 21,
-        "Move": "MOVE_SWIFT"
-      },
-      {
-        "Level": 24,
-        "Move": "MOVE_AQUA_JET"
-      },
-      {
-        "Level": 29,
-        "Move": "MOVE_DOUBLE_HIT"
-      },
-      {
-        "Level": 35,
-        "Move": "MOVE_WHIRLPOOL"
-      },
-      {
-        "Level": 41,
-        "Move": "MOVE_LIQUIDATION"
-      },
-      {
-        "Level": 46,
-        "Move": "MOVE_AQUA_TAIL"
-      },
-      {
-        "Level": 51,
-        "Move": "MOVE_AGILITY"
-      },
-      {
-        "Level": 57,
-        "Move": "MOVE_HYDRO_PUMP"
-      },
-      {
-        "Level": 62,
-        "Move": "MOVE_WAVE_CRASH"
-      }
+      { "Level": 1, "Move": "MOVE_GROWL" },
+      { "Level": 1, "Move": "MOVE_QUICK_ATTACK" },
+      { "Level": 1, "Move": "MOVE_SOAK" },
+      { "Level": 1, "Move": "MOVE_WATER_GUN" },
+      { "Level": 18, "Move": "MOVE_BITE" },
+      { "Level": 21, "Move": "MOVE_SWIFT" },
+      { "Level": 24, "Move": "MOVE_AQUA_JET" },
+      { "Level": 29, "Move": "MOVE_DOUBLE_HIT" },
+      { "Level": 33, "Move": "MOVE_ICE_FANG" },
+      { "Level": 36, "Move": "MOVE_FLIP_TURN" },
+      { "Level": 39, "Move": "MOVE_CRUNCH" },
+      { "Level": 42, "Move": "MOVE_LIQUIDATION" },
+      { "Level": 45, "Move": "MOVE_LOW_KICK" },
+      { "Level": 48, "Move": "MOVE_BULK_UP" },
+      { "Level": 51, "Move": "MOVE_AGILITY" },
+      { "Level": 54, "Move": "MOVE_ICE_SPINNER" },
+      { "Level": 58, "Move": "MOVE_HYDRO_PUMP" },
+      { "Level": 62, "Move": "MOVE_WAVE_CRASH" }
     ],
     "MachineMoves": [
       "MOVE_AGILITY",
@@ -62284,6 +62238,7 @@
       "MOVE_ICE_SPINNER",
       "MOVE_ICY_WIND",
       "MOVE_IRON_TAIL",
+      "MOVE_KNOCK_OFF",
       "MOVE_LIQUIDATION",
       "MOVE_LOW_KICK",
       "MOVE_LOW_SWEEP",
@@ -62294,6 +62249,7 @@
       "MOVE_PAYBACK",
       "MOVE_POWER_UP_PUNCH",
       "MOVE_PROTECT",
+      "MOVE_PSYCHIC_FANGS",
       "MOVE_RAIN_DANCE",
       "MOVE_REST",
       "MOVE_RETURN",
@@ -72861,50 +72817,18 @@
   },
   "SPECIES_DARKRAI": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_DISABLE"
-      },
-      {
-        "Level": 11,
-        "Move": "MOVE_QUICK_ATTACK"
-      },
-      {
-        "Level": 20,
-        "Move": "MOVE_HYPNOSIS"
-      },
-      {
-        "Level": 29,
-        "Move": "MOVE_SUCKER_PUNCH"
-      },
-      {
-        "Level": 38,
-        "Move": "MOVE_NIGHT_SHADE"
-      },
-      {
-        "Level": 47,
-        "Move": "MOVE_DOUBLE_TEAM"
-      },
-      {
-        "Level": 57,
-        "Move": "MOVE_HAZE"
-      },
-      {
-        "Level": 66,
-        "Move": "MOVE_DARK_VOID"
-      },
-      {
-        "Level": 75,
-        "Move": "MOVE_NASTY_PLOT"
-      },
-      {
-        "Level": 84,
-        "Move": "MOVE_DREAM_EATER"
-      },
-      {
-        "Level": 93,
-        "Move": "MOVE_DARK_PULSE"
-      }
+      { "Level": 1, "Move": "MOVE_DISABLE" },
+      { "Level": 11, "Move": "MOVE_QUICK_ATTACK" },
+      { "Level": 20, "Move": "MOVE_HYPNOSIS" },
+      { "Level": 29, "Move": "MOVE_SUCKER_PUNCH" },
+      { "Level": 38, "Move": "MOVE_NIGHT_SHADE" },
+      { "Level": 43, "Move": "MOVE_NIGHT_SIPHON" },
+      { "Level": 47, "Move": "MOVE_DOUBLE_TEAM" },
+      { "Level": 57, "Move": "MOVE_HAZE" },
+      { "Level": 66, "Move": "MOVE_DARK_VOID" },
+      { "Level": 75, "Move": "MOVE_NASTY_PLOT" },
+      { "Level": 84, "Move": "MOVE_DREAM_EATER" },
+      { "Level": 93, "Move": "MOVE_DARK_PULSE" }
     ],
     "MachineMoves": [
       "MOVE_AERIAL_ACE",
