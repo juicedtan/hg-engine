@@ -980,4 +980,5 @@ const u16 UNUSED PokeFormDataTbl[][32] =
         NEEDS_REVERSION | SPECIES_TERAPAGOS_TERASTAL,
         NEEDS_REVERSION | SPECIES_TERAPAGOS_STELLAR,
     },
+    [SPECIES_GULOONE] = { 0 }, // no other forms, keeps the table long enough
 };

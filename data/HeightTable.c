@@ -1090,6 +1090,7 @@ const HeightTableEntry __data[] =
     [SPECIES_IRON_CROWN] = { -1, 0, -1, 0 },
     [SPECIES_TERAPAGOS] = { 0, 0, 0, 0 },
     [SPECIES_PECHARUNT] = { -1, 10, -1, 0 },
+    [SPECIES_GULOONE] = { 0, 0, 8, 8 },
     [SPECIES_MEGA_VENUSAUR] = { 0, 0, 0, 0 },
     [SPECIES_MEGA_CHARIZARD_X] = { 1, 1, 0, 0 },
     [SPECIES_MEGA_CHARIZARD_Y] = { 1, 1, 0, 0 },

@@ -1031,6 +1031,7 @@ const u16 UNUSED BaseExperienceTable[] =
     [SPECIES_IRON_CROWN                  ] = 295,
     [SPECIES_TERAPAGOS                   ] = 90,
     [SPECIES_PECHARUNT                   ] = 300,
+    [SPECIES_GULOONE                     ] = 239,
     [SPECIES_MEGA_VENUSAUR               ] = 313,
     [SPECIES_MEGA_CHARIZARD_X            ] = 317,
     [SPECIES_MEGA_CHARIZARD_Y            ] = 317,

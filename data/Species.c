@@ -61333,6 +61333,63 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
     },
 
+    [SPECIES_GULOONE] = {
+        .textData = {
+            .name = "Guloone",
+            .pokedexEntry = "It prowls low to the ground and never\\nbacks down. Its long claws tear through\\nfrozen soil and thick hides alike.",
+            .classification = "Ravager Pokémon",
+            .height = "3’11”",
+            .weight = "105.8 lbs.",
+        },
+        .speciesData = {
+            .baseStats = {
+                .hp = 98,
+                .attack = 124,
+                .defense = 81,
+                .spAttack = 45,
+                .spDefense = 72,
+                .speed = 110,
+            },
+            .types = { TYPE_NORMAL, TYPE_GROUND },
+            .catchRate = 45,
+            .baseExpRewardPadding = 0,
+            .evYields = {
+                .hp = 0,
+                .attack = 3,
+                .defense = 0,
+                .spAttack = 0,
+                .spDefense = 0,
+                .speed = 0,
+            },
+            .wildHeldItems = {
+                .common = ITEM_NONE,
+                .rare = ITEM_NONE,
+            },
+            .genderRatio = 127,
+            .hatchCycles = 15,
+            .baseFriendship = 50,
+            .expRate = GROWTH_MEDIUM_FAST,
+            .eggGroups = { EGG_GROUP_FIELD, EGG_GROUP_FIELD },
+            .abilities = { ABILITY_TOUGH_CLAWS, ABILITY_SCRAPPY },
+            .safariFleeRate = 0,
+            .bodyColor = BODY_COLOR_BROWN,
+            .flipSprite = 0,
+        },
+        .metricsData = {
+            .heightDecimetres = 12,
+            .weightHectograms = 480,
+            .bodyType = DEX_SEARCH_BODYTYPE_QUADRUPED,
+            .femaleTrainerScale = 272,
+            .femalePokemonScale = 256,
+            .maleTrainerScale = 256,
+            .malePokemonScale = 256,
+            .femaleTrainerYOffset = 8,
+            .femalePokemonYOffset = 10,
+            .maleTrainerYOffset = 9,
+            .malePokemonYOffset = 10,
+        },
+    },
+
     [SPECIES_MEGA_VENUSAUR] = {
         .textData = {
             .name = "-----",
