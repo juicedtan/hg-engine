@@ -24892,7 +24892,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = 0,
             .contestType = CONTEST_COOL,
         },
-        .description = "The user strikes\\nreactively, making the\\ntarget flinch. This move\\nfails if the target is\\nnot readying a priority\\rmove.",
+        .description = "The target flinches.\\nThis move fails if the\\ntarget is not readying a\\npriority move.",
     },
 
     [MOVE_MALIGNANT_CHAIN] = {

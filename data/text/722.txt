@@ -126,7 +126,7 @@ Steals an item when\nhit by another Pokémon.
 Removes added effects to\nincrease move damage.
 Makes stat changes\nhave an opposite effect.
 Makes the opponents\nunable to eat Berries.
-When its stats are lowered\nits Attack increases.
+Its Attack rises when its\nstats are lowered.
 Lowers stats when\nHP becomes half or less.
 May disable a move\nused on the Pokémon.
 May heal an ally’s\nstatus conditions.
@@ -137,25 +137,25 @@ Halves the\nPokémon’s weight.
 Reduces damage\nwhen HP is full.
 Powers up physical\nattacks when poisoned.
 Powers up special\nattacks when burned.
-May create another Berry\nafter one is used.
+May make another Berry\nafter using one.
 Anticipates an ally’s\nattack and dodges it.
 Sharply raises one stat\nand lowers another.
-Protects the Pokémon from\ndamage from weather.
-May poison targets when\na Pokémon makes contact.
+Protects the Pokémon\nfrom weather and powder.
+May poison targets when\nit makes contact.
 Restores a little HP when\nwithdrawn from battle.
-Protects from\nDefense-lowering attacks.
+Protects its Defense\nfrom being lowered.
 Boosts the Pokémon’s\nSpeed in a sandstorm.
 Makes status moves more\nlikely to miss.
 Boosts move power when\nthe Pokémon moves last.
 Comes out disguised as\nthe Pokémon in back.
 It transforms itself into\nthe Pokémon it is facing.
 Passes through the foe’s\nbarrier and strikes.
-Contact with this Pokémon\nspreads this Ability.
-Boosts Attack after\nknocking out any Pokémon.
+Contact with it spreads\nthis Ability.
+Boosts Attack after\nknocking out a foe.
 Raises Attack when\nhit by a Dark-type move.
 Some move types scare\nit and boost its Speed.
 Reflects\nstatus-changing moves.
-Boosts Attack when\nhit by a Grass-type move.
+Boosts Attack when hit\nby a Grass move.
 Gives priority to\na status move.
 Boosts certain moves’\npower in a sandstorm.
 Inflicts damage to\nthe Pokémon on contact.
@@ -163,58 +163,58 @@ Changes the Pokémon’s\nshape when HP is halved.
 Boosts its and allies’\ndamage and accuracy.
 Moves can be used\nregardless of Abilities.
 Moves can be used\nregardless of Abilities.
-Protects against attacks\nthat limit move choices.
-Protects Grass-type allies\nfrom stat/status effects.
-Restores HP as well when\nthe Pokémon eats a Berry.
-It changes type to that\nof the move it’s about to use.
+Protects from attacks\nthat limit move choices.
+Protects Grass allies\nfrom drops and status.
+Restores HP as well when\nit eats a Berry.
+Changes to the type of\neach move it uses.
 Halves the damage from\nphysical moves.
 Steals the held item of\na Pokémon it hits.
-Protects the Pokémon from\nsome ball and bomb moves.
+Protects the Pokémon\nfrom ball and bomb moves.
 Sharply boosts Sp. Atk\nwhen a stat is lowered.
 Boosts the power of\nbiting moves.
-Normal-type moves become\nIce-type and powered up.
-Prevents itself and\nallies from falling asleep.
-Changes between Blade and\nShield Forme with attacks.
+Normal moves become\nIce and stronger.
+Keeps itself and its\nallies from sleeping.
+Changes between Blade\nand Shield Formes.
 Gives priority to\nFlying-type moves.
 Powers up aura and\npulse moves.
 Boosts the Defense stat\non Grassy Terrain.
-Passes its held item to\nan ally that has used theirs.
+Passes its held item to\nan ally that used theirs.
 Powers up moves that\nmake direct contact.
-Normal-type moves become\nFairy-type and powered up.
-Contact with it lowers the\nattacker’s Speed stat.
-Normal-type moves become\nFlying-type and power up.
+Normal moves become\nFairy and stronger.
+Contact with it lowers\nthe attacker’s Speed.
+Normal moves become\nFlying and stronger.
 Parent and child\neach attacks.
-Powers up each Pokémon’s\nDark-type moves.
-Powers up each Pokémon’s\nFairy-type moves.
+Powers up everyone’s\nDark moves.
+Powers up everyone’s\nFairy moves.
 The effects of “Aura”\nAbilities are reversed.
-Changes the weather\nto nullify Fire-type moves.
-Changes the weather\nto nullify Water-type moves.
-Alters weather to\nremove Flying-type’s weaknesses.
+Changes the weather to\nnullify Fire moves.
+Changes the weather to\nnullify Water moves.
+The weather removes\nFlying weaknesses.
 Boosts Defense when\nhit by an attack.
 Wimpily switches out if its\nHP becomes half or less.
 Switches out if its HP\nbecomes half or less.
 Blocks Water moves and\nraises both defenses.
-Its attacks are critical\nhits if target is poisoned.
+Always lands critical hits\non poisoned targets.
 Its shell breaks if its\nHP becomes half or less.
 Deals doubles damage to\na target’s replacement.
-Weakens incoming Fire-type\nmoves and prevents burns.
+Weakens Fire moves and\nprevents burns.
 Powers up\nSteel-type moves.
-Ups Sp. Atk if a hit\nmakes its HP half or less.
-Boosts the Pokémon’s\nSpeed stat in a hailstorm.
-Uses moves without\nmaking contact with the target.
+Ups Sp. Atk if a hit takes\nit to half HP or less.
+Boosts the Pokémon’s\nSpeed in a hailstorm.
+Its moves never make\ncontact with the target.
 Its sound-based moves\nbecome Water-type.
 Gives priority to\na healing move.
-Normal-type moves become\nElectric-type and powered.
+Normal moves become\nElectric and stronger.
 Doubles Speed on\nElectric Terrain.
 Forms a powerful school\nwhile it has a lot of HP.
-Its shroud protects it\nfrom an attack just once.
-Defeating a foe\nlets it become Ash-Greninja.
-Changes with other Cells\nif HP becomes half or less.
+Its disguise protects it\nfrom one attack.
+Defeating a foe turns it\ninto Ash-Greninja.
+Changes Forme when HP\nis half or less.
 It can poison Steel- and\nPoison-type targets.
-It’s always drowsing, and\nattacks without waking.
+It’s always drowsing and\ncan attack asleep.
 Makes foes unable to\nuse priority attacks.
-Damages an attacker that\nlands the finishing hit.
-Repeats another Pokémon’s\ndance move immediately.
+Hurts an attacker that\nknocks it out.
+Copies another Pokémon’s\ndance move right away.
 Powers up ally\nPokémon’s special moves.
 Resists contact damage\nbut weaker to Fire-type.
 Makes foes unable to\nuse priority attacks.
@@ -234,43 +234,43 @@ Reduces damage from\nsuper-effective attacks.
 Powers up moves that\nare super-effective.
 Boosts Attack when\nentering a battle.
 Boosts Defense when\nentering a battle.
-It changes type to that\nof the move it’s about to use.
-Retrieves the first thrown\nPoké Ball if it failed.
+Changes to the type of\neach move it uses.
+Retrieves the first Poké\nBall that fails.
 Scatters Speed-lowering\ncotton fluff when hit.
-This Pokémon’s\nmoves cannot be redirected.
+Its moves cannot\nbe redirected.
 Bounces back\nstat-lowering effects.
-Catches prey via Surf or Dive\nand spits it out when hit.
+Catches prey with Surf\nor Dive and spits it out.
 This Pokémon’s moves\ncannot be redirected.
 Boosts Speed drastically\nif hit by Fire or Water.
-Powers up own sound moves.\nResists other sound moves.
+Powers up sound moves\nand resists them.
 Creates a sandstorm\nwhen hit by an attack.
-Halves the damage\ntaken from special moves.
+Halves the damage from\nspecial moves.
 Ripens Berries and\ndoubles their effect.
-Blocks a physical hit, but\nthe ice head breaks.
-Just being next to the\nPokémon powers up moves.
+Blocks a physical hit,\nbut the ice head breaks.
+Powers up the moves of\nPokémon next to it.
 Changes type depending\non the terrain.
-On entering battle, clears\neffects of Reflect, etc.
+Clears Reflect and the\nlike on entering battle.
 Powers up ally Pokémon’s\nSteel-type moves.
-Both Pokémon faint 3 turns\nafter taking a contact hit.
+Contact makes both sides\nfaint in 3 turns.
 Swaps Abilities with\ncontact-making Pokémon.
-Boosts Attack, but allows\nonly one move to be used.
+Boosts Attack, but only\none move can be used.
 Nullifies the effects of\nall other Abilities.
-Protects the Pokémon and\nits allies from poisoning.
-Changes between Full Belly\nand Hangry Mode each turn.
+Protects itself and its\nallies from poisoning.
+Changes between Full\nBelly and Hangry Mode.
 Enables the Pokémon to\nmove first occasionally.
-The Pokémon’s contact\nmoves ignore protections.
-Removes all allies’ stat\nchanges on joining battle.
+Its contact moves\nignore protections.
+Resets its allies’ stat\nchanges on entry.
 Powers up\nElectric-type moves.
 Powers up\nDragon-type moves.
 When knocking out a\ntarget, raises Attack.
 When knocking out a\ntarget, raises Sp. Atk.
 Combines Unnerve\nand Chilling Neigh.
 Combines Unnerve\nand Grim Neigh.
-Contact with this Pokémon\nspreads this Ability.
-Turns the ground into\nGrassy Terrain if attacked.
-Ups Attack if hit\nby Fire moves. Prevents burns.
-Ups stats if a hit\nmakes its HP half or less.
-Prevents status problems.\nWeakens Ghost moves.
+Contact with it spreads\nthis Ability.
+Makes Grassy Terrain\nwhen it is attacked.
+Fire moves raise its\nAttack. Can’t be burned.
+Ups stats if a hit takes\nit to half HP or less.
+Prevents status and\nweakens Ghost moves.
 Raises Defense if hit\nby a Fire-type move.
 Raises Attack if hit\nby a wind-based move.
 Ups Attack if intimidated.\nStops forced switching.
@@ -286,10 +286,10 @@ Lowers the Sp. Atk\nstat of other Pokémon.
 Lowers the Defense\nstat of other Pokémon.
 Lowers the Attack\nstat of other Pokémon.
 Lowers the Sp. Def\nstat of other Pokémon.
-Makes the weather sunny.\nUps Attack in sun.
-Makes Electric Terrain.\nUps Sp. Atk on Electric Terrain.
+Brings out the sun, which\nboosts its Attack.
+Makes Electric Terrain,\nwhich boosts its Sp. Atk.
 If foe raises a stat,\nboosts the stat itself.
-After eating a Berry,\nit’s eaten again next turn.
+Eats its Berry again\non the next turn.
 Powers up\nslicing moves.
 Ups Attack and Sp. Atk\nif allies were defeated.
 Copies an ally’s stat\nchanges when sent out.
@@ -298,20 +298,20 @@ Makes foes unable to\nuse priority attacks.
 Restores HP if hit by a\nGround-type move.
 Status moves go last\nbut ignore abilities.
 Upon entry, restores\nan allies HP.
-Ignores accuracy changes\nand Ghost type immunities.
+Ignores evasiveness and\nGhost’s immunities.
 The Teal Mask shines,\nboosting the Speed stat.
-The Wellspring Mask shines,\nboosting the Sp. Def stat.
-The Hearthflame Mask shines,\nboosting the Attack stat.
-The Cornerstone Mask shines,\nboosting the Defense stat.
-May badly poison targets when\na Pokémon makes contact.
-Lowers evasiveness of\nPokémon upon first entry.
-Transforms into Terastal Form\nupon entering battle.
+The Wellspring Mask\nboosts its Sp. Def.
+The Hearthflame Mask\nboosts its Attack.
+The Cornerstone Mask\nboosts its Defense.
+Contact with it may badly\npoison the attacker.
+Lowers foes’ evasiveness\non its first entry.
+Takes on its Terastal\nForm on entering battle.
 Resists all damage when\nHP is full.
-Reduces effects of weather\nand terrain to zero.
+Removes the effects of\nweather and terrain.
 Poison-inflicting moves\nwill also cause confusion.
-The Pokémon’s contact\nmoves ignore protections.
-Normal-type moves become\nDragon-type and powered up.
-Levitate and Beast Boost.
+Its contact moves\nignore protections.
+Normal moves become\nDragon and stronger.
+Levitate and Beast\nBoost.
 Placeholder
 All moves act as if\nHarsh Sunlight is active.
 Powers up fire moves.
