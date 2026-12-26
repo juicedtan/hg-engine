@@ -14644,11 +14644,11 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_LOWER_ACCURACY_HIT,
             .split = SPLIT_SPECIAL,
-            .power = ((CHAMPIONS_POWER_CHANGES) ? (90) : (85)),
+            .power = 90,
             .type = TYPE_DARK,
             .accuracy = 95,
             .pp = 10,
-            .effectChance = 40,
+            .effectChance = 50,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
@@ -14779,9 +14779,9 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_HIT_TWICE,
             .split = SPLIT_PHYSICAL,
-            .power = ((CHAMPIONS_POWER_CHANGES) ? (60) : (50)),
+            .power = 60,
             .type = TYPE_STEEL,
-            .accuracy = ((CHAMPIONS_POWER_CHANGES) ? (90) : (85)),
+            .accuracy = 95,
             .pp = 15,
             .effectChance = 0,
         },
@@ -22796,13 +22796,13 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .fullName = "Bitter Malice",
         },
         .data = {
-            .effect = MOVE_EFFECT_LOWER_ATTACK_HIT,
+            .effect = MOVE_EFFECT_FREEZE_HIT,
             .split = SPLIT_SPECIAL,
-            .power = 75,
+            .power = 80,
             .type = TYPE_GHOST,
             .accuracy = 100,
             .pp = 10,
-            .effectChance = 100,
+            .effectChance = 20,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,
@@ -22813,7 +22813,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = 0,
             .contestType = CONTEST_COOL,
         },
-        .description = "The user attacks the\\ntarget with spine-\\nchilling resentment.\\nThis also lowers the\\ntarget’s Attack stat.",
+        .description = "The user attacks the\\ntarget with spine-\\nchilling resentment.\\nIt may also freeze\\nthe target solid.",
     },
 
     [MOVE_SHELTER] = {
