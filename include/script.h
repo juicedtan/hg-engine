@@ -100,6 +100,10 @@ u16 *LONG_CALL GetVarAdrs(void *saveData, u16 var); // GetVarPointer works more 
 void *LONG_CALL EncDataSave_GetSaveDataPtr(void *savedata);
 u16 *LONG_CALL GetVarPointer(FieldSystem *fsys, u16 var);
 u16 LONG_CALL VarGet(FieldSystem *fsys, u16 varIdx);
+
+// custom: battles started from the training menu, see src/script_new_cmds.c
+#define TRAINER_JUICE 738
+u16 LONG_CALL GetTrainingOpponent(void);
 u32 LONG_CALL VarSet(FieldSystem *fsys, u16 varIdx, u16 value);
 void LONG_CALL WORDSET_RegisterAbilityName(void *wordset, u32 bufID, u32 wazaID);
 void LONG_CALL EventSet_Script(FieldSystem *fsys, u16 scr_id, void *obj);

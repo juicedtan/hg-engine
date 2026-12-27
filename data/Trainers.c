@@ -31160,6 +31160,33 @@ const TrainerData sTrainerData[] = {
         },
     },
 
+    // custom: training partner, always sends out the Pokemon picked in the training menu (MakeTrainerPokemonParty)
+    [738] = {
+        .name = "Juice",
+        .data = {
+            .trainerType = TRAINER_DATA_TYPE_NOTHING,
+            .trainerClass = TRAINERCLASS_JUICE,
+            .items = { ITEM_NONE, ITEM_NONE, ITEM_NONE, ITEM_NONE },
+            .aiFlags = 0,
+            .battleType = SINGLE_BATTLE,
+        },
+        .party = {
+            {
+                .ivs = 0,
+                .abilitySlot = TRAINER_POKEMON_ABILITY_1,
+                .level = 13,
+                .species = SPECIES_AUDINO,
+                .ballSeal = 0,
+            },
+        },
+        .text = {
+            {
+                .type = TRMSG_LOSE,
+                .text = "Good! Now you’re a little stronger!\\n",
+            },
+        },
+    },
+
 };
 
 const u16 sTrainerTextOrder[] = {
@@ -31799,6 +31826,7 @@ const u16 sTrainerTextOrder[] = {
     628,
     629,
     630,
+    738,
 };
 
 const u32 sTrainerDataCount = sizeof(sTrainerData) / sizeof(sTrainerData[0]);

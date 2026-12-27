@@ -127,3 +127,48 @@ DEPOSIT\nPOKéMON
 MOVE\nPOKéMON
 MOVE\nITEMS
 CLOSE
+TRAINING
+Juice: So, what are we working on?
+EV\nBATTLE
+EXP\nBATTLE
+RESET\nEVs
+CHECK\nEVs
+IV\nJUDGE
+LEVEL\nCAP
+BACK
+Juice: Which stat are we training?
+HP
+ATTACK
+DEFENSE
+SP. ATK
+SP. DEF
+SPEED
+Juice: How many EVs per win?
++1
++2
++3
+Juice: These all give tons of Exp.\nWhich one do you want?
+AUDINO
+CHANSEY
+BLISSEY
+Juice: I’ll send it out at Lv. {STRVAR_1 52, 0, 0}.\nNo prize money, it’s just practice!\rReady? {YESNO 0}
+Juice: Want to go again? {YESNO 0}
+Juice: Don’t like the stats\n{STRVAR_1 1, 0, 0} has?\rNo worries! I got you covered.\rWhich EVs should go back to 0?
+ALL
+Juice: Done! Those EVs are back to 0.
+HP {STRVAR_1 52, 0, 0}   Attack {STRVAR_1 52, 1, 0}   Defense {STRVAR_1 52, 2, 0}\nSp. Atk {STRVAR_1 52, 3, 0}   Sp. Def {STRVAR_1 52, 4, 0}   Speed {STRVAR_1 52, 5, 0}\rThat’s {STRVAR_1 52, 6, 0} out of 510 EVs.
+HP {STRVAR_1 52, 0, 0}   Attack {STRVAR_1 52, 1, 0}   Defense {STRVAR_1 52, 2, 0}\nSp. Atk {STRVAR_1 52, 3, 0}   Sp. Def {STRVAR_1 52, 4, 0}   Speed {STRVAR_1 52, 5, 0}\r
+Out of 31 each, this Pokémon has\noutstanding potential!
+Out of 31 each, this Pokémon has\nvery good potential.
+Out of 31 each, this Pokémon has\nabove-average potential.
+Out of 31 each, this Pokémon has\ndecent potential.
+Juice: Let’s wait until that Egg\nhatches.
+Juice: Well, this is here for a\nreason...\rBut if you don’t like a challenge,\nyou can turn it off.\rThe level cap is Lv. {STRVAR_1 52, 0, 0} right now.\nTurn it off? {YESNO 0}
+Juice: The level cap is off.\nIt would be Lv. {STRVAR_1 52, 0, 0} right now.\rTurn it back on? {YESNO 0}
+Juice: Alrighty then!\nSomeone enjoys getting coddled.
+Juice: I knew you wanted it to be more\nchallenging.\rOh, and by the way, don’t forget to\nstock up on plenty of items...\rYou’re gonna need it.
+Juice: Damn... my bad...\rHere, let me patch up your team.
+Juice: Time to train you up!
+Juice: Here’s how well\n{STRVAR_1 1, 0, 0} is doing!\r
+Juice: Curious one, aren’t you?\rThis is {STRVAR_1 1, 0, 0}’s\npotential.\r
+Juice: Call again when you need\nmy help.

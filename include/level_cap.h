@@ -11,6 +11,11 @@
 u32 LONG_CALL GetLevelCap(void);
 
 /**
+ *  @brief custom: highest level of the next big fight, whether or not the player turned the cap off
+ */
+u32 LONG_CALL GetNextBossLevel(void);
+
+/**
  *  @brief check if the level is at or above the level cap defined in LEVEL_CAP_VARIABLE
  *
  *  @param level level to check

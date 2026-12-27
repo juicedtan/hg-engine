@@ -7,17 +7,47 @@
 #include "pokemon.h"
 #include "save.h"
 
+// custom: the cap follows the badges, so no map script has to set it
+// each number is the highest level on that leader's team in data/Trainers.c, change both together
+// leaders that can be fought in any order are sorted from lowest to highest
+#define FLAG_BEAT_LEAGUE 2404 // FLAG_GAME_CLEAR
+#define FLAG_BEAT_RED    (0x550 + 260)
+#define LEVEL_CAP_LEAGUE 50 // Lance
+#define LEVEL_CAP_RED    88
+
+static const u8 sJohtoCaps[8] = { 13, 17, 19, 25, 31, 34, 35, 41 }; // Falkner, Bugsy, Whitney, Morty, Chuck, Pryce, Jasmine, Clair
+static const u8 sKantoCaps[8] = { 53, 53, 54, 54, 55, 56, 59, 60 }; // Lt. Surge, Janine, Misty, Brock, Sabrina, Erika, Blaine, Blue
+
+u32 LONG_CALL GetNextBossLevel(void)
+{
+    struct PlayerProfile *profile = Sav2_PlayerData_GetProfileAddr(SaveBlock2_get());
+    u32 johto = 0, kanto = 0;
+    for (int i = 0; i < 8; i++) {
+        johto += PlayerProfile_TestBadgeFlag(profile, i) == TRUE;
+        kanto += PlayerProfile_TestBadgeFlag(profile, i + 8) == TRUE;
+    }
+    if (johto < 8) {
+        return sJohtoCaps[johto];
+    }
+    if (!CheckScriptFlag(FLAG_BEAT_LEAGUE)) {
+        return LEVEL_CAP_LEAGUE;
+    }
+    if (kanto < 8) {
+        return sKantoCaps[kanto];
+    }
+    return CheckScriptFlag(FLAG_BEAT_RED) ? 100 : LEVEL_CAP_RED;
+}
+
 u32 LONG_CALL GetLevelCap(void)
 {
 #ifdef DEBUG_BATTLE_SCENARIOS
-    return 0;
+    return 100;
 #else
 #ifdef IMPLEMENT_LEVEL_CAP
-    u32 levelCap = GetScriptVar(LEVEL_CAP_VARIABLE);
-    if (levelCap > 100 || levelCap == 0) {
-        levelCap = 100;
+    if (CheckScriptFlag(FLAG_LEVEL_CAP_OFF)) {
+        return 100;
     }
-    return levelCap;
+    return GetNextBossLevel();
 #else
     return 100;
 #endif // IMPLEMENT_LEVEL_CAP
@@ -44,7 +74,7 @@ BOOL LONG_CALL Pokemon_TryLevelUp(struct PartyPokemon *mon)
     u32 exp = GetMonData(mon, MON_DATA_EXPERIENCE, NULL);
     u32 growthrate = (u32)PokePersonalParaGet(species, PERSONAL_EXP_GROUP);
     u32 maxexp = GetExpByGrowthRateAndLevel((int)growthrate, GetLevelCap());
-    if (exp > maxexp) {
+    if (exp > maxexp && level <= GetLevelCap() + 1) { // custom: a Pokemon already above the cap keeps its exp
         exp = maxexp;
         SetMonData(mon, MON_DATA_EXPERIENCE, &exp);
     }

@@ -140,6 +140,7 @@
 #define TRAINERCLASS_LEADER_CANDICE      135
 #define TRAINERCLASS_LEADER_VOLKNER      136
 #define TRAINERCLASS_CHAMPION_CYNTHIA    137
+#define TRAINERCLASS_JUICE               138 // custom: training partner. sprite: data/graphics/trainer_gfx/138, a copy of Lucas (127) for now
 // Only used to display attributes of phone contacts
 #define TRAINERCLASS_PHONE_MOM               200
 #define TRAINERCLASS_PHONE_POKEMON_PROFESSOR 201

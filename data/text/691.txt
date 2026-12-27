@@ -1,0 +1,41 @@
+Juice
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+Juice: Call me when you want to train!
+... huh? What?\rNo, I don’t want to buy whatever it is\nyou’re sell...\rHuh? Oh, it’s {STRVAR_1 3, 0, 0}?\rWell, why didn’t you say so?\rOh, you did? My bad!\nAnyways, what can I do for you?
+... huh? What?\rNo, I don’t want to buy whatever it is\nyou’re sell...\rHuh? Oh, it’s {STRVAR_1 3, 0, 0}?\rWell, why didn’t you say so?\rOh, you did? My bad!\nAnyways, what can I do for you?
+... huh? What?\rNo, I don’t want to buy whatever it is\nyou’re sell...\rHuh? Oh, it’s {STRVAR_1 3, 0, 0}?\rWell, why didn’t you say so?\rOh, you did? My bad!\nAnyways, what can I do for you?

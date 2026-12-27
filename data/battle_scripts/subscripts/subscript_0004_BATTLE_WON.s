@@ -66,6 +66,7 @@ _087:
 _121:
     CompareVarToValue OPCODE_FLAG_SET, BSCRIPT_VAR_BATTLE_TYPE, BATTLE_TYPE_FRONTIER, _162
     PayPrizeMoney
+    CompareVarToValue OPCODE_EQU, BSCRIPT_VAR_MESSAGE, 0, _147 // custom: no message without a prize
     CompareVarToValue OPCODE_EQU, BSCRIPT_VAR_TEMP_DATA, 1, _139
     // {0} got ${1} for winning!
     PrintMessage 33, TAG_TRNAME_NUM, BATTLER_CATEGORY_PLAYER, BATTLER_CATEGORY_MSG_TEMP

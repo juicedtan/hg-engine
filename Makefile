@@ -371,6 +371,7 @@ all: $(OUTPUT) $(OVERLAY_OUTPUTS) $(TOOLS) $(BASE)/arm9.bin
 	@# find and delete macOS and windows files
 	find . \( -name "*.DS_Store" -o -name "*:Zone.Identifier" \) -delete
 	$(PYTHON) scripts/make.py $(CFLAGS)
+	$(PYTHON) scripts/juice_phone.py $(FILESYS)/tel/pmtel_book.dat
 # TODO: find a convenient way to not have this be a separate $(MAKE)
 	$(MAKE) move_narc
 	$(ARMIPS) armips/global.s $(ARMIPS_FLAGS)

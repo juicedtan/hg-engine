@@ -671,3 +671,8 @@ arm9 ScrCmd_CreateRoamer 02045264 1
 0012 PlayerTrainerVictoryBGM_hook 0224DA9E 3
 
 0024 BugContest_Judge 02259940
+
+# Juice in the Pokegear (src/juice_phone.c)
+arm9 Task_StartMenu_OpenPokegear 0203D524 1
+0101 JuicePhoneCall_GetScriptId 021F4274 2
+0101 JuicePhone_DoPhoneCall 021EFAE8 1

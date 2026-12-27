@@ -105,7 +105,7 @@ def on(args):
         if p not in ex.split('\n'): ex = ex.rstrip('\n') + '\n' + p + '\n'
     write(EXCLUDE, ex)
     write(HOOK, '#!/bin/sh\n%s\necho "STOP: test mode is on. Run: python3 scripts/testmode.py off"\nexit 1\n' % MARK); os.chmod(HOOK, 0o755)
-    print('Test mode is ON. Talk to Elm for a Pocket Center (heals and opens the PC), 10 Master Balls, 100 Rare Candies, a Frosted Orb, a Kommonite, a Jynxite and TM117 Hyper Voice. Megas are unlocked.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
+    print('Test mode is ON. Talk to Elm for a Pocket Center (heals, opens the PC and the training menu), 10 Master Balls, 100 Rare Candies, a Frosted Orb, a Kommonite, a Jynxite and TM117 Hyper Voice. Megas are unlocked.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
     print('Now run: make -j4')
 
 if __name__ == '__main__':

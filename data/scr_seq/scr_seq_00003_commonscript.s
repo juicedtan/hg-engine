@@ -100,6 +100,7 @@ scrdef scr_seq_0003_071
 scrdef scr_seq_0003_072_repels
 scrdef scr_seq_0003_073_autobattle_testing
 scrdef scr_seq_0003_074_pocket_center
+scrdef scr_seq_0003_075_training
 scrdef_end
 
 scr_seq_0003_002:
@@ -1769,6 +1770,7 @@ _pocket_center_menu:
     menu_item_add 125, 255, 2
     menu_item_add 126, 255, 3
     menu_item_add 127, 255, 4
+    menu_item_add 129, 255, 6
     menu_item_add 128, 255, 5
     menu_exec
     switch VAR_SPECIAL_RESULT
@@ -1777,6 +1779,7 @@ _pocket_center_menu:
     case 2, _pocket_center_deposit
     case 3, _pocket_center_move
     case 4, _pocket_center_move_items
+    case 6, _training_menu // for now, until it has its own phone contact
     closemsg
     play_se SEQ_SE_DP_PC_LOGOFF
     touchscreen_menu_show
@@ -1822,3 +1825,240 @@ _pocket_center_back:
     fade_screen 6, 1, 1, RGB_BLACK
     wait_fade
     goto _pocket_center_menu
+
+// custom: level cap switch, EV and Exp battles, EV reset, EV and IV check
+scr_seq_0003_075_training:
+    scrcmd_609
+    lockall
+    play_se SEQ_SE_DP_SELECT
+    touchscreen_menu_hide
+_training_menu:
+    npc_msg 130
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
+    menu_item_add 131, 255, 0
+    menu_item_add 132, 255, 1
+    menu_item_add 133, 255, 2
+    menu_item_add 134, 255, 3
+    menu_item_add 135, 255, 4
+    menu_item_add 136, 255, 5
+    menu_item_add 137, 255, 6
+    menu_exec
+    switch VAR_SPECIAL_RESULT
+    case 0, _training_ev
+    case 1, _training_exp
+    case 2, _training_reset
+    case 3, _training_look
+    case 4, _training_judge
+    case 5, _training_cap
+    npc_msg 173
+    wait_button
+    closemsg
+    touchscreen_menu_show
+    releaseall
+    end
+
+_training_ev:
+    npc_msg 138
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_x8004
+    menu_item_add 139, 255, 0
+    menu_item_add 140, 255, 1
+    menu_item_add 141, 255, 2
+    menu_item_add 142, 255, 3
+    menu_item_add 143, 255, 4
+    menu_item_add 144, 255, 5
+    menu_item_add 137, 255, 6
+    menu_exec
+    compare VAR_SPECIAL_x8004, 6
+    goto_if_ge _training_menu
+    npc_msg 145
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_x8005
+    menu_item_add 146, 255, 1
+    menu_item_add 147, 255, 2
+    menu_item_add 148, 255, 3
+    menu_item_add 137, 255, 4
+    menu_exec
+    compare VAR_SPECIAL_x8005, 4
+    goto_if_ge _training_ev
+    RunNewCommand 2, VAR_SPECIAL_x8006
+    goto _training_ready
+
+_training_exp:
+    npc_msg 149
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_x8006
+    menu_item_add 150, 255, SPECIES_AUDINO
+    menu_item_add 151, 255, SPECIES_CHANSEY
+    menu_item_add 152, 255, SPECIES_BLISSEY
+    menu_item_add 137, 255, 0
+    menu_exec
+    compare VAR_SPECIAL_x8006, 0
+    goto_if_eq _training_menu
+    compare VAR_SPECIAL_x8006, SPECIES_AUDINO
+    goto_if_gt _training_menu // B button
+
+_training_ready:
+    RunNewCommand 1, VAR_SPECIAL_x8007
+    buffer_int 0, VAR_SPECIAL_x8007
+    npc_msg 153
+    getmenuchoice VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _training_menu
+_training_battle:
+    npc_msg 170
+    wait_button
+    closemsg
+    touchscreen_menu_show
+    RunNewCommand 5, VAR_SPECIAL_x8006
+    trainer_battle 738, 0, 1, 0
+    check_battle_won VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _training_lost
+    touchscreen_menu_hide
+    npc_msg 154
+    getmenuchoice VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _training_battle
+    goto _training_menu
+
+_training_lost:
+    heal_party
+    touchscreen_menu_hide
+    npc_msg 169
+    wait_button
+    goto _training_menu
+
+_training_reset:
+    closemsg
+    fade_screen 6, 1, 0, RGB_BLACK
+    wait_fade
+    party_select_ui
+    get_party_selection VAR_SPECIAL_x8004
+    restore_overworld
+    fade_screen 6, 1, 1, RGB_BLACK
+    wait_fade
+    compare VAR_SPECIAL_x8004, 255
+    goto_if_eq _training_menu
+    bufferpartymonnick 0, VAR_SPECIAL_x8004
+    npc_msg 155
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_x8005
+    menu_item_add 139, 255, 0
+    menu_item_add 140, 255, 1
+    menu_item_add 141, 255, 2
+    menu_item_add 142, 255, 3
+    menu_item_add 143, 255, 4
+    menu_item_add 144, 255, 5
+    menu_item_add 156, 255, 6
+    menu_item_add 137, 255, 7
+    menu_exec
+    compare VAR_SPECIAL_x8005, 7
+    goto_if_ge _training_menu
+    RunNewCommand 4, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 999
+    goto_if_eq _training_egg
+    play_se SEQ_SE_DP_SELECT
+    npc_msg 157
+    wait_button
+    goto _training_menu
+
+_training_look:
+    closemsg
+    fade_screen 6, 1, 0, RGB_BLACK
+    wait_fade
+    party_select_ui
+    get_party_selection VAR_SPECIAL_x8004
+    restore_overworld
+    fade_screen 6, 1, 1, RGB_BLACK
+    wait_fade
+    compare VAR_SPECIAL_x8004, 255
+    goto_if_eq _training_menu
+    setvar VAR_SPECIAL_RESULT, 0
+    RunNewCommand 3, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 999
+    goto_if_eq _training_egg
+    bufferpartymonnick 0, VAR_SPECIAL_x8004
+    npc_msg 171
+    buffer_int 0, VAR_SPECIAL_x8005
+    buffer_int 1, VAR_SPECIAL_x8006
+    buffer_int 2, VAR_SPECIAL_x8007
+    buffer_int 3, VAR_SPECIAL_x8008
+    buffer_int 4, VAR_SPECIAL_x8009
+    buffer_int 5, VAR_SPECIAL_x800A
+    buffer_int 6, VAR_SPECIAL_RESULT
+    npc_msg 158
+    wait_button
+    goto _training_menu
+
+_training_judge:
+    closemsg
+    fade_screen 6, 1, 0, RGB_BLACK
+    wait_fade
+    party_select_ui
+    get_party_selection VAR_SPECIAL_x8004
+    restore_overworld
+    fade_screen 6, 1, 1, RGB_BLACK
+    wait_fade
+    compare VAR_SPECIAL_x8004, 255
+    goto_if_eq _training_menu
+    setvar VAR_SPECIAL_RESULT, 1
+    RunNewCommand 3, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 999
+    goto_if_eq _training_egg
+    bufferpartymonnick 0, VAR_SPECIAL_x8004
+    npc_msg 172
+    buffer_int 0, VAR_SPECIAL_x8005
+    buffer_int 1, VAR_SPECIAL_x8006
+    buffer_int 2, VAR_SPECIAL_x8007
+    buffer_int 3, VAR_SPECIAL_x8008
+    buffer_int 4, VAR_SPECIAL_x8009
+    buffer_int 5, VAR_SPECIAL_x800A
+    npc_msg 159
+    compare VAR_SPECIAL_RESULT, 151
+    goto_if_ge _training_iv4
+    compare VAR_SPECIAL_RESULT, 121
+    goto_if_ge _training_iv3
+    compare VAR_SPECIAL_RESULT, 91
+    goto_if_ge _training_iv2
+    npc_msg 163
+    goto _training_judged
+_training_iv4:
+    npc_msg 160
+    goto _training_judged
+_training_iv3:
+    npc_msg 161
+    goto _training_judged
+_training_iv2:
+    npc_msg 162
+_training_judged:
+    wait_button
+    goto _training_menu
+
+_training_egg:
+    npc_msg 164
+    wait_button
+    goto _training_menu
+
+_training_cap:
+    RunNewCommand 1, VAR_SPECIAL_x8007
+    buffer_int 0, VAR_SPECIAL_x8007
+    checkflag 2602
+    goto_if_eq _training_cap_is_off
+    npc_msg 165
+    getmenuchoice VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _training_cap_kept
+    setflag 2602
+    npc_msg 167
+    wait_button
+    goto _training_menu
+_training_cap_kept:
+    npc_msg 168
+    wait_button
+    goto _training_menu
+_training_cap_is_off:
+    npc_msg 166
+    getmenuchoice VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _training_menu
+    clearflag 2602
+    npc_msg 168
+    wait_button
+    goto _training_menu

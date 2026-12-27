@@ -792,6 +792,12 @@ ChooseStarter_LaunchApp = 0x0203F808 | 1;
 sub_0203E30C = 0x0203E30C | 1;
 FieldSystem_ApplicationIsRunning = 0x020505A0 | 1;
 FieldSystem_LoadFieldOverlay = 0x020505C0 | 1;
+PokegearPhone_LaunchApp = 0x0203EA84 | 1;
+PhoneCall_Main = 0x021F26F8 | 1;
+PhoneCall_Exit = 0x021F003C | 1;
+SaveData_Pokegear_Get = 0x0202ED7C | 1;
+SavePokegear_IsNumberRegistered = 0x0202EEE4 | 1;
+SavePokegear_RegisterPhoneNumber = 0x0202EF18 | 1;
 sub_020505C8 = 0x020505C8 | 1;
 BeginNormalPaletteFade = 0x0200FA24 | 1;
 

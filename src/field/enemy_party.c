@@ -16,6 +16,7 @@
 #include "pokemon.h"
 #include "rtc.h"
 #include "save.h"
+#include "level_cap.h"
 #include "script.h"
 #include "trainer_data.h"
 
@@ -150,6 +151,12 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
         offset += 2;
         form_no = (species & 0xF800) >> 11;
         species &= 0x07FF;
+
+        // custom: Juice sends out whatever was picked in the training menu, at the level of the next big fight
+        if (bp->trainer_id[num] == TRAINER_JUICE && GetTrainingOpponent() != SPECIES_NONE) {
+            species = GetTrainingOpponent();
+            level = GetNextBossLevel();
+        }
 
         // item field - conditional
         if (bp->trainer_data[num].data_type & TRAINER_DATA_TYPE_ITEMS) {
