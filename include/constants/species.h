@@ -1088,8 +1088,9 @@
 // define your fakemons below like this
 // #define SPECIES_FAKEMON_NAME1 (MAX_CANONICAL_MON_NUM + 1)
 #define SPECIES_GULOONE (MAX_CANONICAL_MON_NUM + 1)
+#define SPECIES_BOVRUISER (MAX_CANONICAL_MON_NUM + 2)
 
-#define NUM_OF_FAKEMONS 1
+#define NUM_OF_FAKEMONS 2
 
 #define SPECIES_MAX_MON_NUM (SPECIES_PECHARUNT + NUM_OF_FAKEMONS)
 
@@ -1664,7 +1665,10 @@
 // #define SPECIES_FAKEMON_FORM2 (MAX_SPECIES_CANONICAL_FORM_NUM + 2)
 // etc...
 
-#define MAX_SPECIES_INCLUDING_FORMS (MAX_SPECIES_CANONICAL_FORM_NUM)
+// custom megas, new ones go at the end
+#define SPECIES_MEGA_JYNX (MAX_SPECIES_CANONICAL_FORM_NUM + 1)
+
+#define MAX_SPECIES_INCLUDING_FORMS (SPECIES_MEGA_JYNX)
 
 // these forms are not "real forms" that need full movesets,
 // but are used as constants for overworld mons that aren't significant form differences that require different entries

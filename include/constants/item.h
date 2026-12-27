@@ -2694,8 +2694,10 @@
 // define your custom move effects below like this
 // #define ITEM_CUSTOM_1 (MAX_BASE_ITEM_NUM + 1)
 #define ITEM_FROSTED_ORB (MAX_BASE_ITEM_NUM + 1)
+#define ITEM_POCKET_CENTER (MAX_BASE_ITEM_NUM + 2)
+#define ITEM_JYNXITE (MAX_BASE_ITEM_NUM + 3)
 
-#define MAX_TOTAL_ITEM_NUM ITEM_FROSTED_ORB
+#define MAX_TOTAL_ITEM_NUM ITEM_JYNXITE
 
 #define NUM_MEGA_STONES   (48) // includes the pixie plate, doesn't include plza megas due to overflowing bag
 #define NUM_HMS           (ITEM_HM08 - ITEM_HM01 + 1) // intentionally do not include HM07_ORAS (Dive)
@@ -2710,7 +2712,7 @@
 #define IS_ITEM_MAIL(item) ((item >= ITEM_GRASS_MAIL && item <= ITEM_BRICK_MAIL))
 
 #define IS_ITEM_MEGA_STONE(item) \
-    (item >= ITEM_GENGARITE && item <= ITEM_LATIOSITE) || (item >= ITEM_SWAMPERTITE && item <= ITEM_DIANCITE) || (item >= ITEM_CAMERUPTITE && item <= ITEM_BEEDRILLITE) || (item >= ITEM_CLEFABLITE && item <= ITEM_FALINKSITE) || (item >= ITEM_RAICHUNITE_X && item <= ITEM_GLIMMORANITE) || (item == ITEM_KOMMONIUM_Z_ITEM)
+    (item >= ITEM_GENGARITE && item <= ITEM_LATIOSITE) || (item >= ITEM_SWAMPERTITE && item <= ITEM_DIANCITE) || (item >= ITEM_CAMERUPTITE && item <= ITEM_BEEDRILLITE) || (item >= ITEM_CLEFABLITE && item <= ITEM_FALINKSITE) || (item >= ITEM_RAICHUNITE_X && item <= ITEM_GLIMMORANITE) || (item == ITEM_KOMMONIUM_Z_ITEM) || (item == ITEM_JYNXITE)
 
 #define IS_ITEM_Z_CRYSTAL(item) ((item >= ITEM_NORMALIUM_Z_HELD && item <= ITEM_PIKANIUM_Z_HELD) || (item >= ITEM_DECIDIUM_Z_HELD && item <= ITEM_MEWNIUM_Z_HELD) || (item == ITEM_PIKASHUNIUM_Z_HELD) || (item >= ITEM_MIMIKIUM_Z_ITEM && item <= ITEM_ULTRANECROZIUM_Z_ITEM))
 

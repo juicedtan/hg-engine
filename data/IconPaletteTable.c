@@ -1081,6 +1081,7 @@ u8 gIconPalTable[] = {
     [SPECIES_TERAPAGOS]        = 0,
     [SPECIES_PECHARUNT]        = 0,
     [SPECIES_GULOONE]          = 2,
+    [SPECIES_BOVRUISER]        = 0,
 
     [SPECIES_MEGA_VENUSAUR]                      = 1,
     [SPECIES_MEGA_CHARIZARD_X]                   = 0,
@@ -1161,7 +1162,7 @@ u8 gIconPalTable[] = {
     [SPECIES_TOGEDEMARU_LARGE]                   = 2,
     [SPECIES_MIMIKYU_LARGE]                      = 1,
     [SPECIES_MIMIKYU_BUSTED_LARGE]               = 1,
-    [SPECIES_KOMMO_O_LARGE]                      = 2,
+    [SPECIES_KOMMO_O_LARGE]                      = 1,
     [SPECIES_MEOWTH_GALARIAN]                    = 2,
     [SPECIES_PONYTA_GALARIAN]                    = 2,
     [SPECIES_RAPIDASH_GALARIAN]                  = 2,
@@ -1535,4 +1536,5 @@ u8 gIconPalTable[] = {
     [SPECIES_ROTOM_MOW] = 0,
     [SPECIES_GIRATINA_ORIGIN] = 0,
     [SPECIES_PICHU_SPIKY_EAR] = 1,
+    [SPECIES_MEGA_JYNX] = 2,
 };

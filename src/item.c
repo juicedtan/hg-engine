@@ -6,6 +6,7 @@
 #include "../include/constants/moves.h"
 #include "../include/message.h"
 #include "../include/script.h"
+#include "../include/task.h"
 #include "../include/types.h"
 
 #define GFX_ITEM_DUMMY_ID  ((MAX_TOTAL_ITEM_NUM + 1) * 2 + 2)
@@ -26,6 +27,8 @@ void ItemMenuUseFunc_AbilityCapsule(struct ItemMenuUseData *data, const struct I
 void ItemMenuUseFunc_Mint(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 void ItemMenuUseFunc_Nectar(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 void ItemMenuUseFunc_RotomCatalog(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
+void ItemMenuUseFunc_PocketCenter(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2);
+BOOL ItemFieldUseFunc_PocketCenter(struct ItemFieldUseData *data);
 
 const struct ItemUseFuncDat sNewItemFieldUseFuncs[] = {
     { ItemMenuUseFunc_RevealGlass, ItemFieldUseFunc_RevealGlass, NULL },
@@ -34,6 +37,7 @@ const struct ItemUseFuncDat sNewItemFieldUseFuncs[] = {
     { ItemMenuUseFunc_Mint, NULL, NULL },
     { ItemMenuUseFunc_Nectar, NULL, NULL },
     { ItemMenuUseFunc_RotomCatalog, NULL, NULL },
+    { ItemMenuUseFunc_PocketCenter, ItemFieldUseFunc_PocketCenter, NULL },
 };
 
 extern const struct ItemUseFuncDat sItemFieldUseFuncs[NUM_VANILLA_FIELD_USE_FUNCS];
@@ -323,4 +327,36 @@ void ItemMenuUseFunc_RotomCatalog(struct ItemMenuUseData *data, const struct Ite
     struct BagViewAppWork *env = data->taskManager->env; // TaskManager_GetEnvironment(data->taskManager);
     env->atexit_TaskEnv = sub_0203FAE8(fieldSystem, HEAPID_WORLD, ITEM_ROTOM_CATALOG);
     sub_0203C8F0(env, 0x0203CA9C | 1);
+}
+
+// custom: Pocket Center, a key item that heals the party and opens the PC boxes (scr_seq_0003_074_pocket_center)
+#define SCRIPT_POCKET_CENTER 2074
+
+// runs a script from inside a task: the script's own task goes on top of this one, like TaskManager_Call does
+static BOOL Task_PocketCenter(TaskManager *taskManager)
+{
+    FieldSystem *fieldSystem = taskManager->fieldSystem;
+    if (taskManager->state == 0) {
+        taskManager->state++;
+        fieldSystem->taskman = NULL; // EventSet_Script only starts when no task is running
+        EventSet_Script(fieldSystem, SCRIPT_POCKET_CENTER, NULL);
+        ((TaskManager *)fieldSystem->taskman)->prev = taskManager;
+        return FALSE;
+    }
+    return TRUE;
+}
+
+// from the bag: leave the menu the same way the Bicycle does, then start the script
+void ItemMenuUseFunc_PocketCenter(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2)
+{
+    struct BagViewAppWork *env = data->taskManager->env;
+    ItemMenuUseFunc_Bicycle(data, dat2);
+    env->atexit_TaskFunc = Task_PocketCenter;
+}
+
+// from the Y button
+BOOL ItemFieldUseFunc_PocketCenter(struct ItemFieldUseData *data)
+{
+    EventSet_Script(data->fieldSystem, SCRIPT_POCKET_CENTER, NULL);
+    return FALSE;
 }

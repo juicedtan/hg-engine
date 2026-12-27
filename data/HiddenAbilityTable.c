@@ -1034,6 +1034,7 @@ const u16 UNUSED HiddenAbilityTable[] =
     [SPECIES_TERAPAGOS                   ] = ABILITY_NONE,
     [SPECIES_PECHARUNT                   ] = ABILITY_NONE,
     [SPECIES_GULOONE                     ] = ABILITY_INTIMIDATE,
+    [SPECIES_BOVRUISER                   ] = ABILITY_THICK_FAT,
     [SPECIES_MEGA_VENUSAUR               ] = ABILITY_NONE,
     [SPECIES_MEGA_CHARIZARD_X            ] = ABILITY_NONE,
     [SPECIES_MEGA_CHARIZARD_Y            ] = ABILITY_NONE,
@@ -1486,4 +1487,5 @@ const u16 UNUSED HiddenAbilityTable[] =
     [SPECIES_ROTOM_MOW                   ] = ABILITY_NONE,
     [SPECIES_GIRATINA_ORIGIN             ] = ABILITY_TELEPATHY,
     [SPECIES_PICHU_SPIKY_EAR             ] = ABILITY_NONE,
+    [SPECIES_MEGA_JYNX                   ] = ABILITY_NONE,
 };

@@ -1032,6 +1032,7 @@ const u16 UNUSED BaseExperienceTable[] =
     [SPECIES_TERAPAGOS                   ] = 90,
     [SPECIES_PECHARUNT                   ] = 300,
     [SPECIES_GULOONE                     ] = 239,
+    [SPECIES_BOVRUISER                   ] = 246,
     [SPECIES_MEGA_VENUSAUR               ] = 313,
     [SPECIES_MEGA_CHARIZARD_X            ] = 317,
     [SPECIES_MEGA_CHARIZARD_Y            ] = 317,
@@ -1479,4 +1480,5 @@ const u16 UNUSED BaseExperienceTable[] =
     [SPECIES_ROTOM_MOW                      ] = 182,
     [SPECIES_GIRATINA_ORIGIN                ] = 340,
     [SPECIES_PICHU_SPIKY_EAR                ] = 41,
+    [SPECIES_MEGA_JYNX                      ] = 205,
 };

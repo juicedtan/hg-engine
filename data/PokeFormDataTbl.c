@@ -302,6 +302,9 @@ const u16 UNUSED PokeFormDataTbl[][32] =
         NEEDS_REVERSION | SPECIES_MEGA_BAXCALIBUR,
     },
 
+    [SPECIES_JYNX] = {
+        NEEDS_REVERSION | SPECIES_MEGA_JYNX,
+    },
 #endif // MEGA_EVOLUTIONS
 
 #ifdef PRIMAL_REVERSION
@@ -981,4 +984,5 @@ const u16 UNUSED PokeFormDataTbl[][32] =
         NEEDS_REVERSION | SPECIES_TERAPAGOS_STELLAR,
     },
     [SPECIES_GULOONE] = { 0 }, // no other forms, keeps the table long enough
+    [SPECIES_BOVRUISER] = { 0 },
 };

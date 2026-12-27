@@ -10,7 +10,7 @@ ROM, ENC = 'rom.nds', 'data/Encounters.c'
 ELM = 'data/scr_seq/scr_seq_00843_testmode_elm.s'  # script 843 is Elm's lab, entry 0 is talking to Elm
 SAVED, HOOK, EXCLUDE = '.git/testmode_Encounters.c', '.git/hooks/pre-commit', '.git/info/exclude'
 MARK = '# made by testmode.py'
-FLAG, MENU = 'include/testmode_on.h', 'src/party_menu.c'  # adds Shiny Swap to the party menu
+FLAG, MENU, MEGA = 'include/testmode_on.h', 'src/party_menu.c', 'src/battle/mega.c'  # adds Shiny Swap to the party menu
 ELM_START = struct.pack('<HHHH', 73, 1500, 96, 104)  # play_se select, lockall, faceplayer
 
 def stop(msg): sys.exit('STOP, nothing was changed: ' + msg)
@@ -42,9 +42,17 @@ testmode_elm:
     play_se 1500
     lockall
     faceplayer
+    hasitem ITEM_POCKET_CENTER, 1, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne testmode_has_center
+    giveitem_no_check ITEM_POCKET_CENTER, 1
+testmode_has_center:
     giveitem_no_check ITEM_MASTER_BALL, 10
     giveitem_no_check ITEM_RARE_CANDY, 100
     giveitem_no_check ITEM_FROSTED_ORB, 1
+    giveitem_no_check ITEM_KOMMONIUM_Z_ITEM, 1
+    giveitem_no_check ITEM_JYNXITE, 1
+    giveitem_no_check ITEM_TM117, 1
     closemsg
     goto orig + %d
     .balign 4, 0
@@ -72,7 +80,7 @@ def put_back():
     if os.path.exists(SAVED): os.replace(SAVED, ENC)
     if os.path.exists(ELM): os.remove(ELM)
     if os.path.exists(FLAG): os.remove(FLAG)
-    os.utime(MENU)  # so make builds it again
+    os.utime(MENU); os.utime(MEGA)  # so make builds them again
     if os.path.exists(HOOK) and MARK in read(HOOK): os.remove(HOOK)
 
 def on(args):
@@ -91,13 +99,13 @@ def on(args):
     if new:
         write(SAVED, read(ENC)); write(ENC, new)
     write(ELM, source)
-    write(FLAG, '// made by scripts/testmode.py, never commit this\n'); os.utime(MENU)
+    write(FLAG, '// made by scripts/testmode.py, never commit this\n'); os.utime(MENU); os.utime(MEGA)
     ex = read(EXCLUDE) if os.path.exists(EXCLUDE) else ''
     for p in (ELM, FLAG):
         if p not in ex.split('\n'): ex = ex.rstrip('\n') + '\n' + p + '\n'
     write(EXCLUDE, ex)
     write(HOOK, '#!/bin/sh\n%s\necho "STOP: test mode is on. Run: python3 scripts/testmode.py off"\nexit 1\n' % MARK); os.chmod(HOOK, 0o755)
-    print('Test mode is ON. Talk to Elm for 10 Master Balls, 100 Rare Candies and a Frosted Orb.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
+    print('Test mode is ON. Talk to Elm for a Pocket Center (heals and opens the PC), 10 Master Balls, 100 Rare Candies, a Frosted Orb, a Kommonite, a Jynxite and TM117 Hyper Voice. Megas are unlocked.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
     print('Now run: make -j4')
 
 if __name__ == '__main__':

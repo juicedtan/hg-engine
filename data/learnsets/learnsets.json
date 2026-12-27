@@ -150767,5 +150767,207 @@
       "MOVE_TRICK",
       "MOVE_WATER_PULSE"
     ]
+  },
+  "SPECIES_BOVRUISER": {
+    "LevelMoves": [
+      {
+        "Level": 0,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_GROWL"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_TACKLE"
+      },
+      {
+        "Level": 5,
+        "Move": "MOVE_ROLLOUT"
+      },
+      {
+        "Level": 10,
+        "Move": "MOVE_DEFENSE_CURL"
+      },
+      {
+        "Level": 15,
+        "Move": "MOVE_STOMP"
+      },
+      {
+        "Level": 20,
+        "Move": "MOVE_HEAL_BELL"
+      },
+      {
+        "Level": 25,
+        "Move": "MOVE_HEADBUTT"
+      },
+      {
+        "Level": 30,
+        "Move": "MOVE_ZEN_HEADBUTT"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_MILK_DRINK"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_BODY_SLAM"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_BULK_UP"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_HAMMER_ARM"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
+        "Level": 62,
+        "Move": "MOVE_CLOSE_COMBAT"
+      }
+    ],
+    "MachineMoves": [
+      "MOVE_ATTRACT",
+      "MOVE_BLIZZARD",
+      "MOVE_BODY_PRESS",
+      "MOVE_BODY_SLAM",
+      "MOVE_BRICK_BREAK",
+      "MOVE_BULK_UP",
+      "MOVE_BULLDOZE",
+      "MOVE_CAPTIVATE",
+      "MOVE_CHARM",
+      "MOVE_CONFIDE",
+      "MOVE_CURSE",
+      "MOVE_DEFENSE_CURL",
+      "MOVE_DOUBLE_TEAM",
+      "MOVE_DRAIN_PUNCH",
+      "MOVE_DYNAMIC_PUNCH",
+      "MOVE_EARTHQUAKE",
+      "MOVE_ECHOED_VOICE",
+      "MOVE_ENDURE",
+      "MOVE_FACADE",
+      "MOVE_FIRE_PUNCH",
+      "MOVE_FLING",
+      "MOVE_FOCUS_BLAST",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_FRUSTRATION",
+      "MOVE_GIGA_IMPACT",
+      "MOVE_GYRO_BALL",
+      "MOVE_HEADBUTT",
+      "MOVE_HEAVY_SLAM",
+      "MOVE_HELPING_HAND",
+      "MOVE_HIDDEN_POWER",
+      "MOVE_HIGH_HORSEPOWER",
+      "MOVE_HYPER_BEAM",
+      "MOVE_ICE_BEAM",
+      "MOVE_ICE_PUNCH",
+      "MOVE_ICY_WIND",
+      "MOVE_IRON_HEAD",
+      "MOVE_IRON_TAIL",
+      "MOVE_LOW_SWEEP",
+      "MOVE_MEGA_KICK",
+      "MOVE_MEGA_PUNCH",
+      "MOVE_METRONOME",
+      "MOVE_MUD_SLAP",
+      "MOVE_NATURAL_GIFT",
+      "MOVE_PLAY_ROUGH",
+      "MOVE_POWER_UP_PUNCH",
+      "MOVE_PROTECT",
+      "MOVE_PSYCH_UP",
+      "MOVE_RAIN_DANCE",
+      "MOVE_REST",
+      "MOVE_RETALIATE",
+      "MOVE_RETURN",
+      "MOVE_REVERSAL",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_ROCK_SMASH",
+      "MOVE_ROCK_TOMB",
+      "MOVE_ROLLOUT",
+      "MOVE_ROUND",
+      "MOVE_SANDSTORM",
+      "MOVE_SECRET_POWER",
+      "MOVE_SHADOW_BALL",
+      "MOVE_SHOCK_WAVE",
+      "MOVE_SLEEP_TALK",
+      "MOVE_SNORE",
+      "MOVE_SOLAR_BEAM",
+      "MOVE_STEALTH_ROCK",
+      "MOVE_STOMPING_TANTRUM",
+      "MOVE_STONE_EDGE",
+      "MOVE_STRENGTH",
+      "MOVE_SUBSTITUTE",
+      "MOVE_SUNNY_DAY",
+      "MOVE_SURF",
+      "MOVE_SWAGGER",
+      "MOVE_SWEET_SCENT",
+      "MOVE_THUNDER",
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_PUNCH",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_TOXIC",
+      "MOVE_WATER_PULSE",
+      "MOVE_WHIRLPOOL",
+      "MOVE_WORK_UP",
+      "MOVE_ZAP_CANNON",
+      "MOVE_ZEN_HEADBUTT"
+    ],
+    "EggMoves": [],
+    "TutorMoves": [
+      "MOVE_AFTER_YOU",
+      "MOVE_BLOCK",
+      "MOVE_BODY_SLAM",
+      "MOVE_COUNTER",
+      "MOVE_DEFENSE_CURL",
+      "MOVE_DOUBLE_EDGE",
+      "MOVE_DRAIN_PUNCH",
+      "MOVE_DYNAMIC_PUNCH",
+      "MOVE_ENDURE",
+      "MOVE_FIRE_PUNCH",
+      "MOVE_FOCUS_PUNCH",
+      "MOVE_HEADBUTT",
+      "MOVE_HEAL_BELL",
+      "MOVE_HELPING_HAND",
+      "MOVE_ICE_BEAM",
+      "MOVE_ICE_PUNCH",
+      "MOVE_ICY_WIND",
+      "MOVE_IRON_HEAD",
+      "MOVE_IRON_TAIL",
+      "MOVE_MEGA_KICK",
+      "MOVE_MEGA_PUNCH",
+      "MOVE_METRONOME",
+      "MOVE_MIMIC",
+      "MOVE_MUD_SLAP",
+      "MOVE_PSYCH_UP",
+      "MOVE_ROCK_SLIDE",
+      "MOVE_ROLLOUT",
+      "MOVE_SEISMIC_TOSS",
+      "MOVE_SHOCK_WAVE",
+      "MOVE_SLEEP_TALK",
+      "MOVE_SNORE",
+      "MOVE_STEALTH_ROCK",
+      "MOVE_STEEL_ROLLER",
+      "MOVE_STOMPING_TANTRUM",
+      "MOVE_SUBSTITUTE",
+      "MOVE_SUPERPOWER",
+      "MOVE_SWAGGER",
+      "MOVE_THUNDERBOLT",
+      "MOVE_THUNDER_PUNCH",
+      "MOVE_THUNDER_WAVE",
+      "MOVE_WATER_PULSE",
+      "MOVE_ZEN_HEADBUTT"
+    ]
   }
 }

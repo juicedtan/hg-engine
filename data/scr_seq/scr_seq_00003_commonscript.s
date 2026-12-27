@@ -99,6 +99,7 @@ scrdef scr_seq_0003_070
 scrdef scr_seq_0003_071
 scrdef scr_seq_0003_072_repels
 scrdef scr_seq_0003_073_autobattle_testing
+scrdef scr_seq_0003_074_pocket_center
 scrdef_end
 
 scr_seq_0003_002:
@@ -1753,3 +1754,71 @@ scr_seq_0003_073_autobattle_testing:
     //WildBattleSp 785 | (1 << 11), 50, 0
     releaseall
     end
+
+// custom: the Pocket Center key item starts this one from src/item.c
+scr_seq_0003_074_pocket_center:
+    scrcmd_609
+    lockall
+    play_se SEQ_SE_DP_PC_ON
+    touchscreen_menu_hide
+_pocket_center_menu:
+    npc_msg 121
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
+    menu_item_add 123, 255, 0
+    menu_item_add 124, 255, 1
+    menu_item_add 125, 255, 2
+    menu_item_add 126, 255, 3
+    menu_item_add 127, 255, 4
+    menu_item_add 128, 255, 5
+    menu_exec
+    switch VAR_SPECIAL_RESULT
+    case 0, _pocket_center_heal
+    case 1, _pocket_center_withdraw
+    case 2, _pocket_center_deposit
+    case 3, _pocket_center_move
+    case 4, _pocket_center_move_items
+    closemsg
+    play_se SEQ_SE_DP_PC_LOGOFF
+    touchscreen_menu_show
+    releaseall
+    end
+
+_pocket_center_heal:
+    heal_party
+    play_fanfare SEQ_ME_ASA
+    npc_msg 122
+    wait_fanfare
+    goto _pocket_center_menu
+
+_pocket_center_withdraw:
+    call _pocket_center_fade_out
+    scrcmd_158 1
+    goto _pocket_center_back
+
+_pocket_center_deposit:
+    call _pocket_center_fade_out
+    scrcmd_158 0
+    goto _pocket_center_back
+
+_pocket_center_move:
+    call _pocket_center_fade_out
+    scrcmd_158 2
+    goto _pocket_center_back
+
+_pocket_center_move_items:
+    call _pocket_center_fade_out
+    scrcmd_158 3
+    goto _pocket_center_back
+
+_pocket_center_fade_out:
+    play_se SEQ_SE_DP_PC_LOGIN
+    closemsg
+    fade_screen 6, 1, 0, RGB_BLACK
+    wait_fade
+    return
+
+_pocket_center_back:
+    restore_overworld
+    fade_screen 6, 1, 1, RGB_BLACK
+    wait_fade
+    goto _pocket_center_menu

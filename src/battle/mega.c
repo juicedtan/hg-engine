@@ -12,6 +12,11 @@
 #include "pokemon.h"
 #include "sprite.h"
 
+// custom: scripts/testmode.py makes this file, so the mega button is always unlocked while test mode is on
+#if __has_include("../../include/testmode_on.h") && !defined(DEBUG_ENABLE_ALL_GIMMICKS)
+#define DEBUG_ENABLE_ALL_GIMMICKS
+#endif
+
 struct MegaStruct {
     u32 monindex : 12;
     u32 itemindex : 12;
@@ -607,6 +612,12 @@ const struct MegaStruct sMegaTable[] = {
     {
         .monindex = SPECIES_KOMMO_O,
         .itemindex = ITEM_KOMMONIUM_Z_ITEM, // renamed Kommonite
+        .targetForm = 1,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_JYNX,
+        .itemindex = ITEM_JYNXITE,
         .targetForm = 1,
         .baseForm = 0,
     },

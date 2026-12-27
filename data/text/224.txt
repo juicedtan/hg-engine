@@ -1,1 +1,3 @@
 {COLOR 255}Frosted Orbs{COLOR 0}
+{COLOR 255}Pocket Centers{COLOR 0}
+{COLOR 255}Jynxites{COLOR 0}
