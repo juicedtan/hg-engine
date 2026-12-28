@@ -17,7 +17,14 @@
 #define SCRIPT_NEW_CMD_TRAINING_RESET   4 // stat 0x8005 (6 = all) of party slot 0x8004 back to 0 EVs, var = 999 for an Egg
 #define SCRIPT_NEW_CMD_TRAINING_FOE     5 // Juice sends out species var in the next trainer battle 738
 
+#define SCRIPT_NEW_CMD_JUICE_APPEAR     6 // puts Juice next to the player (src/juice_phone.c), var = 0 for no room or his direction + 1
+#define SCRIPT_NEW_CMD_JUICE_IS_HERE    7 // var = 1 if he is on the map
+#define SCRIPT_NEW_CMD_JUICE_REMOVE     8
+
 #define SCRIPT_NEW_CMD_MAX 256
+
+u32 Juice_Appear(FieldSystem *fieldSystem);
+BOOL Juice_IsHere(FieldSystem *fieldSystem, BOOL remove);
 
 static u16 sTrainingOpponent = SPECIES_NONE;
 
@@ -109,6 +116,15 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 
     case SCRIPT_NEW_CMD_TRAINING_FOE:
         sTrainingOpponent = GetScriptVar(arg0);
+        break;
+
+    case SCRIPT_NEW_CMD_JUICE_APPEAR:
+        SetScriptVar(arg0, Juice_Appear(ctx->fsys));
+        break;
+
+    case SCRIPT_NEW_CMD_JUICE_IS_HERE:
+    case SCRIPT_NEW_CMD_JUICE_REMOVE:
+        SetScriptVar(arg0, Juice_IsHere(ctx->fsys, sw == SCRIPT_NEW_CMD_JUICE_REMOVE));
         break;
 
     default:

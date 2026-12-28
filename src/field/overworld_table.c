@@ -24,7 +24,7 @@
     { .tag = NEW_NPC_TAG_START + num, .gfx = NEW_NPC_GFX_START + num, .callback_params = 0 },
 
 // adjust this depending on the amount of new npc's that you have added
-#define MON_OVERWORLD_GFX_START (297)
+#define MON_OVERWORLD_GFX_START (298)
 
 #define MON_FOLLOWER_ENTRY(species, cbparams) \
     { .tag = MON_OVERWORLD_TAG_START + species, .gfx = MON_OVERWORLD_GFX_START + species, .callback_params = cbparams },
@@ -314,6 +314,8 @@ struct OVERWORLD_TAG gOWTagToFileNum[] = // skip down a bit to see the parts tha
 
         // Alternatively, add your custom NPCs here, including NPC mons
         // { .tag = 428, .gfx = MON_OVERWORLD_GFX_START + SPECIES_BUTTERFREE, .callback_params = OVERWORLD_SIZE_SMALL },
+
+        NEW_NPC_ENTRY(0) // Juice
 
         // npc mons
 

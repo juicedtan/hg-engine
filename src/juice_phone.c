@@ -3,6 +3,8 @@
 #include "../include/config.h"
 #include "../include/constants/file.h"
 #include "../include/item.h"
+#include "../include/map_events_internal.h"
+#include "../include/pokemon.h"
 #include "../include/script.h"
 #include "../include/task.h"
 
@@ -115,4 +117,59 @@ BOOL Task_StartMenu_OpenPokegear(TaskManager *taskManager)
     env->atexit_TaskEnv = PokegearPhone_LaunchApp(taskManager->fieldSystem);
     env->atexit_TaskFunc = Task_StartMenu_PokegearClosed;
     return FALSE;
+}
+// custom: when he is called he drops in next to the player, and leaves again when the menu is closed
+#define JUICE_OVERWORLD_TAG 7000 // data/graphics/overworlds/custom/0000.png
+#define JUICE_OBJECT_ID     250  // map objects use low numbers, the player is 255 and the follower 253
+
+u32 LONG_CALL PlayerAvatar_GetFacingDirection(FIELD_PLAYER_AVATAR *avatar);
+u32 LONG_CALL MapObject_CheckCollisionInDirection(LocalMapObject *object, u32 direction); // 1 = out of its range, 2 = wall or height, 4 = somebody there
+void LONG_CALL MapObject_Remove(LocalMapObject *object);
+BOOL LONG_CALL MetatileBehavior_IsSurfableWater(u8 tile);
+
+// where he stands: in front of the player if that is free, otherwise the first free side. returns 0 for nowhere, or the direction (0-3: up, down, left, right) + 1
+u32 Juice_Appear(FieldSystem *fieldSystem)
+{
+    static const s8 sStep[4][2] = { { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 } };
+    FIELD_PLAYER_AVATAR *avatar = fieldSystem->playerAvatar;
+    LocalMapObject *player = avatar->mapObject;
+    u32 facing = PlayerAvatar_GetFacingDirection(avatar);
+
+    if (avatar->state == PLAYER_STATE_SURFING || GetMapObjectByID(fieldSystem->mapObjectMan, JUICE_OBJECT_ID) != NULL) {
+        return 0;
+    }
+    for (u32 i = 0; i < 5; i++) {
+        u32 direction = i == 0 ? facing : i - 1;
+        if (direction > 3 || (i != 0 && direction == facing) || (MapObject_CheckCollisionInDirection(player, direction) & ~1) != 0) {
+            continue;
+        }
+        int x = GetPlayerXCoord(avatar) + sStep[direction][0];
+        int y = GetPlayerYCoord(avatar) + sStep[direction][1];
+        u8 tile = GetMetatileBehaviorAt(fieldSystem, x, y);
+        if (MetatileBehavior_IsSurfableWater(tile) || (tile >= 0x5E && tile <= 0x6F)) { // water, stairs, doors
+            continue;
+        }
+        LocalMapObject *juice = CreateSpecialFieldObject(fieldSystem->mapObjectMan, x, y, direction ^ 1, JUICE_OVERWORLD_TAG, 0, fieldSystem->location->mapId);
+        if (juice == NULL) {
+            return 0;
+        }
+        MapObject_SetID(juice, JUICE_OBJECT_ID);
+        // new objects start at height 0, he has to be on the same floor as the player
+        u32 *to = (u32 *)juice;
+        u32 *from = (u32 *)player;
+        to[0x50 / 4] = to[0x5C / 4] = to[0x68 / 4] = from[0x68 / 4];
+        to[0x74 / 4] = from[0x74 / 4];
+        return direction + 1;
+    }
+    return 0;
+}
+
+// remove = FALSE only checks if he is there
+BOOL Juice_IsHere(FieldSystem *fieldSystem, BOOL remove)
+{
+    LocalMapObject *juice = GetMapObjectByID(fieldSystem->mapObjectMan, JUICE_OBJECT_ID);
+    if (juice != NULL && remove) {
+        MapObject_Remove(juice);
+    }
+    return juice != NULL;
 }

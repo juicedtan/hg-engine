@@ -1832,6 +1832,36 @@ scr_seq_0003_075_training:
     lockall
     play_se SEQ_SE_DP_SELECT
     touchscreen_menu_hide
+    RunNewCommand 6, VAR_SPECIAL_RESULT
+    switch VAR_SPECIAL_RESULT
+    case 1, _juice_face_up
+    case 2, _juice_face_down
+    case 3, _juice_face_left
+    case 4, _juice_face_right
+    goto _training_menu // no room for him here, so just the call
+_juice_face_up:
+    apply_movement 255, _juice_step_up
+    goto _juice_drop
+_juice_face_down:
+    apply_movement 255, _juice_step_down
+    goto _juice_drop
+_juice_face_left:
+    apply_movement 255, _juice_step_left
+    goto _juice_drop
+_juice_face_right:
+    apply_movement 255, _juice_step_right
+    goto _juice_drop
+_juice_drop:
+    make_object_visible 250 // the name is backwards, this one hides
+    fade_out_bgm 0, 10
+    stop_bgm 0
+    play_se SEQ_SE_GS_RAKKA01
+    apply_movement 250, _juice_step_drop
+    scrcmd_374 250
+    wait_movement
+    screen_shake 0, 1, 1, 8
+    play_se SEQ_SE_DP_SUTYA2
+    call _juice_music
 _training_menu:
     npc_msg 130
     menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
@@ -1853,9 +1883,56 @@ _training_menu:
     npc_msg 173
     wait_button
     closemsg
+    RunNewCommand 7, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _training_end
+    play_se SEQ_SE_DP_TELE
+    apply_movement 250, _juice_step_fly
+    wait_movement
+    RunNewCommand 8, VAR_SPECIAL_RESULT
+    fade_out_bgm 0, 10
+    stop_bgm 0
+    reset_bgm
+_training_end:
     touchscreen_menu_show
     releaseall
     end
+
+// Global Terminal theme while he is here, also when coming back from a battle with him
+_juice_music:
+    RunNewCommand 7, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _juice_no_music
+    stop_bgm 0
+    play_bgm SEQ_GS_WIFITOWER
+_juice_no_music:
+    return
+
+    .balign 4
+_juice_step_up:
+    step 0, 1
+    step_end
+    .balign 4
+_juice_step_down:
+    step 1, 1
+    step_end
+    .balign 4
+_juice_step_left:
+    step 2, 1
+    step_end
+    .balign 4
+_juice_step_right:
+    step 3, 1
+    step_end
+    .balign 4
+_juice_step_drop:
+    step 68, 1
+    step_end
+    .balign 4
+_juice_step_fly:
+    step 67, 1
+    step_end
+    .balign 4
 
 _training_ev:
     npc_msg 138
@@ -1909,6 +1986,7 @@ _training_battle:
     touchscreen_menu_show
     RunNewCommand 5, VAR_SPECIAL_x8006
     trainer_battle 738, 0, 1, 0
+    call _juice_music
     check_battle_won VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 0
     goto_if_eq _training_lost
