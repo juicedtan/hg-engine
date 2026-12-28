@@ -65,7 +65,7 @@ BOOL __attribute__((section(".init"))) MoveHitDefenderAbilityCheckInternal(struc
         }
     } else if (MoldBreakerAbilityCheck(sp, sp->attack_client, sp->defence_client, ABILITY_EFFECT_SPORE)) {
         if ((sp->battlemon[sp->attack_client].hp)
-            && (sp->battlemon[sp->attack_client].condition == 0)
+            && (sp->battlemon[sp->attack_client].condition == 0 || (sp->battlemon[sp->attack_client].condition == STATUS_POISON && BattleRand(bw) % 3 == 0)) // custom: poison can become bad poison
             && ((sp->oneSelfFlag[sp->defence_client].physical_damage) || (sp->oneSelfFlag[sp->defence_client].special_damage))
             && (!CanBattlerAvoidContactEffects(GetBattlerAbility(sp, sp->attack_client), HeldItemHoldEffectGet(sp, sp->attack_client), sp->current_move_index, sp->moveTbl[sp->current_move_index].flag))
             && !HasType(sp, sp->attack_client, TYPE_GRASS)
@@ -75,7 +75,7 @@ BOOL __attribute__((section(".init"))) MoveHitDefenderAbilityCheckInternal(struc
             && (BattleRand(bw) % 10 < 3)
 #endif
         ) {
-            switch (BattleRand(bw) % 3) {
+            switch (sp->battlemon[sp->attack_client].condition ? 0 : BattleRand(bw) % 3) {
             case 0:
             default:
                 seq_no[0] = BATTLE_SUBSCRIPT_POISON;
@@ -94,7 +94,7 @@ BOOL __attribute__((section(".init"))) MoveHitDefenderAbilityCheckInternal(struc
         }
     } else if (MoldBreakerAbilityCheck(sp, sp->attack_client, sp->defence_client, ABILITY_POISON_POINT)) {
         if ((sp->battlemon[sp->attack_client].hp)
-            && (sp->battlemon[sp->attack_client].condition == 0)
+            && ((sp->battlemon[sp->attack_client].condition & ~STATUS_POISON) == 0) // custom: poison can become bad poison
             && ((sp->oneSelfFlag[sp->defence_client].physical_damage) || (sp->oneSelfFlag[sp->defence_client].special_damage))
             && (!CanBattlerAvoidContactEffects(GetBattlerAbility(sp, sp->attack_client), HeldItemHoldEffectGet(sp, sp->attack_client), sp->current_move_index, sp->moveTbl[sp->current_move_index].flag))
 #ifndef DEBUG_BATTLE_SCENARIOS

@@ -25,7 +25,9 @@ _skipShown:
 
 // custom: then poison the target, quietly skipping one that can't be poisoned
 _poison:
+    CompareMonDataToValue OPCODE_FLAG_SET, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_STATUS, STATUS_POISON, _canPoison
     CompareMonDataToValue OPCODE_NEQ, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_STATUS, STATUS_NONE, _end
+_canPoison:
     GotoIfGrounded BATTLER_CATEGORY_SIDE_EFFECT_MON, _checkTerrain
     GoTo _setPoison
 _checkTerrain:
@@ -42,7 +44,9 @@ _045:
     End 
 
 _050:
+    CompareMonDataToValue OPCODE_FLAG_SET, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_STATUS, STATUS_POISON, _onlyPoison
     CompareMonDataToValue OPCODE_NEQ, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_STATUS, STATUS_NONE, _wontGoLower
+_onlyPoison:
     PrintAttackMessage
     Wait
     PlayMoveAnimation BATTLER_CATEGORY_ATTACKER

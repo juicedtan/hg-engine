@@ -3349,7 +3349,7 @@ BOOL btl_scr_cmd_103_checkprotectcontactmoves(void *bsys UNUSED, struct BattleSt
             }
             break;
         case MOVE_BANEFUL_BUNKER:
-            if (ctx->battlemon[ctx->attack_client].condition == 0) {
+            if ((ctx->battlemon[ctx->attack_client].condition & ~STATUS_POISON) == 0) { // custom: poison can become bad poison
                 ctx->addeffect_type = SIDE_EFFECT_TYPE_MOVE_EFFECT;
                 ctx->state_client = ctx->attack_client;
                 // Swap atk client to defender so it checks the protect users ability for Corrosion

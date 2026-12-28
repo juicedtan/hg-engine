@@ -443,7 +443,7 @@ BOOL LONG_CALL MoveHitAttackerAbilityCheck(void *bw UNUSED, struct BattleStruct 
     switch (GetBattlerAbility(sp, sp->attack_client)) {
     case ABILITY_POISON_TOUCH:
         if ((sp->battlemon[sp->defence_client].hp)
-            && (sp->battlemon[sp->defence_client].condition == 0)
+            && ((sp->battlemon[sp->defence_client].condition & ~STATUS_POISON) == 0) // custom: poison can become bad poison
             && ((sp->waza_status_flag & WAZA_STATUS_FLAG_NO_OUT) == 0)
             && ((sp->server_status_flag & SERVER_STATUS_FLAG_x20) == 0)
             && ((sp->oneSelfFlag[sp->defence_client].physical_damage) || (sp->oneSelfFlag[sp->defence_client].special_damage))
