@@ -621,6 +621,12 @@ const struct MegaStruct sMegaTable[] = {
         .targetForm = 1,
         .baseForm = 0,
     },
+    {
+        .monindex = SPECIES_KINGDRA,
+        .itemindex = ITEM_KINGDRANITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
 };
 
 const struct MegaStructMove sMegaMoveTable[] = {

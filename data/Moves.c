@@ -9514,11 +9514,11 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_CONFUSE_HIT,
             .split = SPLIT_SPECIAL,
-            .power = 60,
+            .power = 70,
             .type = TYPE_WATER,
             .accuracy = 100,
             .pp = 20,
-            .effectChance = 20,
+            .effectChance = 30,
         },
         .battle = {
             .target = RANGE_SINGLE_TARGET,

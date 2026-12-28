@@ -34653,7 +34653,9 @@
       { "Level": 37, "Move": "MOVE_WATER_PULSE" },
       { "Level": 41, "Move": "MOVE_TEMPEST_TAIL" },
       { "Level": 44, "Move": "MOVE_DRAGON_PULSE" },
+      { "Level": 48, "Move": "MOVE_DARK_PULSE" },
       { "Level": 51, "Move": "MOVE_HYDRO_PUMP" },
+      { "Level": 55, "Move": "MOVE_AURA_SPHERE" },
       { "Level": 58, "Move": "MOVE_DRAGON_DANCE" },
       { "Level": 65, "Move": "MOVE_RAIN_DANCE" },
       { "Level": 72, "Move": "MOVE_WAVE_CRASH" }
@@ -34720,7 +34722,9 @@
       "MOVE_WATERFALL",
       "MOVE_WATER_PULSE",
       "MOVE_WEATHER_BALL",
-      "MOVE_WHIRLPOOL"
+      "MOVE_WHIRLPOOL",
+      "MOVE_AURA_SPHERE",
+      "MOVE_DARK_PULSE"
     ],
     "EggMoves": [
       "MOVE_DISABLE",

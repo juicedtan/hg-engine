@@ -305,6 +305,9 @@ const u16 UNUSED PokeFormDataTbl[][32] =
     [SPECIES_JYNX] = {
         NEEDS_REVERSION | SPECIES_MEGA_JYNX,
     },
+    [SPECIES_KINGDRA] = {
+        NEEDS_REVERSION | SPECIES_MEGA_KINGDRA,
+    },
 #endif // MEGA_EVOLUTIONS
 
 #ifdef PRIMAL_REVERSION

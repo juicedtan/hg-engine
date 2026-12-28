@@ -1537,4 +1537,5 @@ u8 gIconPalTable[] = {
     [SPECIES_GIRATINA_ORIGIN] = 0,
     [SPECIES_PICHU_SPIKY_EAR] = 1,
     [SPECIES_MEGA_JYNX] = 2,
+    [SPECIES_MEGA_KINGDRA] = 0,
 };
