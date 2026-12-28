@@ -1855,6 +1855,7 @@
       { "Level": 41, "Move": "MOVE_TAILWIND" },
       { "Level": 45, "Move": "MOVE_HYPER_VOICE" },
       { "Level": 50, "Move": "MOVE_HEAT_WAVE" },
+      { "Level": 53, "Move": "MOVE_FOCUS_BLAST" },
       { "Level": 56, "Move": "MOVE_HURRICANE" }
     ],
     "MachineMoves": [
@@ -1871,6 +1872,7 @@
       "MOVE_ENDURE",
       "MOVE_FACADE",
       "MOVE_FLY",
+      "MOVE_FOCUS_BLAST",
       "MOVE_FRUSTRATION",
       "MOVE_GIGA_IMPACT",
       "MOVE_HEADBUTT",
