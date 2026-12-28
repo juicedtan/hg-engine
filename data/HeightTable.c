@@ -1549,4 +1549,5 @@ const HeightTableEntry __data[] =
     [SPECIES_MEGA_KINGDRA] = { 0, 0, 0, 0 },
     [SPECIES_MEGA_MAGMORTAR] = { 0, 0, 0, 0 },
     [SPECIES_MEGA_ELECTIVIRE] = { 0, 0, 0, 0 },
+    [SPECIES_MEGA_HAXORUS] = { 0, 0, 0, 0 },
 };

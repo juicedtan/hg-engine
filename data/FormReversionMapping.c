@@ -41,4 +41,5 @@ const u16 UNUSED FormReversionMapping[] =
     [SPECIES_MEGA_KINGDRA - SPECIES_MEGA_START]                            = 0,
     [SPECIES_MEGA_MAGMORTAR - SPECIES_MEGA_START]                            = 0,
     [SPECIES_MEGA_ELECTIVIRE - SPECIES_MEGA_START]                            = 0,
+    [SPECIES_MEGA_HAXORUS - SPECIES_MEGA_START]                            = 0,
 };

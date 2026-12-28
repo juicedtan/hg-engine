@@ -1670,8 +1670,9 @@
 #define SPECIES_MEGA_KINGDRA (MAX_SPECIES_CANONICAL_FORM_NUM + 2)
 #define SPECIES_MEGA_MAGMORTAR (MAX_SPECIES_CANONICAL_FORM_NUM + 3)
 #define SPECIES_MEGA_ELECTIVIRE (MAX_SPECIES_CANONICAL_FORM_NUM + 4)
+#define SPECIES_MEGA_HAXORUS (MAX_SPECIES_CANONICAL_FORM_NUM + 5)
 
-#define MAX_SPECIES_INCLUDING_FORMS (SPECIES_MEGA_ELECTIVIRE)
+#define MAX_SPECIES_INCLUDING_FORMS (SPECIES_MEGA_HAXORUS)
 
 // these forms are not "real forms" that need full movesets,
 // but are used as constants for overworld mons that aren't significant form differences that require different entries

@@ -1491,4 +1491,5 @@ const u16 UNUSED HiddenAbilityTable[] =
     [SPECIES_MEGA_KINGDRA                   ] = ABILITY_NONE,
     [SPECIES_MEGA_MAGMORTAR                   ] = ABILITY_NONE,
     [SPECIES_MEGA_ELECTIVIRE                   ] = ABILITY_NONE,
+    [SPECIES_MEGA_HAXORUS                   ] = ABILITY_NONE,
 };

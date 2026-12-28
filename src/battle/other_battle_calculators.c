@@ -469,11 +469,12 @@ u16 BitingMoveTable[12] = {
     MOVE_SNAP_TRAP
 };
 
-u16 PulseMoveTable[7] = {
+u16 PulseMoveTable[8] = {
     MOVE_AURA_SPHERE,
     MOVE_DARK_PULSE,
     MOVE_DRAGON_PULSE,
     MOVE_HEAL_PULSE,
+    MOVE_STONE_CANNON,
     MOVE_ORIGIN_PULSE,
     MOVE_TERRAIN_PULSE,
     MOVE_WATER_PULSE,
