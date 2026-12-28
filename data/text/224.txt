@@ -2,3 +2,4 @@
 {COLOR 255}Pocket Centers{COLOR 0}
 {COLOR 255}Jynxites{COLOR 0}
 {COLOR 255}Kingdranites{COLOR 0}
+{COLOR 255}Magmortarites{COLOR 0}

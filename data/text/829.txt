@@ -2,3 +2,4 @@ a {COLOR 255}Frosted Orb{COLOR 0}
 a {COLOR 255}Pocket Center{COLOR 0}
 a {COLOR 255}Jynxite{COLOR 0}
 a {COLOR 255}Kingdranite{COLOR 0}
+a {COLOR 255}Magmortarite{COLOR 0}

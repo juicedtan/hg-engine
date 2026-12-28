@@ -2,3 +2,4 @@ An item to be held by a Pokémon.\nIt’s a bizarre orb that will afflict the\nh
 A handy device that heals your team\nand links to the Pokémon Storage\nSystem from anywhere.
 One of the mysterious Mega Stones.\nHave Jynx hold it, and it will be able\nto Mega Evolve during battle.
 One of the mysterious Mega Stones.\nHave Kingdra hold it, and it will be able\nto Mega Evolve during battle.
+One of the mysterious Mega Stones.\nHave Magmortar hold it, and it will be able\nto Mega Evolve during battle.

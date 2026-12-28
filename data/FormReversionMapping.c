@@ -39,4 +39,5 @@ const u16 UNUSED FormReversionMapping[] =
     [SPECIES_MEGA_TATSUGIRI_STRETCHY - SPECIES_MEGA_START]              = 1,
     [SPECIES_MEGA_JYNX - SPECIES_MEGA_START]                            = 0,
     [SPECIES_MEGA_KINGDRA - SPECIES_MEGA_START]                            = 0,
+    [SPECIES_MEGA_MAGMORTAR - SPECIES_MEGA_START]                            = 0,
 };

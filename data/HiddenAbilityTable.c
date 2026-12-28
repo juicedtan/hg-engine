@@ -1489,4 +1489,5 @@ const u16 UNUSED HiddenAbilityTable[] =
     [SPECIES_PICHU_SPIKY_EAR             ] = ABILITY_NONE,
     [SPECIES_MEGA_JYNX                   ] = ABILITY_NONE,
     [SPECIES_MEGA_KINGDRA                   ] = ABILITY_NONE,
+    [SPECIES_MEGA_MAGMORTAR                   ] = ABILITY_NONE,
 };

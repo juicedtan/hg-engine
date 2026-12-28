@@ -59789,6 +59789,45 @@ const SpriteFrameData __data[] = {
         .shadowXOffset = 0,
         .shadowSize = 3,
     },
+    [SPECIES_MEGA_MAGMORTAR] = {
+        .frontHeader = {
+            .cryDelay = 15,
+            .animation = 2,
+            .animationDelay = 15,
+        },
+        .frontFrames = {
+                { .frameNo = 0, .duration = 20, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = 1, .duration = 20, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+        },
+        .backHeader = {
+            .cryDelay = 15,
+            .animation = 95,
+            .animationDelay = 4,
+        },
+        .backFrames = {
+                { .frameNo = 0, .duration = 4, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = 0, .duration = 15, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = 1, .duration = 10, .horizontalShift = 4, .verticalShift = 0 },
+                { .frameNo = 1, .duration = 2, .horizontalShift = 2, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+                { .frameNo = -1, .duration = 0, .horizontalShift = 0, .verticalShift = 0 },
+        },
+        .spriteYOffset = 0,
+        .shadowXOffset = 0,
+        .shadowSize = 3,
+    },
 };
 
 u32 __size = sizeof(__data);
