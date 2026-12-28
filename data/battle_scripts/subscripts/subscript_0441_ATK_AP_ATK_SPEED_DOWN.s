@@ -22,6 +22,19 @@ _skipShown:
     Call BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE
     UpdateVar OPCODE_FLAG_OFF, BSCRIPT_VAR_BATTLE_STATUS_2, BATTLE_STATUS2_UPDATE_STAT_STAGES
     UpdateVar OPCODE_FLAG_OFF, BSCRIPT_VAR_BATTLE_STATUS_2, BATTLE_STATUS2_STAT_STAGE_CHANGE_SHOWN
+
+// custom: then poison the target, quietly skipping one that can't be poisoned
+_poison:
+    CompareMonDataToValue OPCODE_NEQ, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_STATUS, STATUS_NONE, _end
+    GotoIfGrounded BATTLER_CATEGORY_SIDE_EFFECT_MON, _checkTerrain
+    GoTo _setPoison
+_checkTerrain:
+    GotoIfTerrainOverlayIsType MISTY_TERRAIN, _end
+_setPoison:
+    UpdateVar OPCODE_SET, BSCRIPT_VAR_SIDE_EFFECT_TYPE, SIDE_EFFECT_TYPE_MOVE_EFFECT
+    Call BATTLE_SUBSCRIPT_POISON
+    UpdateVar OPCODE_SET, BSCRIPT_VAR_SIDE_EFFECT_TYPE, SIDE_EFFECT_TYPE_DIRECT
+_end:
     End 
 
 _045:
@@ -29,6 +42,14 @@ _045:
     End 
 
 _050:
+    CompareMonDataToValue OPCODE_NEQ, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_STATUS, STATUS_NONE, _wontGoLower
+    PrintAttackMessage
+    Wait
+    PlayMoveAnimation BATTLER_CATEGORY_ATTACKER
+    Wait
+    GoTo _poison
+
+_wontGoLower:
     PrintAttackMessage 
     Wait 
     WaitButtonABTime 30

@@ -16266,20 +16266,20 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .split = SPLIT_STATUS,
             .power = 0,
             .type = TYPE_POISON,
-            .accuracy = 100,
+            .accuracy = 95,
             .pp = 20,
             .effectChance = 100,
         },
         .battle = {
             .target = RANGE_ADJACENT_OPPONENTS,
-            .priority = 0,
+            .priority = 1,
             .flags = FLAG_MIRROR_MOVE | FLAG_PROTECT | FLAG_MAGIC_COAT,
         },
         .contest = {
             .appeal = 0,
             .contestType = CONTEST_SMART,
         },
-        .description = "Foes are drenched in\\na poisonous liquid.\\nThis lowers the Attack,\\nSp. Atk, and Speed of\\na poisoned target.",
+        .description = "Drenches foes in venom\\nto poison them and\\nlower their Attack,\\nSp. Atk, and Speed.\\nUsually goes first.",
     },
 
     [MOVE_POWDER] = {
