@@ -172,3 +172,4 @@ Juice: Time to train you up!
 Juice: Here’s how well\n{STRVAR_1 1, 0, 0} is doing!\r
 Juice: Curious one, aren’t you?\rThis is {STRVAR_1 1, 0, 0}’s\npotential.\r
 Juice: Call again when you need\nmy help.
+Oh! By the way, I have no use for\nthis thing anymore.\rI think you might enjoy it.\r

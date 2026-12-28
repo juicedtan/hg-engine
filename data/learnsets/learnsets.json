@@ -1569,6 +1569,7 @@
       { "Level": 44, "Move": "MOVE_FELL_STINGER" }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACROBATICS",
       "MOVE_AERIAL_ACE",
       "MOVE_ATTRACT",
@@ -2493,6 +2494,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -2623,6 +2625,7 @@
       { "Level": 57, "Move": "MOVE_GUNK_SHOT" }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -6005,6 +6008,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -6148,6 +6152,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -6258,6 +6263,7 @@
       { "Level": 56, "Move": "MOVE_LEAF_STORM" }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -6635,6 +6641,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_AGILITY",
       "MOVE_ATTRACT",
@@ -6741,6 +6748,7 @@
       { "Level": 50, "Move": "MOVE_GIGA_DRAIN" }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ACROBATICS",
       "MOVE_AERIAL_ACE",
@@ -10226,6 +10234,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -10374,6 +10383,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -10486,6 +10496,7 @@
       { "Level": 56, "Move": "MOVE_POWER_WHIP" }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -10606,6 +10617,7 @@
       { "Level": 48, "Move": "MOVE_HYDRO_PUMP" }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -13025,6 +13037,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -13203,6 +13216,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BIDE",
@@ -25481,6 +25495,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_AGILITY",
       "MOVE_ATTRACT",
@@ -25646,6 +25661,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_AGILITY",
       "MOVE_ATTRACT",
@@ -40217,6 +40233,7 @@
       { "Level": 48, "Move": "MOVE_WHIRLWIND" }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACROBATICS",
       "MOVE_AERIAL_ACE",
       "MOVE_ATTRACT",
@@ -47553,6 +47570,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ATTRACT",
       "MOVE_BODY_SLAM",
       "MOVE_BULLET_SEED",
@@ -47706,6 +47724,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_AMNESIA",
       "MOVE_ATTRACT",
@@ -47875,6 +47894,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_AMNESIA",
       "MOVE_ATTRACT",
@@ -50734,6 +50754,7 @@
       { "Level": 57, "Move": "MOVE_GUNK_SHOT" }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BODY_SLAM",
@@ -60673,6 +60694,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ATTRACT",
       "MOVE_BULLET_SEED",
       "MOVE_CAPTIVATE",
@@ -66448,6 +66470,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_AERIAL_ACE",
       "MOVE_AGILITY",
       "MOVE_ASSURANCE",
@@ -87901,6 +87924,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ATTRACT",
       "MOVE_BODY_SLAM",
       "MOVE_BULLET_SEED",
@@ -88017,6 +88041,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ATTRACT",
       "MOVE_BODY_SLAM",
       "MOVE_BULLET_SEED",
@@ -118831,6 +118856,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BODY_SLAM",
@@ -119000,6 +119026,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BODY_SLAM",
@@ -119080,7 +119107,18 @@
       "MOVE_VENOSHOCK",
       "MOVE_ZEN_HEADBUTT"
     ],
-    "EggMoves": [],
+    "EggMoves": [
+      "MOVE_ASSURANCE",
+      "MOVE_CLEAR_SMOG",
+      "MOVE_CURSE",
+      "MOVE_MEAN_LOOK",
+      "MOVE_RECYCLE",
+      "MOVE_SHADOW_SNEAK",
+      "MOVE_SPITE",
+      "MOVE_STOCKPILE",
+      "MOVE_SPIT_UP",
+      "MOVE_SWALLOW"
+    ],
     "TutorMoves": [
       "MOVE_BLOCK",
       "MOVE_FIRE_PUNCH",
@@ -125106,6 +125144,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_ATTRACT",
       "MOVE_BRICK_BREAK",
@@ -131400,6 +131439,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_AMNESIA",
       "MOVE_ATTRACT",
@@ -134791,6 +134831,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_AGILITY",
       "MOVE_BLIZZARD",
       "MOVE_CHILLING_WATER",
@@ -142027,6 +142068,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_CONFUSE_RAY",
       "MOVE_DAZZLING_GLEAM",
@@ -142140,6 +142182,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_CONFUSE_RAY",
       "MOVE_DAZZLING_GLEAM",
@@ -143269,6 +143312,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_AMNESIA",
       "MOVE_BODY_PRESS",
@@ -149198,6 +149242,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_AGILITY",
       "MOVE_BLIZZARD",
@@ -150485,6 +150530,7 @@
       }
     ],
     "MachineMoves": [
+      "MOVE_VENOM_DRENCH",
       "MOVE_ACID_SPRAY",
       "MOVE_AMNESIA",
       "MOVE_BODY_PRESS",
