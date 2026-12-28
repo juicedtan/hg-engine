@@ -210,7 +210,7 @@ Forms a powerful school\nwhile it has a lot of HP.
 Its disguise protects it\nfrom one attack.
 Defeating a foe turns it\ninto Ash-Greninja.
 Changes Forme when HP\nis half or less.
-It can poison Steel- and\nPoison-type targets.
+Poisons any type. Poison\nmoves beat Steel types.
 It’s always drowsing and\ncan attack asleep.
 Makes foes unable to\nuse priority attacks.
 Hurts an attacker that\nknocks it out.

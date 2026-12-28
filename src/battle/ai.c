@@ -79,12 +79,12 @@ void AITypeCalc(struct BattleStruct *sp, u32 move, u32 type, int atkAbility, int
             if (TypeEffectivenessTable[i][0] == typeLocal) {
                 if (TypeEffectivenessTable[i][1] == type1) {
                     if (AI_ShouldUseNormalTypeEffCalc(sp, held_effect, i) == TRUE) {
-                        u8 typeEffectiveness = UpdateTypeEffectiveness(move, type1, TypeEffectivenessTable[i][2]);
+                        u8 typeEffectiveness = UpdateTypeEffectiveness(move, atkAbility, type1, TypeEffectivenessTable[i][2]);
                         AI_TypeCheckCalc(typeEffectiveness, flag);
                     }
                 } else if (TypeEffectivenessTable[i][1] == type2) {
                     if (AI_ShouldUseNormalTypeEffCalc(sp, held_effect, i) == TRUE) {
-                        u8 typeEffectiveness = UpdateTypeEffectiveness(move, type2, TypeEffectivenessTable[i][2]);
+                        u8 typeEffectiveness = UpdateTypeEffectiveness(move, atkAbility, type2, TypeEffectivenessTable[i][2]);
                         AI_TypeCheckCalc(typeEffectiveness, flag);
                     }
                 }
@@ -92,7 +92,7 @@ void AITypeCalc(struct BattleStruct *sp, u32 move, u32 type, int atkAbility, int
                 {
                     if (AI_ShouldUseNormalTypeEffCalc(sp, held_effect, i) == TRUE)
                     {
-                        u8 typeEffectiveness = UpdateTypeEffectiveness(move, type3, TypeEffectivenessTable[i][2]);
+                        u8 typeEffectiveness = UpdateTypeEffectiveness(move, atkAbility, type3, TypeEffectivenessTable[i][2]);
                         AI_TypeCheckCalc(typeEffectiveness, flag);
                     }
                 } */
