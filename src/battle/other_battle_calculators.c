@@ -535,6 +535,7 @@ u16 DanceMoveTable[] = {
 
 // entries before 0xFFFE are banned for mimic and metronome--after is just banned for metronome.  table ends with 0xFFFF
 u16 sMetronomeMimicMoveBanList[] = {
+    MOVE_EDICT_OF_ORIGIN,
     MOVE_METRONOME,
     MOVE_STRUGGLE,
     MOVE_SKETCH,

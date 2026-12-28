@@ -4410,6 +4410,9 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
     }
     case MOVE_SKETCH: {
         // TODO
+        if (ctx->waza_no_sketch[ctx->defence_client] == MOVE_EDICT_OF_ORIGIN) { // custom: nobody can copy it
+            butItFailedFlag = TRUE;
+        }
         break;
     }
     case MOVE_HELPING_HAND: {
@@ -4442,6 +4445,9 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
     }
     case MOVE_MIMIC: {
         // TODO
+        if (ctx->waza_no_sketch[ctx->defence_client] == MOVE_EDICT_OF_ORIGIN) { // custom: nobody can copy it
+            butItFailedFlag = TRUE;
+        }
         break;
     }
     case MOVE_RAIN_DANCE: {
@@ -4629,9 +4635,17 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
         // TODO
         break;
     }
+    case MOVE_EDICT_OF_ORIGIN: { // custom: only Alphown can use it. Ditto and Mew count as Alphown after Transform
+        if (ctx->battlemon[ctx->attack_client].species != SPECIES_ALPHOWN) {
+            butItFailedFlag = TRUE;
+        }
+        break;
+    }
     case MOVE_TRANSFORM: {
         // target ability is good as gold
         if (GetBattlerAbility(ctx, ctx->defence_client) == ABILITY_GOOD_AS_GOLD
+            // custom: only ditto and mew can turn into alphown
+            || (ctx->battlemon[ctx->defence_client].species == SPECIES_ALPHOWN && ctx->battlemon[ctx->attack_client].species != SPECIES_DITTO && ctx->battlemon[ctx->attack_client].species != SPECIES_MEW)
             // target is behind a substitute or themselves transformed
             || (ctx->battlemon[ctx->defence_client].condition2 & (STATUS2_TRANSFORM | STATUS2_SUBSTITUTE)) != 0
             // attacker is already transformed
