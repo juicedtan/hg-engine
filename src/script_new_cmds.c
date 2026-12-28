@@ -21,10 +21,17 @@
 #define SCRIPT_NEW_CMD_JUICE_IS_HERE    7 // var = 1 if he is on the map
 #define SCRIPT_NEW_CMD_JUICE_REMOVE     8
 
+#define SCRIPT_NEW_CMD_UNOWN_TRACKER    9 // buffers the missing Unown letters (src/unown_tracker.c), var = which tip to give, 0 for no Unown yet
+#define SCRIPT_NEW_CMD_UNOWN_FUSION     10 // var = 0 if all 28 letters are in the party or PC, 1 if some are not, 2 if the party is full
+#define SCRIPT_NEW_CMD_UNOWN_FUSE       11 // takes away every Unown
+
 #define SCRIPT_NEW_CMD_MAX 256
 
 u32 Juice_Appear(FieldSystem *fieldSystem);
 BOOL Juice_IsHere(FieldSystem *fieldSystem, BOOL remove);
+u32 UnownTracker_Run(FieldSystem *fieldSystem);
+u32 UnownFusion_Check(FieldSystem *fieldSystem);
+void UnownFusion_Fuse(FieldSystem *fieldSystem);
 
 static u16 sTrainingOpponent = SPECIES_NONE;
 
@@ -125,6 +132,18 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     case SCRIPT_NEW_CMD_JUICE_IS_HERE:
     case SCRIPT_NEW_CMD_JUICE_REMOVE:
         SetScriptVar(arg0, Juice_IsHere(ctx->fsys, sw == SCRIPT_NEW_CMD_JUICE_REMOVE));
+        break;
+
+    case SCRIPT_NEW_CMD_UNOWN_TRACKER:
+        SetScriptVar(arg0, UnownTracker_Run(ctx->fsys));
+        break;
+
+    case SCRIPT_NEW_CMD_UNOWN_FUSION:
+        SetScriptVar(arg0, UnownFusion_Check(ctx->fsys));
+        break;
+
+    case SCRIPT_NEW_CMD_UNOWN_FUSE:
+        UnownFusion_Fuse(ctx->fsys);
         break;
 
     default:

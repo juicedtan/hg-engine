@@ -173,3 +173,16 @@ Juice: Here’s how well\n{STRVAR_1 1, 0, 0} is doing!\r
 Juice: Curious one, aren’t you?\rThis is {STRVAR_1 1, 0, 0}’s\npotential.\r
 Juice: Call again when you need\nmy help.
 Oh! By the way, I have no use for\nthis thing anymore.\rI think you might enjoy it.\r
+Now, about your Unown...\nYou’ve caught {STRVAR_1 1, 0, 0} of the 28 letters!\rThese are the ones you’re missing:\r{STRVAR_1 1, 1, 0}\r
+Some of those won’t appear until\nyou solve more stone-panel puzzles.
+Play the radio inside the ruins.\nMissing letters show up more often!
+! and ? are the tricky ones! Open all\nfour hidden rooms in the ruins.\rThen read the writing on the wall\nat the ruins’ entrance.
+You’ve caught every single Unown!\nAll 28 letters are in your report!\r
+I’d love to see them all together...\nBut these ones aren’t with you:\r{STRVAR_1 1, 1, 0}\rBring one of every letter, in your\nparty or in your PC Boxes.
+Make some room in your party first.\nSomething is about to happen...
+Huh? All of your Unown are reacting\nto each other!\rIt’s like they want to become one...\rEvery Unown in your party and PC will\nfuse. You won’t get them back!\r(Items they hold go to your Bag.)\rWill you let them do it?
+I understand. Come back if you\nchange your mind.
+Here they come! Stand back!\r
+Every Unown became one being...\r{STRVAR_1 3, 0, 0} received Alphown!
+Alphown... The first word ever spoken\nmust be sleeping inside it.\rPlease take good care of it!
+How is Alphown doing?\rI still think about that light...

@@ -997,4 +997,5 @@ const u16 UNUSED PokeFormDataTbl[][32] =
     },
     [SPECIES_GULOONE] = { 0 }, // no other forms, keeps the table long enough
     [SPECIES_BOVRUISER] = { 0 },
+    [SPECIES_ALPHOWN] = { 0 },
 };

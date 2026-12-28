@@ -8,6 +8,7 @@
 #include "../include/constants/moves.h"
 #include "../include/constants/sndseq.h"
 #include "../include/constants/species.h"
+#include "../include/map_events_internal.h"
 #include "../include/message.h"
 #include "../include/overlay.h"
 #include "../include/pokemon.h"
@@ -42,6 +43,7 @@ void LONG_CALL PartyMonContextMenuAction_AbilitySwap(struct PartyMenu *partyMenu
 #define MSG_SHINY_SWAP                    227
 #define MSG_COLORS_CHANGED                228
 void LONG_CALL PartyMonContextMenuAction_ShinySwap(struct PartyMenu *partyMenu, int *pState);
+void LONG_CALL PartyMonContextMenuAction_TestFly(struct PartyMenu *partyMenu, int *pState);
 #endif
 
 u8 LONG_CALL sub_0207B0B0(struct PartyMenu *wk, u8 *buf)
@@ -91,6 +93,16 @@ u8 LONG_CALL sub_0207B0B0(struct PartyMenu *wk, u8 *buf)
                 }
             }
 #ifdef TESTMODE_SHINY_SWAP
+            BOOL hasFly = FALSE;
+            for (i = 0; i < count; i++) {
+                hasFly |= buf[i] == PARTY_MON_CONTEXT_MENU_FLY;
+            }
+            if (!hasFly && fieldMoveIndex < MAX_MON_MOVES) {
+                buf[count] = PARTY_MON_CONTEXT_MENU_FLY;
+                ++count;
+                PartyMenu_ContextMenuAddFieldMove(wk, MOVE_FLY, fieldMoveIndex);
+                ++fieldMoveIndex;
+            }
             if (fieldMoveIndex < MAX_MON_MOVES) { // there is only room for 4 of these
                 buf[count] = PARTY_MON_CONTEXT_MENU_SHINY_SWAP;
                 ++count;
@@ -159,6 +171,9 @@ void LONG_CALL sub_0207AFC4(struct PartyMenu *wk)
                 wk->listMenuItems[i].value = (int)PartyMonContextMenuAction_RelicSong;
             }
 #ifdef TESTMODE_SHINY_SWAP
+            if (buf[i] == PARTY_MON_CONTEXT_MENU_FLY) {
+                wk->listMenuItems[i].value = (int)PartyMonContextMenuAction_TestFly;
+            }
             if (buf[i] == PARTY_MON_CONTEXT_MENU_SHINY_SWAP) {
                 wk->listMenuItems[i].value = (int)PartyMonContextMenuAction_ShinySwap;
             }
@@ -280,6 +295,58 @@ void LONG_CALL PartyMonContextMenuAction_RelicSong(struct PartyMenu *partyMenu, 
 }
 
 #ifdef TESTMODE_SHINY_SWAP
+#define MSG_CANT_USE_THAT_HERE 101
+#define FLAG_HAVE_FOLLOWER     2401
+#define FLAG_ROCKET_COSTUME    2409
+
+// Fly for everybody, without the badge. the vanilla checks for the map, a partner and the Rocket outfit still count
+void LONG_CALL PartyMonContextMenuAction_TestFly(struct PartyMenu *partyMenu, int *pState)
+{
+    BOOL (*isFlyAllowed)(u32 mapId) = (BOOL (*)(u32))(0x0203B454 | 1); // MapHeader_IsFlyAllowed
+    BOOL ok = isFlyAllowed(partyMenu->args->fieldSystem->location->mapId) && !CheckScriptFlag(FLAG_HAVE_FOLLOWER) && !CheckScriptFlag(FLAG_ROCKET_COSTUME);
+
+    if (!ok) {
+        ClearFrameAndWindow2(&partyMenu->windows[PARTY_MENU_WINDOW_ID_33], TRUE);
+    }
+    PartyMenu_DeleteContextMenuAndList(partyMenu);
+    PartyMenu_DisableMainScreenBlend_AfterYesNo();
+    if (ok) {
+        partyMenu->args->selectedAction = PARTY_MENU_ACTION_RETURN_FLY;
+        *pState = PARTY_MENU_STATE_BEGIN_EXIT;
+    } else {
+        PartyMenu_PrintMessageOnWindow34(partyMenu, MSG_CANT_USE_THAT_HERE, TRUE);
+        partyMenu->afterTextPrinterState = PARTY_MENU_STATE_3;
+        *pState = PARTY_MENU_STATE_WAIT_TEXT_PRINTER;
+    }
+}
+
+// these three are only hooked while test mode is on, scripts/testmode.py adds the lines to the hooks file.
+// nothing is written to the save: the towns just look like they were visited
+BOOL TestMode_FlypointFlagAction(void *state, u32 action, u32 flypoint)
+{
+    if (action == 2) { // check
+        return TRUE;
+    }
+    if (action == 1) {
+        SetScriptFlagPassSave(state, 2480 + flypoint);
+    } else {
+        ClearScriptFlagPassSave(state, 2480 + flypoint);
+    }
+    return FALSE;
+}
+
+// the whole map, Kanto included
+u32 TestMode_GetMapUnlockLevel(void *pokegear UNUSED)
+{
+    return 2;
+}
+
+// Johto to Kanto and back
+BOOL TestMode_FlyAnywhere(void)
+{
+    return TRUE;
+}
+
 // finds a personality value with the opposite shininess that keeps the nature, the sex, the ability bit and the order the data is stored in
 static u32 GetShinySwapPID(struct PartyPokemon *mon)
 {

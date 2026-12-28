@@ -10,7 +10,9 @@ ROM, ENC = 'rom.nds', 'data/Encounters.c'
 ELM = 'data/scr_seq/scr_seq_00843_testmode_elm.s'  # script 843 is Elm's lab, entry 0 is talking to Elm
 SAVED, HOOK, EXCLUDE = '.git/testmode_Encounters.c', '.git/hooks/pre-commit', '.git/info/exclude'
 MARK = '# made by testmode.py'
-FLAG, MENU, MEGA = 'include/testmode_on.h', 'src/party_menu.c', 'src/battle/mega.c'  # adds Shiny Swap to the party menu
+FLAG, MENU, MEGA = 'include/testmode_on.h', 'src/party_menu.c', 'src/battle/mega.c'; UNOWN = 'src/unown_tracker.c'  # adds Shiny Swap to the party menu
+HOOKS, HOOK_MARK = 'hooks', '# test mode, scripts/testmode.py takes these away again'
+FLY = ['arm9 TestMode_FlypointFlagAction 02066930 3', 'arm9 TestMode_GetMapUnlockLevel 0202EE70 1', '0101 TestMode_FlyAnywhere 021EA804 3']  # src/party_menu.c
 ELM_START = struct.pack('<HHHH', 73, 1500, 96, 104)  # play_se select, lockall, faceplayer
 
 def stop(msg): sys.exit('STOP, nothing was changed: ' + msg)
@@ -80,11 +82,22 @@ def encounters(level, names):
     if (a, b) != (1, 3): stop('Route 29 in Encounters.c looks different.')
     return t[:i] + k + t[j:]
 
+def fly_hooks(add):
+    """the lines at the end of the hooks file that open the whole Fly map"""
+    t = read(HOOKS); nl = '\r\n' if '\r\n' in t else '\n'; old = t.count(HOOK_MARK)
+    lines = [x for x in t.split(nl) if x != HOOK_MARK and x not in FLY]
+    if add:
+        while lines and not lines[-1]: lines.pop()
+        lines += [HOOK_MARK] + FLY + ['']
+    if add or old:
+        with open(HOOKS, 'w', encoding='utf-8', newline='') as f: f.write(nl.join(lines))
+
 def put_back():
     if os.path.exists(SAVED): os.replace(SAVED, ENC)
     if os.path.exists(ELM): os.remove(ELM)
     if os.path.exists(FLAG): os.remove(FLAG)
-    os.utime(MENU); os.utime(MEGA)  # so make builds them again
+    fly_hooks(False)
+    os.utime(MENU); os.utime(MEGA); os.utime(UNOWN)  # so make builds them again
     if os.path.exists(HOOK) and MARK in read(HOOK): os.remove(HOOK)
 
 def on(args):
@@ -103,13 +116,14 @@ def on(args):
     if new:
         write(SAVED, read(ENC)); write(ENC, new)
     write(ELM, source)
-    write(FLAG, '// made by scripts/testmode.py, never commit this\n'); os.utime(MENU); os.utime(MEGA)
+    fly_hooks(True)
+    write(FLAG, '// made by scripts/testmode.py, never commit this\n'); os.utime(MENU); os.utime(MEGA); os.utime(UNOWN)
     ex = read(EXCLUDE) if os.path.exists(EXCLUDE) else ''
     for p in (ELM, FLAG):
         if p not in ex.split('\n'): ex = ex.rstrip('\n') + '\n' + p + '\n'
     write(EXCLUDE, ex)
     write(HOOK, '#!/bin/sh\n%s\necho "STOP: test mode is on. Run: python3 scripts/testmode.py off"\nexit 1\n' % MARK); os.chmod(HOOK, 0o755)
-    print('Test mode is ON. Talk to Elm for a Pocket Center (heals, opens the PC and the training menu), 10 Master Balls, 100 Rare Candies, a Frosted Orb, a Kommonite, a Jynxite, a Kingdranite, a Magmortarite, an Electivirite, a Haxorite and TM117 Hyper Voice. Megas are unlocked.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
+    print('Test mode is ON. Talk to Elm for a Pocket Center (heals, opens the PC and the training menu), 10 Master Balls, 100 Rare Candies, a Frosted Orb, a Kommonite, a Jynxite, a Kingdranite, a Magmortarite, an Electivirite, a Haxorite and TM117 Hyper Voice. Every Pokemon can Fly anywhere from the party menu. Megas are unlocked. The Ruins of Alph researcher puts all 28 Unown in your PC.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
     print('Now run: make -j4')
 
 if __name__ == '__main__':

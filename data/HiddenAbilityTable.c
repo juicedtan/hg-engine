@@ -1035,6 +1035,7 @@ const u16 UNUSED HiddenAbilityTable[] =
     [SPECIES_PECHARUNT                   ] = ABILITY_NONE,
     [SPECIES_GULOONE                     ] = ABILITY_INTIMIDATE,
     [SPECIES_BOVRUISER                   ] = ABILITY_THICK_FAT,
+    [SPECIES_ALPHOWN                     ] = ABILITY_NONE,
     [SPECIES_MEGA_VENUSAUR               ] = ABILITY_NONE,
     [SPECIES_MEGA_CHARIZARD_X            ] = ABILITY_NONE,
     [SPECIES_MEGA_CHARIZARD_Y            ] = ABILITY_NONE,

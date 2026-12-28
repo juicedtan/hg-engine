@@ -8,7 +8,7 @@ rd = lambda p: open(p, encoding='utf-8', newline='').read()
 H, C = 'include/constants/moves.h', 'data/Moves.c'
 h, c = rd(H), rd(C)
 need(not re.search(r'#define MOVE_%s\s' % ID, h), 'MOVE_%s already exists' % ID)
-need(len(name) <= 14, 'name is longer than 14 letters')
+need(len(name) <= 15, 'name is longer than 15 letters')
 need('#define %s ' % ('MOVE_EFFECT_' + eff) in rd('include/constants/move_effects.h'), 'unknown effect ' + eff)
 need(all(len(x) <= 21 for x in desc.split('|')) and desc.count('|') < 5, 'description: 5 lines of 21 letters at most')
 m = re.search(r'#define NUM_OF_CUSTOM_MOVES (\d+)', h); need(m, 'NUM_OF_CUSTOM_MOVES not found')

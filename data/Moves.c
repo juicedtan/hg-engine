@@ -25129,6 +25129,32 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         },
         .description = "This attack doubles\\nin power if the user\\nis poisoned, burned,\\nparalyzed or has\\nfrostbite.",
     },
+    [MOVE_EDICT_OF_ORIGIN] = {
+        .names = {
+            .name = "Edict of Origin",
+            .capsName = "EDICT OF ORIGIN",
+            .fullName = "Edict of Origin",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_HIT,
+            .split = SPLIT_SPECIAL,
+            .power = 100,
+            .type = TYPE_PSYCHIC,
+            .accuracy = 100,
+            .pp = 25,
+            .effectChance = 0,
+        },
+        .battle = {
+            .target = RANGE_SINGLE_TARGET,
+            .priority = 0,
+            .flags = FLAG_MIRROR_MOVE | FLAG_PROTECT,
+        },
+        .contest = {
+            .appeal = 0,
+            .contestType = CONTEST_COOL,
+        },
+        .description = "Speaks the very first\\nword. No type resists\\nit or is weak to it.",
+    },
     [NUM_OF_MOVES] = {
         .names = {
             .name = "",

@@ -1956,7 +1956,9 @@ u16 gf_p_rand(const u16 denominator)
 
 u8 LONG_CALL UpdateTypeEffectiveness(u32 move_no, int attackerAbility, u8 defender_type, u8 defaultEffectiveness)
 {
-    if (move_no == MOVE_FREEZE_DRY && defender_type == TYPE_WATER) {
+    if (move_no == MOVE_EDICT_OF_ORIGIN) {
+        defaultEffectiveness = TYPE_MUL_NORMAL; // custom: always neutral
+    } else if (move_no == MOVE_FREEZE_DRY && defender_type == TYPE_WATER) {
         defaultEffectiveness = TYPE_MUL_SUPER_EFFECTIVE;
     } else if (move_no == MOVE_THOUSAND_ARROWS && defender_type == TYPE_FLYING) {
         defaultEffectiveness = TYPE_MUL_NORMAL;
@@ -1971,7 +1973,7 @@ u8 LONG_CALL UpdateTypeEffectiveness(u32 move_no, int attackerAbility, u8 defend
 // TODO: Refactor this function
 int LONG_CALL GetTypeEffectiveness(struct BattleSystem *bw, struct BattleStruct *sp, int attack_client, int defence_client, int move_type, u32 *flag)
 {
-    if (sp->current_move_index == MOVE_STRUGGLE) {
+    if (sp->current_move_index == MOVE_STRUGGLE || sp->current_move_index == MOVE_EDICT_OF_ORIGIN) {
         return TYPE_MUL_NORMAL;
     }
 

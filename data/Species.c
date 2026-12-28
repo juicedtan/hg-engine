@@ -61447,6 +61447,63 @@ const SpeciesDataEntry sSpeciesData[MAX_SPECIES_INCLUDING_FORMS + 1] = {
         },
     },
 
+    [SPECIES_ALPHOWN] = {
+        .textData = {
+            .name = "Alphown",
+            .pokedexEntry = "All 28 UNOWN fused into one being. It is\\nsaid that the first word ever spoken\\nstill echoes within its ring of eyes.",
+            .classification = "Origin Pokémon",
+            .height = "8’02”",
+            .weight = "308.6 lbs.",
+        },
+        .speciesData = {
+            .baseStats = {
+                .hp = 120,
+                .attack = 80,
+                .defense = 120,
+                .spAttack = 150,
+                .spDefense = 130,
+                .speed = 120,
+            },
+            .types = { TYPE_PSYCHIC, TYPE_GHOST },
+            .catchRate = 3,
+            .baseExpRewardPadding = 0,
+            .evYields = {
+                .hp = 0,
+                .attack = 0,
+                .defense = 0,
+                .spAttack = 3,
+                .spDefense = 0,
+                .speed = 0,
+            },
+            .wildHeldItems = {
+                .common = ITEM_NONE,
+                .rare = ITEM_NONE,
+            },
+            .genderRatio = 255,
+            .hatchCycles = 120,
+            .baseFriendship = 0,
+            .expRate = GROWTH_SLOW,
+            .eggGroups = { EGG_GROUP_UNDISCOVERED, EGG_GROUP_UNDISCOVERED },
+            .abilities = { ABILITY_WONDER_GUARD, ABILITY_NONE },
+            .safariFleeRate = 0,
+            .bodyColor = BODY_COLOR_BLACK,
+            .flipSprite = 0,
+        },
+        .metricsData = {
+            .heightDecimetres = 25,
+            .weightHectograms = 1400,
+            .bodyType = DEX_SEARCH_BODYTYPE_MULTIBODY,
+            .femaleTrainerScale = 296,
+            .femalePokemonScale = 256,
+            .maleTrainerScale = 297,
+            .malePokemonScale = 256,
+            .femaleTrainerYOffset = 8,
+            .femalePokemonYOffset = 1,
+            .maleTrainerYOffset = 7,
+            .malePokemonYOffset = 1,
+        },
+    },
+
     [SPECIES_MEGA_VENUSAUR] = {
         .textData = {
             .name = "-----",

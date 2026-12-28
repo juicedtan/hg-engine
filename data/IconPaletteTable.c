@@ -1082,6 +1082,7 @@ u8 gIconPalTable[] = {
     [SPECIES_PECHARUNT]        = 0,
     [SPECIES_GULOONE]          = 2,
     [SPECIES_BOVRUISER]        = 0,
+    [SPECIES_ALPHOWN]          = 1,
 
     [SPECIES_MEGA_VENUSAUR]                      = 1,
     [SPECIES_MEGA_CHARIZARD_X]                   = 0,
