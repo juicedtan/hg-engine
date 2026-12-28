@@ -18205,72 +18205,42 @@
   },
   "SPECIES_STARMIE": {
     "LevelMoves": [
-      {
-        "Level": 1,
-        "Move": "MOVE_BRINE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_CONFUSE_RAY"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_COSMIC_POWER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HARDEN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_HYDRO_PUMP"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_LIGHT_SCREEN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_MINIMIZE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_POWER_GEM"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_PSYBEAM"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_PSYCHIC"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_RAPID_SPIN"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_RECOVER"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SURF"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_SWIFT"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_TACKLE"
-      },
-      {
-        "Level": 1,
-        "Move": "MOVE_WATER_GUN"
-      }
+      { "Level": 0, "Move": "MOVE_AQUA_JET" },
+      { "Level": 1, "Move": "MOVE_BRINE" },
+      { "Level": 1, "Move": "MOVE_CONFUSE_RAY" },
+      { "Level": 1, "Move": "MOVE_COSMIC_POWER" },
+      { "Level": 1, "Move": "MOVE_HARDEN" },
+      { "Level": 1, "Move": "MOVE_HYDRO_PUMP" },
+      { "Level": 1, "Move": "MOVE_LIGHT_SCREEN" },
+      { "Level": 1, "Move": "MOVE_MINIMIZE" },
+      { "Level": 1, "Move": "MOVE_POWER_GEM" },
+      { "Level": 1, "Move": "MOVE_PSYBEAM" },
+      { "Level": 1, "Move": "MOVE_PSYCHIC" },
+      { "Level": 1, "Move": "MOVE_RAPID_SPIN" },
+      { "Level": 1, "Move": "MOVE_RECOVER" },
+      { "Level": 1, "Move": "MOVE_SURF" },
+      { "Level": 1, "Move": "MOVE_SWIFT" },
+      { "Level": 1, "Move": "MOVE_TACKLE" },
+      { "Level": 1, "Move": "MOVE_WATER_GUN" },
+      { "Level": 28, "Move": "MOVE_CHILLING_WATER" },
+      { "Level": 32, "Move": "MOVE_PSYCHO_CUT" },
+      { "Level": 36, "Move": "MOVE_TRI_ATTACK" },
+      { "Level": 40, "Move": "MOVE_PSYSHOCK" },
+      { "Level": 44, "Move": "MOVE_DAZZLING_GLEAM" },
+      { "Level": 48, "Move": "MOVE_LIQUIDATION" },
+      { "Level": 52, "Move": "MOVE_AGILITY" },
+      { "Level": 56, "Move": "MOVE_SELF_DESTRUCT" }
     ],
     "MachineMoves": [
+      "MOVE_BULK_UP",
+      "MOVE_CHARGE_BEAM",
+      "MOVE_EXPANDING_FORCE",
+      "MOVE_FLIP_TURN",
+      "MOVE_GRAVITY",
+      "MOVE_ICE_SPINNER",
+      "MOVE_LIQUIDATION",
+      "MOVE_METEOR_BEAM",
+      "MOVE_SAFEGUARD",
       "MOVE_AGILITY",
       "MOVE_ALLY_SWITCH",
       "MOVE_ATTRACT",
@@ -18353,6 +18323,8 @@
       "MOVE_BARRIER"
     ],
     "TutorMoves": [
+      "MOVE_ANCIENT_POWER",
+      "MOVE_ZEN_HEADBUTT",
       "MOVE_ALLY_SWITCH",
       "MOVE_DIVE",
       "MOVE_DOUBLE_EDGE",
