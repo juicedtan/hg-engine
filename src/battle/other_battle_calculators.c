@@ -3656,6 +3656,10 @@ u32 LONG_CALL StruggleCheck(struct BattleSystem *bsys, struct BattleStruct *ctx,
     int movePos;
     int item = HeldItemHoldEffectGet(ctx, battlerId);
 
+    if (ctx->battlemon[battlerId].species == SPECIES_ALPHOWN) { // custom: the other side can not force it to use Struggle
+        struggleCheckFlags &= ~(STRUGGLE_CHECK_DISABLED | STRUGGLE_CHECK_TORMENT | STRUGGLE_CHECK_IMPRISON);
+    }
+
     for (movePos = 0; movePos < 4; movePos++) {
         if (!(ctx->battlemon[battlerId].move[movePos]) && (struggleCheckFlags & STRUGGLE_CHECK_NO_MOVES)) {
             nonSelectableMoves |= No2Bit(movePos);

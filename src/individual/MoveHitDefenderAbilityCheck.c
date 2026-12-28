@@ -329,6 +329,7 @@ BOOL __attribute__((section(".init"))) MoveHitDefenderAbilityCheckInternal(struc
             && ((sp->oneSelfFlag[sp->defence_client].physical_damage)
                 || (sp->oneSelfFlag[sp->defence_client].special_damage))
             && sp->battlemon[sp->attack_client].moveeffect.disabledMove == 0
+            && sp->battlemon[sp->attack_client].species != SPECIES_ALPHOWN // custom: its moves can not be disabled
             && move_pos != 4 // is a valid move the mon knows
             && sp->battlemon[sp->attack_client].pp[move_pos] != 0 // pp is nonzero
             && sp->current_move_index != 0 // a move has already been used

@@ -1494,7 +1494,8 @@ void BattleController_CheckImprison(struct BattleSystem *bsys, struct BattleStru
     if (I_AM_TERAPAGOS_AND_I_NEED_TO_KO_CARMINES_SINISTCHA(bsys, ctx, ctx->attack_client)) {
         return;
     }
-    if (BattleContext_CheckMoveImprisoned(bsys, ctx, ctx->attack_client, ctx->current_move_index)) {
+    if (ctx->battlemon[ctx->attack_client].species != SPECIES_ALPHOWN // custom: immune to Imprison
+        && BattleContext_CheckMoveImprisoned(bsys, ctx, ctx->attack_client, ctx->current_move_index)) {
         ctx->moveOutCheck[ctx->attack_client].stoppedFromImprison = TRUE;
         LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_MOVE_IS_IMPRISONED);
         ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
@@ -1809,6 +1810,10 @@ BOOL BattlerController_DecrementPP(struct BattleSystem *bsys, struct BattleStruc
                 break;
             }
         }
+    }
+
+    if (ctx->battlemon[ctx->attack_client].species == SPECIES_ALPHOWN) { // custom: Pressure does not work on it
+        decreasePP = 1;
     }
 
     index = BattleMon_GetMoveIndex(&ctx->battlemon[ctx->attack_client], ctx->moveNoTemp);

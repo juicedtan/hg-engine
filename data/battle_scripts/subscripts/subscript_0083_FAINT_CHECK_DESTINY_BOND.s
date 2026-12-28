@@ -1,4 +1,5 @@
 #include "constants/battle_constants.h"
+#include "constants/species.h"
 .include "battle_commands.inc"
 
 .data
@@ -27,6 +28,7 @@ _000:
     UpdateVarFromVar OPCODE_GET, BSCRIPT_VAR_LAST_BATTLER_ID, BSCRIPT_VAR_BATTLER_FAINTED
 
 _066:
+    CompareMonDataToValue OPCODE_EQU, BATTLER_CATEGORY_ATTACKER, BMON_DATA_SPECIES, SPECIES_ALPHOWN, _076 // custom: immune to Grudge
     TryGrudge _076
     // {0}’s {1} lost all its PP due to the grudge!
     PrintMessage 568, TAG_NICKNAME_MOVE, BATTLER_CATEGORY_ATTACKER, BATTLER_CATEGORY_MSG_TEMP
