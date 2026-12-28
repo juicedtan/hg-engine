@@ -633,6 +633,12 @@ const struct MegaStruct sMegaTable[] = {
         .targetForm = 1,
         .baseForm = 0,
     },
+    {
+        .monindex = SPECIES_ELECTIVIRE,
+        .itemindex = ITEM_ELECTIVIRITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
 };
 
 const struct MegaStructMove sMegaMoveTable[] = {

@@ -1483,4 +1483,5 @@ const u16 UNUSED BaseExperienceTable[] =
     [SPECIES_MEGA_JYNX                      ] = 205,
     [SPECIES_MEGA_KINGDRA                      ] = 315,
     [SPECIES_MEGA_MAGMORTAR                      ] = 315,
+    [SPECIES_MEGA_ELECTIVIRE                      ] = 315,
 };
