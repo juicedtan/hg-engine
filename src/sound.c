@@ -3,6 +3,7 @@
 #include "types.h"
 
 #include "sound.h"
+#include "constants/sndseq.h"
 
 BOOL LONG_CALL GF_Snd_LoadSeq(int seqNo)
 {
@@ -11,6 +12,9 @@ BOOL LONG_CALL GF_Snd_LoadSeq(int seqNo)
 
     work = GetSoundDataPointer();
     ret = NNS_SndArcLoadSeq(seqNo, work->heap);
+    if (seqNo == SEQ_STREAM_GIRATINA) {
+        StreamMusic_Start(work->heap); // custom: src/stream_music.c
+    }
     GF_SndHeapGetFreeSize();
 
 #ifdef DEBUG_SOUND_SSEQ_LOADS

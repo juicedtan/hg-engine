@@ -305,6 +305,9 @@ arm9 UnloadOverlayByID 02006F7C 1
 
 arm9 GF_Snd_LoadSeq 02004764 1
 arm9 GF_Snd_LoadSeqEx 02004784 2
+# music from the ROM (src/stream_music.c)
+arm9 GF_Snd_LoadState 02004714 1
+arm9 ChatotSoundMain 02006C8C 1
 
 arm9 StoreFieldSysPtr 0203E028 1
 

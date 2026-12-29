@@ -9,7 +9,7 @@ import ndspy.rom, ndspy.soundArchive as A, ndspy.soundBank as B, ndspy.soundSequ
 SONGS = [('Platinum', 'SEQ_BA_SECRET2', 1003, 'SEQ_GS_VS_KODAI'),   # Heatran, Regigigas, Darkrai, Cresselia
          ('Platinum', 'SEQ_PL_BA_REGI', 1152, 'SEQ_GS_VS_KODAI'),   # Regirock, Regice, Registeel
          ('Platinum', 'SEQ_BA_DPOKE1', 1149, 'SEQ_GS_VS_KODAI'),   # Uxie, Mesprit, Azelf
-         ('Platinum', 'SEQ_BA_DPOKE2', 1150, 'SEQ_GS_VS_KODAI'),    # Dialga, Palkia, Giratina
+         ('Platinum', 'SEQ_BA_DPOKE2', 1150, 'SEQ_GS_VS_KODAI'),    # Dialga, Palkia
          ('Platinum', 'SEQ_BA_SECRET1', 1151, 'SEQ_GS_VS_KODAI'),    # Arceus
          ('Black 2', 'SEQ_BGM_VS_HUE', 1153, 'SEQ_GS_BA_BRAIN')]    # Juice (Hugh's theme)
 # What is free in a battle: 763 KB minus about 700 KB that is always loaded (samples, cries, battle sounds, file tables).
@@ -213,6 +213,60 @@ def put(lst, name, item):
     if not free: sys.exit('platinum_music.py: no empty place for %s' % name)
     lst[free[0]] = (name, item); return free[0]
 
+# ---- a song that is too big even so: the game reads it from the ROM while it plays (src/stream_music.c)
+# your own recording as .nwav, 16 bit stereo. Where it repeats, in samples: the points inside the file were made for another speed
+STREAM = ('Giratina Battle', 1007, 513119, 3815860, 1.7) # part of the file name, song number, loop from, to, how much louder
+SPARE_STREAM = 1150             # without the recording: the Dialga/Palkia theme
+BLOCK = 1024
+
+def find_recording():
+    cache = 'build/nwav_path.txt'
+    if os.path.exists(cache):
+        p = open(cache, encoding='utf-8').read().strip()
+        if os.path.exists(p): return p
+    top = '/mnt/d/personal/ROM Hacks'
+    for f in sorted(os.listdir(top)) if os.path.isdir(top) else []:
+        if f.lower().endswith('.nwav') and STREAM[0].lower() in f.lower(): return os.path.join(top, f)
+
+def sides_of(x):
+    """An NWAV file holds 1024 samples left, 1024 right, and so on. The last two pieces are shorter"""
+    import array
+    sides = [array.array('h'), array.array('h')]
+    for i in range(0, len(x), BLOCK * 2):
+        part = x[i:i + BLOCK * 2]; half = len(part) // 2
+        sides[0].extend(part[:half]); sides[1].extend(part[half:half * 2])
+    return sides
+
+def recording(path, frm, to, louder):
+    """-> blocks of 1024 samples left, 1024 right, the block it jumps back to, speed. Both ends of the loop are moved to the start of a block"""
+    import array, math
+    def soft(v): return v if v < .6 else .6 + .4 * math.tanh((v - .6) / .4)               # loud parts bend instead of cracking
+    half = [int(32767 * soft(v * louder / 32768)) for v in range(32769)]; table = half[:32768] + [-v for v in half[:0:-1]] # [-1] is the sample -1
+    b = open(path, 'rb').read(); magic, size, rate = struct.unpack_from('<4sII', b, 0)
+    if magic != b'NWAV' or size != len(b): sys.exit('platinum_music.py: %s is not an NWAV file' % path)
+    x = array.array('h', b[24:24 + (len(b) - 24) // 4 * 4]); sides = sides_of(x); first = -(-frm // BLOCK) * BLOCK; move = first - frm
+    want = round((to - frm) / BLOCK) * BLOCK; out = []
+    for s in sides:
+        s = array.array('h', [table[v] for v in s])
+        s = s[:to] + s[frm:frm + move]                                            # the part after the loop point is the same as the start of it
+        end = to + move; tail = min(4 * rate, to - frm - 1); a = end - tail; new = tail + first + want - end  # the last 4 seconds a hair faster or slower
+        s = s[:a] + array.array('h', [int(s[a + i * tail // new] + (s[min(end - 1, a + i * tail // new + 1)] - s[a + i * tail // new]) * ((i * tail % new) / new)) for i in range(new)]); out.append(s)
+    n = (first + want) // BLOCK
+    return b''.join(s[k * BLOCK:(k + 1) * BLOCK].tobytes() for k in range(n) for s in out), first // BLOCK, n, rate
+
+def add_stream(d):
+    """-> what goes behind the sound file"""
+    part, slot, frm, to, louder = STREAM; path = find_recording()
+    if path is None:
+        s = d.sequences[SPARE_STREAM][1]; q = Q.SSEQ(s.save()[0]); q.bankID, q.unk02, q.volume, q.channelPressure, q.polyphonicPressure, q.playerID = s.bankID, s.unk02, s.volume, s.channelPressure, s.polyphonicPressure, s.playerID
+        d.sequences[slot] = (d.sequences[slot][0], q); print('platinum_music.py: no %s .nwav found, song %d is song %d for now' % (part, slot, SPARE_STREAM)); return None
+    data = bytes([0x80, 0x60, 0x94, 0, 0, 0, 0, 0]); raw = b'SSEQ' + struct.pack('<HHIHH', 0xFEFF, 0x100, 0x1C + len(data), 0x10, 1) + b'DATA' + struct.pack('<II', 12 + len(data), 0x1C) + data
+    q = Q.SSEQ(raw); q.bankID = d.sequences[1003][1].bankID; q.bankID = next(i for i, (n, b) in enumerate(d.banks) if n == 'BANK_BASIC')
+    q.unk02, q.volume, q.channelPressure, q.polyphonicPressure, q.playerID = 0, 127, 30, 64, PLAYER_BGM
+    d.sequences[slot] = (d.sequences[slot][0], q); body, loop, n, rate = recording(path, frm, to, louder)
+    print('platinum_music.py: %s is song %d, %d MB from the ROM, %d:%02d long, repeats from second %d' % (part, slot, len(body) >> 20, n * BLOCK // rate // 60, n * BLOCK // rate % 60, loop * BLOCK // rate))
+    return body, loop, n, rate, 127
+
 def main(path):
     d = A.SDAT(open(path, 'rb').read()); sources = {}
     basic = next(i for i, (n, w) in enumerate(d.waveArchives) if n == SHARED)
@@ -227,7 +281,8 @@ def main(path):
             print('platinum_music.py: %s ROM not found, song %d is %s for now' % (rom, slot, spare)); continue
         seq, raw, bank, inst, waves = take(src, name, shared); tag = name.replace('SEQ_', '')
         bank.instruments = inst; bank.waveArchiveIDs = [0, 0]; room = LIMIT - 200 - len(raw) - len(bank.save()[0])
-        new, cap, ratios = fit(waves, room); arc = W.SWAR(); arc.waves = new
+        new, cap, ratios = fit(waves, room)
+        arc = W.SWAR(); arc.waves = new
         bank.waveArchiveIDs = [basic, put(d.waveArchives, 'WAVE_PL_' + tag, arc)]
         q = Q.SSEQ(raw); q.bankID = put(d.banks, 'BANK_PL_' + tag, bank); q.unk02 = 0
         q.volume = seq.volume; q.channelPressure, q.polyphonicPressure, q.playerID = 30, 64, PLAYER_BGM
@@ -235,7 +290,10 @@ def main(path):
         total = len(raw) + len(bank.save()[0]) + len(arc.save()[0])
         if total > LIMIT: sys.exit('platinum_music.py: %s is too big for a battle' % name)
         print('platinum_music.py: %s is song %d, %d of %d KB, sound quality %d%%' % (name, slot, total // 1024, LIMIT // 1024, round(100 * sum(ratios) / len(ratios)) if ratios else 100))
-    out = d.save()
+    extra = add_stream(d); out = d.save()
+    if extra:
+        body, loop, n, rate, volume = extra; out += b'\0' * (-len(out) % 512); at = len(out)
+        out += body + struct.pack('<8I', 0x4D525453, at, loop, n, rate, volume, 0, 0)
     open(path, 'wb').write(out)
 
 if __name__ == '__main__': main(sys.argv[1])

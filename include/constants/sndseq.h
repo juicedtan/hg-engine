@@ -13,6 +13,7 @@
 #define SEQ_GS_TITLE01                1005
 #define SEQ_GS_OPENING_TITLE_G        1006
 #define SEQ_GS_OPENING_TITLE_S        1007
+#define SEQ_STREAM_GIRATINA SEQ_GS_OPENING_TITLE_S // custom: silent, the music comes straight from the ROM (src/stream_music.c, scripts/platinum_music.py)
 #define SEQ_GS_POKEMON_THEME          1008
 #define SEQ_GS_STARTING               1009
 #define SEQ_GS_STARTING2              1010
@@ -1435,6 +1436,7 @@ enum {
     ANIM_MUSIC_COMBO_PLATINUM_DIALGA_PALKIA,
     ANIM_MUSIC_COMBO_PLATINUM_ARCEUS,
     ANIM_MUSIC_COMBO_JUICE,
+    ANIM_MUSIC_COMBO_GIRATINA,
 };
 
 #endif // POKEHEARTGOLD_CONSTANTS_SNDSEQ_H

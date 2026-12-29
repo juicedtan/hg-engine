@@ -166,6 +166,11 @@ void LONG_CALL SND_AssignWaveArc(SNDBankData *bank, int index, SNDWaveArc *waveA
 void LONG_CALL PlayCry(u16 species, u8 forme);
 void LONG_CALL PlaySE(u32 se);
 
+// defined in src/stream_music.c
+void StreamMusic_Start(void *heap);
+void StreamMusic_Stop(void);
+void GF_Snd_LoadState(int level);
+
 // defined in src/sound.c
 BOOL LONG_CALL GF_Snd_LoadSeq(int seqNo);
 int LONG_CALL NNSi_SndArcLoadBank(int bankNo, u32 loadFlag, void *heap, BOOL bSetAddr, struct SNDBankData **pData);

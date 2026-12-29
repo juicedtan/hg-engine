@@ -61,6 +61,7 @@ u16 MainMusicComboTable[][2] = {
     [ANIM_MUSIC_COMBO_PLATINUM_DIALGA_PALKIA] = { 0x22, SEQ_PLATINUM_DIALGA_PALKIA },
     [ANIM_MUSIC_COMBO_PLATINUM_ARCEUS] = { 0x22, SEQ_PLATINUM_ARCEUS },
     [ANIM_MUSIC_COMBO_JUICE] = { 0x25, SEQ_BLACK2_HUGH },
+    [ANIM_MUSIC_COMBO_GIRATINA] = { 0x22, SEQ_STREAM_GIRATINA },
 };
 
 // format is one byte for trainer class, then one byte for combo (combo increments by 4 because each combo is four bytes long)
@@ -151,7 +152,7 @@ struct MonBattleMusic PokemonBattleMusic[] = {
     { .species = SPECIES_AZELF, .combo = ANIM_MUSIC_COMBO_PLATINUM_LAKE_TRIO },
     { .species = SPECIES_DIALGA, .combo = ANIM_MUSIC_COMBO_PLATINUM_DIALGA_PALKIA },
     { .species = SPECIES_PALKIA, .combo = ANIM_MUSIC_COMBO_PLATINUM_DIALGA_PALKIA },
-    { .species = SPECIES_GIRATINA, .combo = ANIM_MUSIC_COMBO_PLATINUM_DIALGA_PALKIA },
+    { .species = SPECIES_GIRATINA, .combo = ANIM_MUSIC_COMBO_GIRATINA },
     { .species = SPECIES_ARCEUS, .combo = ANIM_MUSIC_COMBO_PLATINUM_ARCEUS },
 };
 
