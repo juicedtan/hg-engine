@@ -6,6 +6,7 @@
 #include "../include/item.h"
 
 void Repel_SetCurrentType();
+BOOL RouteWeather_StepEvent(FieldSystem *fieldSystem); // src/route_weather.c
 
 #ifdef IMPLEMENT_REUSABLE_REPELS
 u16 ALIGN4 CurrentRepelType = 0;
@@ -31,7 +32,7 @@ bool32 PlayerStepEvent_RepelCounterDecrement(SaveData *saveData, FieldSystem *fi
         }
     }
 
-    return FALSE;
+    return RouteWeather_StepEvent(fieldSystem); // custom: Juice may call about rare weather
 }
 
 u16 Repel_GetMostRecent()

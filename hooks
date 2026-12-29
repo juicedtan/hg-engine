@@ -332,10 +332,12 @@ arm9 WindowClose 02041190 0
 
 arm9 GrabCryNumSpeciesForm 02006A0C 2
 
+# r0 isn't used, can be burned
+# custom: always hooked, the weather of the route changes the Pokemon (src/field/weather_encounters.c)
+0002 FieldSystem_GenerateLandRegularEncounter 02247424 0
+
 #ifdef IMPLEMENT_WILD_DOUBLE_BATTLES
 
-# r0 isn't used, can be burned
-0002 FieldSystem_GenerateLandRegularEncounter 02247424 0
 0002 FieldSystem_GenerateSurfingEncounter 022474E0
 # can't modify SetFieldBattleParam since it is used for sweet scent and fishing and such
 #0002 TryTriggerWildDoubleBattle 02248284 0
@@ -678,3 +680,6 @@ arm9 ScrCmd_CreateRoamer 02045264 1
 arm9 Task_StartMenu_OpenPokegear 0203D524 1
 0101 JuicePhoneCall_GetScriptId 021F4274 2
 0101 JuicePhone_DoPhoneCall 021EFAE8 1
+
+# random route weather (src/route_weather.c)
+arm9 RouteWeather_GetWeather 0203BBB4 2

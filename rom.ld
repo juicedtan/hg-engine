@@ -942,3 +942,14 @@ sub_02017068 = 0x02017068 | 1;
 MapObjectManager_RestoreFromSave = 0x0205E648 | 1;
 Save_MapObjects_Get = 0x0203B9D0 | 1;
 PartyMenu_RefreshMonIcon = 0x0207ECE0 | 1;
+
+/* custom: route weather */
+MapHeader_GetWeatherType = 0x0203B3E4 | 1;
+MapHeader_IsKanto = 0x0203B3C8 | 1;
+FieldSystem_HasNoNationalDex = 0x02055670 | 1;
+WeatherTask_Rain = 0x021EC94C | 1;
+
+/* custom: weather Pokemon (src/route_weather.c) */
+Save_LocalFieldData_Get = 0x0203B9C4 | 1;
+LocalFieldData_GetWeatherType = 0x0203B984 | 1;
+Pokedex_CheckMonCaughtFlag = 0x02029FF8 | 1;

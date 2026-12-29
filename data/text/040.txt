@@ -215,3 +215,15 @@ BRUNO
 KAREN
 LANCE
 RED
+TEST\nWEATHER
+Which weather for every route?\n(B button: go back)
+NORMAL
+RAIN
+STORM
+FOG
+VOLCANIC\nASH
+SNOW
+SAND-\nSTORM
+JUICE\nCALLS
+Done! New weather starts when you walk\nonto the next route.
+METEOR\nSHOWER

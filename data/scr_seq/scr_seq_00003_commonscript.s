@@ -101,6 +101,7 @@ scrdef scr_seq_0003_072_repels
 scrdef scr_seq_0003_073_autobattle_testing
 scrdef scr_seq_0003_074_pocket_center
 scrdef scr_seq_0003_075_training
+scrdef scr_seq_0003_076_weather_call
 scrdef_end
 
 scr_seq_0003_002:
@@ -1483,6 +1484,12 @@ scr_seq_0003_047:
     call _136C
     end
 
+// custom: Juice calls about rare weather (src/route_weather.c)
+scr_seq_0003_076_weather_call:
+    set_phone_call 25, 0, 0
+    call _136C
+    end
+
 _136C:
     play_se SEQ_SE_GS_PHONE0
     wait_se SEQ_SE_GS_PHONE0
@@ -1840,12 +1847,38 @@ _boss_test:
     menu_item_add 190, 255, 0
     menu_item_add 191, 255, 1
     menu_item_add 192, 255, 2
+    menu_item_add 217, 255, 4
+    menu_item_add 228, 255, 5
     menu_item_add 137, 255, 3
     menu_exec
     switch VAR_SPECIAL_RESULT
     case 0, _boss_test_0
     case 1, _boss_test_1
     case 2, _boss_test_2
+    case 4, _weather_test
+    case 5, _meteor_test
+    goto _pocket_center_menu
+_meteor_test:
+    setvar VAR_SPECIAL_x8007, 8
+    RunNewCommand 14, VAR_SPECIAL_x8007
+    npc_msg 227
+    goto _pocket_center_menu
+_weather_test:
+    npc_msg 218
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_x8007
+    menu_item_add 219, 255, 0
+    menu_item_add 220, 255, 1
+    menu_item_add 221, 255, 2
+    menu_item_add 222, 255, 3
+    menu_item_add 223, 255, 4
+    menu_item_add 224, 255, 5
+    menu_item_add 225, 255, 6
+    menu_item_add 226, 255, 7
+    menu_exec
+    compare VAR_SPECIAL_x8007, 1000
+    goto_if_ge _boss_test // B button
+    RunNewCommand 14, VAR_SPECIAL_x8007
+    npc_msg 227
     goto _pocket_center_menu
 _boss_test_0:
     npc_msg 189

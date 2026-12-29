@@ -48,22 +48,40 @@ struct PokegearPhoneApp {
 };
 
 static BOOL sJuiceIsComing = FALSE;
+static BOOL sJuiceCalled = FALSE;
+
+struct PhoneCallState {
+    u8 filler_00[0x10];
+    struct {
+        u8 filler_00[6];
+        u16 mapId; // {STRVAR_1 3, 3, 0} in a message is the name of this map
+    } *phoneBookEntry; // 10
+    u8 filler_14[5];
+    u8 isIncomingCall; // 19
+};
+
+u16 RouteWeather_GetCallMessage(u16 *callerMap); // src/route_weather.c
 
 // replaces PhoneCall_GetScriptId_Irwin: which message he answers the phone with
-u16 JuicePhoneCall_GetScriptId(void *ctx UNUSED, void *state UNUSED)
+u16 JuicePhoneCall_GetScriptId(void *ctx UNUSED, struct PhoneCallState *state)
 {
+    if (state->isIncomingCall) { // he is the one who calls: rare weather somewhere
+        sJuiceCalled = TRUE;
+        return RouteWeather_GetCallMessage(&state->phoneBookEntry->mapId);
+    }
     sJuiceIsComing = TRUE;
     return PHONE_SCRIPT_JUICE;
 }
 
-// replaces PokegearPhone_MainTask_DoPhoneCall: after a call to Juice the Pokegear closes, like pressing B on the list
+// replaces PokegearPhone_MainTask_DoPhoneCall: after a call to or from Juice the Pokegear closes, like pressing B on the list
 int JuicePhone_DoPhoneCall(struct PokegearPhoneApp *phoneApp)
 {
     if (!PhoneCall_Main(phoneApp->callContext)) {
         return PHONE_MAIN_STATE_PLAY_CALL;
     }
     PhoneCall_Exit(phoneApp);
-    if (sJuiceIsComing) {
+    if (sJuiceIsComing || sJuiceCalled) {
+        sJuiceCalled = FALSE;
         phoneApp->pokegear->appReturnCode = GEAR_RETURN_CLOSE;
         return PHONE_MAIN_STATE_FADE_GEAR_CLOSE;
     }

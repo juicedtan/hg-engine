@@ -556,6 +556,8 @@
 #define BATTLE_SUBSCRIPT_TECTONIC_TITAN_STAYS                   (546)
 #define BATTLE_SUBSCRIPT_ASH_CLOUD                              (547) // custom: volcanic ash
 #define BATTLE_SUBSCRIPT_ASH_END                                (548)
+#define BATTLE_SUBSCRIPT_OVERWORLD_ASH                          (549) // custom: the weather of the route
+#define BATTLE_SUBSCRIPT_OVERWORLD_SNOW                         (550)
 
 #define MAX_BASE_SUBSCRIPT_NUM 538
 

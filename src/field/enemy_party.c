@@ -438,6 +438,9 @@ extern u32 space_for_setmondata;
  *  @param encounterBattleParam battle param
  *  @return TRUE if PokeParty_Add was successful
  */
+void RouteWeather_TryMeteorShiny(struct PartyPokemon *mon);
+void WildForms_Restore(u32 species);
+
 BOOL LONG_CALL AddWildPartyPokemon(int inTarget, EncounterInfo *encounterInfo, struct PartyPokemon *encounterPartyPokemon, struct BATTLE_PARAM *encounterBattleParam)
 {
     int range = 0;
@@ -450,6 +453,7 @@ BOOL LONG_CALL AddWildPartyPokemon(int inTarget, EncounterInfo *encounterInfo, s
     }
 
     species = GetMonData(encounterPartyPokemon, MON_DATA_SPECIES, NULL);
+    WildForms_Restore(species); // custom: src/field/weather_encounters.c
 
     if (space_for_setmondata != 0) {
         change_form = 1;
@@ -458,6 +462,7 @@ BOOL LONG_CALL AddWildPartyPokemon(int inTarget, EncounterInfo *encounterInfo, s
     }
 
     WildMonSetRandomHeldItem(encounterPartyPokemon, encounterBattleParam->fight_type, range);
+    RouteWeather_TryMeteorShiny(encounterPartyPokemon); // custom: src/field/weather_encounters.c
 
     if (species == SPECIES_UNOWN) {
         change_form = 1;

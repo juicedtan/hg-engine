@@ -8,3 +8,8 @@ arm9 PokeListProc_End_Extend 081015A4
 arm9 Script_RunNewCmd 080FB040
 # fainting sequence task wrapper
 0012 Task_PlayFaintingSequence_WithVictoryPose 0225ABB4
+# custom: weather 3 is rain with lightning, 4 is volcanic ash and 7 draws a sandstorm (src/field/weather_visuals.c)
+0001 WeatherTask_FieldStorm 0220991C
+0001 WeatherTask_FieldAsh 02209938
+0001 WeatherTask_FieldSand 0220998C
+0001 WeatherTask_FieldMeteors 02209900

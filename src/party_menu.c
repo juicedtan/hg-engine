@@ -32,6 +32,32 @@ void LONG_CALL PartyMonContextMenuAction_RelicSong(struct PartyMenu *partyMenu, 
 extern u32 partyMenuSignal;
 
 // custom: scripts/testmode.py makes this file, so Shiny Swap only exists while test mode is on
+// custom: also for shiny Pokemon in a meteor shower (src/field/weather_encounters.c)
+// finds a personality value with the opposite shininess that keeps the nature, the sex, the ability bit and the order the data is stored in
+u32 GetShinySwapPID(struct PartyPokemon *mon)
+{
+    u32 pid = GetMonData(mon, MON_DATA_PERSONALITY, NULL);
+    u32 otid = GetMonData(mon, MON_DATA_OTID, NULL);
+    u32 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
+    u32 form = GetMonData(mon, MON_DATA_FORM, NULL);
+    u32 ids = (otid >> 16) ^ (otid & 0xFFFF);
+    u32 sex = GrabSexFromSpeciesAndForm(species, pid, form);
+    u32 first = MonIsShiny(mon) ? 0x100 : 0; // 0-7 is shiny
+    u32 last = MonIsShiny(mon) ? 0x200 : 8;
+
+    for (u32 i = 0; i < 0x1000; i++) {
+        u32 low = (pid & 0xE001) | ((((pid >> 1) + i) & 0xFFF) << 1);
+        for (u32 value = first; value < last; value++) {
+            u32 high = low ^ ids ^ value;
+            u32 newPid = (high << 16) | low;
+            if (((newPid ^ pid) & 0x3E001) == 0 && newPid % 25 == pid % 25 && GrabSexFromSpeciesAndForm(species, newPid, form) == sex) {
+                return newPid;
+            }
+        }
+    }
+    return pid;
+}
+
 #if __has_include("../include/testmode_on.h")
 #define TESTMODE_SHINY_SWAP
 #define PARTY_MON_CONTEXT_MENU_ABILITY_SWAP (PARTY_MON_CONTEXT_MENU_MAX + 2)
@@ -345,31 +371,6 @@ u32 TestMode_GetMapUnlockLevel(void *pokegear UNUSED)
 BOOL TestMode_FlyAnywhere(void)
 {
     return TRUE;
-}
-
-// finds a personality value with the opposite shininess that keeps the nature, the sex, the ability bit and the order the data is stored in
-static u32 GetShinySwapPID(struct PartyPokemon *mon)
-{
-    u32 pid = GetMonData(mon, MON_DATA_PERSONALITY, NULL);
-    u32 otid = GetMonData(mon, MON_DATA_OTID, NULL);
-    u32 species = GetMonData(mon, MON_DATA_SPECIES, NULL);
-    u32 form = GetMonData(mon, MON_DATA_FORM, NULL);
-    u32 ids = (otid >> 16) ^ (otid & 0xFFFF);
-    u32 sex = GrabSexFromSpeciesAndForm(species, pid, form);
-    u32 first = MonIsShiny(mon) ? 0x100 : 0; // 0-7 is shiny
-    u32 last = MonIsShiny(mon) ? 0x200 : 8;
-
-    for (u32 i = 0; i < 0x1000; i++) {
-        u32 low = (pid & 0xE001) | ((((pid >> 1) + i) & 0xFFF) << 1);
-        for (u32 value = first; value < last; value++) {
-            u32 high = low ^ ids ^ value;
-            u32 newPid = (high << 16) | low;
-            if (((newPid ^ pid) & 0x3E001) == 0 && newPid % 25 == pid % 25 && GrabSexFromSpeciesAndForm(species, newPid, form) == sex) {
-                return newPid;
-            }
-        }
-    }
-    return pid;
 }
 
 void LONG_CALL PartyMonContextMenuAction_ShinySwap(struct PartyMenu *partyMenu, int *pState)

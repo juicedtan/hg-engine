@@ -122,9 +122,9 @@ const EncounterData __data[] =
                 SPECIES_SENTRET,
                 SPECIES_PIDGEY,
                 SPECIES_SENTRET,
+                SPECIES_ZIGZAGOON,
                 SPECIES_PIDGEY,
-                SPECIES_PIDGEY,
-                SPECIES_SENTRET,
+                SPECIES_ZIGZAGOON,
                 SPECIES_SENTRET,
                 SPECIES_RATTATA,
                 SPECIES_PIDGEY,
@@ -136,9 +136,9 @@ const EncounterData __data[] =
                 SPECIES_SENTRET,
                 SPECIES_PIDGEY,
                 SPECIES_SENTRET,
+                SPECIES_ZIGZAGOON,
                 SPECIES_PIDGEY,
-                SPECIES_PIDGEY,
-                SPECIES_SENTRET,
+                SPECIES_ZIGZAGOON,
                 SPECIES_SENTRET,
                 SPECIES_RATTATA,
                 SPECIES_PIDGEY,
@@ -151,12 +151,12 @@ const EncounterData __data[] =
                 SPECIES_HOOTHOOT,
                 SPECIES_HOOTHOOT,
                 SPECIES_HOOTHOOT,
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
                 SPECIES_HOOTHOOT,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
-                SPECIES_HOOTHOOT,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_HOOTHOOT,
             },
         },
@@ -321,10 +321,10 @@ const EncounterData __data[] =
                 SPECIES_PIDGEY,
                 SPECIES_CATERPIE,
                 SPECIES_PIDGEY,
+                SPECIES_ZIGZAGOON,
                 SPECIES_CATERPIE,
                 SPECIES_CATERPIE,
-                SPECIES_CATERPIE,
-                SPECIES_METAPOD,
+                SPECIES_ZIGZAGOON,
                 SPECIES_METAPOD,
                 SPECIES_PIDGEY,
                 SPECIES_PIDGEY,
@@ -335,10 +335,10 @@ const EncounterData __data[] =
                 SPECIES_PIDGEY,
                 SPECIES_CATERPIE,
                 SPECIES_PIDGEY,
-                SPECIES_CATERPIE,
+                SPECIES_ZIGZAGOON,
                 SPECIES_PIDGEY,
                 SPECIES_PIDGEY,
-                SPECIES_METAPOD,
+                SPECIES_ZIGZAGOON,
                 SPECIES_METAPOD,
                 SPECIES_CATERPIE,
                 SPECIES_METAPOD,
@@ -347,13 +347,13 @@ const EncounterData __data[] =
             },
             .speciesNight = {
                 SPECIES_SPINARAK,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_SPINARAK,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
                 SPECIES_HOOTHOOT,
                 SPECIES_HOOTHOOT,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_HOOTHOOT,
                 SPECIES_HOOTHOOT,
                 SPECIES_HOOTHOOT,
@@ -421,10 +421,10 @@ const EncounterData __data[] =
                 SPECIES_PIDGEY,
                 SPECIES_CATERPIE,
                 SPECIES_PIDGEY,
-                SPECIES_CATERPIE,
+                SPECIES_ZIGZAGOON,
                 SPECIES_BELLSPROUT,
                 SPECIES_BELLSPROUT,
-                SPECIES_METAPOD,
+                SPECIES_ZIGZAGOON,
                 SPECIES_METAPOD,
                 SPECIES_CATERPIE,
                 SPECIES_METAPOD,
@@ -435,10 +435,10 @@ const EncounterData __data[] =
                 SPECIES_PIDGEY,
                 SPECIES_CATERPIE,
                 SPECIES_PIDGEY,
-                SPECIES_CATERPIE,
+                SPECIES_ZIGZAGOON,
                 SPECIES_BELLSPROUT,
                 SPECIES_BELLSPROUT,
-                SPECIES_METAPOD,
+                SPECIES_ZIGZAGOON,
                 SPECIES_METAPOD,
                 SPECIES_CATERPIE,
                 SPECIES_METAPOD,
@@ -447,13 +447,13 @@ const EncounterData __data[] =
             },
             .speciesNight = {
                 SPECIES_SPINARAK,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_SPINARAK,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
                 SPECIES_BELLSPROUT,
                 SPECIES_BELLSPROUT,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_HOOTHOOT,
                 SPECIES_HOOTHOOT,
                 SPECIES_HOOTHOOT,
@@ -652,12 +652,12 @@ const EncounterData __data[] =
                 SPECIES_GASTLY,
                 SPECIES_GASTLY,
                 SPECIES_GASTLY,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_GASTLY,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_GASTLY,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
             },
         },
         .hoennSoundSpecies = {
@@ -752,12 +752,12 @@ const EncounterData __data[] =
                 SPECIES_GASTLY,
                 SPECIES_GASTLY,
                 SPECIES_GASTLY,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_GASTLY,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_GASTLY,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
             },
         },
         .hoennSoundSpecies = {
@@ -821,7 +821,7 @@ const EncounterData __data[] =
                 SPECIES_BELLSPROUT,
                 SPECIES_RATTATA,
                 SPECIES_BELLSPROUT,
-                SPECIES_RATTATA,
+                SPECIES_ZIGZAGOON,
                 SPECIES_MAREEP,
                 SPECIES_MAREEP,
                 SPECIES_HOPPIP,
@@ -835,7 +835,7 @@ const EncounterData __data[] =
                 SPECIES_BELLSPROUT,
                 SPECIES_RATTATA,
                 SPECIES_BELLSPROUT,
-                SPECIES_RATTATA,
+                SPECIES_ZIGZAGOON,
                 SPECIES_MAREEP,
                 SPECIES_MAREEP,
                 SPECIES_HOPPIP,
@@ -847,9 +847,9 @@ const EncounterData __data[] =
             },
             .speciesNight = {
                 SPECIES_WOOPER,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_WOOPER,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
                 SPECIES_BELLSPROUT,
                 SPECIES_BELLSPROUT,
                 SPECIES_MAREEP,
@@ -1721,11 +1721,11 @@ const EncounterData __data[] =
                 SPECIES_HOPPIP,
                 SPECIES_RATTATA,
                 SPECIES_HOPPIP,
-                SPECIES_RATTATA,
+                SPECIES_ZIGZAGOON,
                 SPECIES_SPEAROW,
                 SPECIES_SPEAROW,
                 SPECIES_RATTATA,
-                SPECIES_RATTATA,
+                SPECIES_ZIGZAGOON,
                 SPECIES_HOPPIP,
                 SPECIES_ZUBAT,
                 SPECIES_HOPPIP,
@@ -1735,11 +1735,11 @@ const EncounterData __data[] =
                 SPECIES_HOPPIP,
                 SPECIES_RATTATA,
                 SPECIES_HOPPIP,
-                SPECIES_RATTATA,
+                SPECIES_ZIGZAGOON,
                 SPECIES_SPEAROW,
                 SPECIES_SPEAROW,
                 SPECIES_RATTATA,
-                SPECIES_RATTATA,
+                SPECIES_ZIGZAGOON,
                 SPECIES_HOPPIP,
                 SPECIES_RATTATA,
                 SPECIES_HOPPIP,
@@ -1747,13 +1747,13 @@ const EncounterData __data[] =
             },
             .speciesNight = {
                 SPECIES_ZUBAT,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_ZUBAT,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
                 SPECIES_ZUBAT,
                 SPECIES_ZUBAT,
                 SPECIES_ZUBAT,
@@ -6823,7 +6823,7 @@ const EncounterData __data[] =
                 SPECIES_GEODUDE,
                 SPECIES_SPEAROW,
                 SPECIES_RATTATA,
-                SPECIES_RATTATA,
+                SPECIES_ZIGZAGOON,
                 SPECIES_GEODUDE,
                 SPECIES_GEODUDE,
                 SPECIES_SPEAROW,
@@ -6837,7 +6837,7 @@ const EncounterData __data[] =
                 SPECIES_GEODUDE,
                 SPECIES_SPEAROW,
                 SPECIES_RATTATA,
-                SPECIES_RATTATA,
+                SPECIES_ZIGZAGOON,
                 SPECIES_GEODUDE,
                 SPECIES_GEODUDE,
                 SPECIES_SPEAROW,
@@ -6847,17 +6847,17 @@ const EncounterData __data[] =
             },
             .speciesNight = {
                 SPECIES_GEODUDE,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_GEODUDE,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
                 SPECIES_GEODUDE,
                 SPECIES_GEODUDE,
                 SPECIES_GEODUDE,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_RATTATA, 1), // Alolan
                 SPECIES_GEODUDE,
-                SPECIES_RATTATA,
+                MON_WITH_FORM(SPECIES_ZIGZAGOON, 1), // Galarian
             },
         },
         .hoennSoundSpecies = {

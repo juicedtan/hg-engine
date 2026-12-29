@@ -3526,7 +3526,8 @@ static BOOL TryVolcanicAshBurn(struct BattleSystem *bsys, struct BattleStruct *c
     case ABILITY_PURIFYING_SALT:
         return FALSE;
     }
-    return BattleRand(bsys) % 100 < 30;
+    // the ash of a route never ends (it starts with 255 turns), so it burns less often than Ash Cloud and Ashfall
+    return BattleRand(bsys) % 100 < (ctx->fcc.weather_count > 8 ? 10 : 30);
 }
 
 BOOL BtlCmd_EndOfTurnWeatherEffect(struct BattleSystem *bsys, struct BattleStruct *ctx)
@@ -4069,9 +4070,35 @@ u32 LoadCaptureSuccessSPANumEmitters(u32 id)
     }
 }
 
-extern const u16 sPickupTable1[18];
-extern const u16 sPickupTable2[11];
-extern const u8 sPickupWeightTable[9];
+// custom: what Pickup finds, one table for every 10 levels
+#define PICKUP_CHANCE 10 // percent, after every battle
+#define PICKUP_ITEMS  12
+
+static const u8 sPickupPercent[PICKUP_ITEMS] = { 25, 15, 10, 10, 10, 10, 5, 5, 4, 3, 2, 1 };
+
+static const u16 sPickupTables[10][PICKUP_ITEMS] = {
+    // level 1 to 10
+    { ITEM_POTION, ITEM_ANTIDOTE, ITEM_REPEL, ITEM_POKE_BALL, ITEM_PARALYZE_HEAL, ITEM_ORAN_BERRY, ITEM_GREAT_BALL, ITEM_SUPER_POTION, ITEM_ESCAPE_ROPE, ITEM_REVIVE, ITEM_RARE_CANDY, ITEM_NUGGET },
+    // level 11 to 20
+    { ITEM_SUPER_POTION, ITEM_GREAT_BALL, ITEM_REPEL, ITEM_FULL_HEAL, ITEM_ORAN_BERRY, ITEM_ESCAPE_ROPE, ITEM_REVIVE, ITEM_ETHER, ITEM_RARE_CANDY, ITEM_MOON_STONE, ITEM_SUN_STONE, ITEM_EVIOLITE },
+    // level 21 to 30
+    { ITEM_SUPER_POTION, ITEM_GREAT_BALL, ITEM_SUPER_REPEL, ITEM_FULL_HEAL, ITEM_SITRUS_BERRY, ITEM_QUICK_BALL, ITEM_REVIVE, ITEM_RARE_CANDY, ITEM_FIRE_STONE, ITEM_WATER_STONE, ITEM_LEAF_STONE, ITEM_LINKING_CORD },
+    // level 31 to 40
+    { ITEM_HYPER_POTION, ITEM_ULTRA_BALL, ITEM_SUPER_REPEL, ITEM_FULL_HEAL, ITEM_LUM_BERRY, ITEM_DUSK_BALL, ITEM_REVIVE, ITEM_RARE_CANDY, ITEM_THUNDER_STONE, ITEM_ICE_STONE, ITEM_LINKING_CORD, ITEM_LEFTOVERS },
+    // level 41 to 50
+    { ITEM_HYPER_POTION, ITEM_ULTRA_BALL, ITEM_MAX_REPEL, ITEM_FULL_HEAL, ITEM_LUM_BERRY, ITEM_REVIVE, ITEM_RARE_CANDY, ITEM_MAX_ETHER, ITEM_SUN_STONE, ITEM_MOON_STONE, ITEM_LINKING_CORD, ITEM_PEAT_BLOCK },
+    // level 51 to 60
+    { ITEM_HYPER_POTION, ITEM_ULTRA_BALL, ITEM_MAX_REPEL, ITEM_REVIVE, ITEM_TIMER_BALL, ITEM_MAX_ETHER, ITEM_RARE_CANDY, ITEM_PP_UP, ITEM_DUSK_STONE, ITEM_SHINY_STONE, ITEM_DAWN_STONE, ITEM_LIFE_ORB },
+    // level 61 to 70
+    { ITEM_MAX_POTION, ITEM_ULTRA_BALL, ITEM_FULL_HEAL, ITEM_REVIVE, ITEM_ELIXIR, ITEM_NUGGET, ITEM_RARE_CANDY, ITEM_PP_UP, ITEM_PROTECTOR, ITEM_LINKING_CORD, ITEM_PEAT_BLOCK, ITEM_CHOICE_SCARF },
+    // level 71 to 80
+    { ITEM_MAX_POTION, ITEM_ULTRA_BALL, ITEM_REVIVE, ITEM_ELIXIR, ITEM_NUGGET, ITEM_RARE_CANDY, ITEM_MAX_REVIVE, ITEM_PP_UP, ITEM_ELECTIRIZER, ITEM_MAGMARIZER, ITEM_PEAT_BLOCK, ITEM_CHOICE_BAND },
+    // level 81 to 90
+    { ITEM_FULL_RESTORE, ITEM_MAX_REVIVE, ITEM_ELIXIR, ITEM_NUGGET, ITEM_RARE_CANDY, ITEM_PP_UP, ITEM_MAX_ELIXIR, ITEM_STAR_PIECE, ITEM_LINKING_CORD, ITEM_PEAT_BLOCK, ITEM_CHOICE_SPECS, ITEM_ABILITY_PATCH },
+    // level 91 to 100
+    { ITEM_FULL_RESTORE, ITEM_MAX_REVIVE, ITEM_MAX_ELIXIR, ITEM_BIG_NUGGET, ITEM_RARE_CANDY, ITEM_PP_UP, ITEM_LINKING_CORD, ITEM_PEAT_BLOCK, ITEM_LEFTOVERS, ITEM_PP_MAX, ITEM_ABILITY_PATCH, ITEM_MASTER_BALL },
+};
+
 extern const u8 sHoneyGatherChanceTable[10];
 
 BOOL BtlCmd_GenerateEndOfBattleItem(struct BattleSystem *bw, struct BattleStruct *sp)
@@ -4093,23 +4120,17 @@ BOOL BtlCmd_GenerateEndOfBattleItem(struct BattleSystem *bw, struct BattleStruct
             && species != SPECIES_NONE
             && species != SPECIES_EGG
             && item == ITEM_NONE
-            && (BattleRand(bw) % 10) == 0) {
+            && (BattleRand(bw) % 100) < PICKUP_CHANCE) {
             rnd = BattleRand(bw) % 100;
             lvl = (GetMonData(mon, MON_DATA_LEVEL, 0) - 1) / 10;
             if (lvl >= 10) {
                 lvl = 9;
             }
-            for (j = 0; j < 9; j++) {
-                if (sPickupWeightTable[j] > rnd) {
-                    item = sPickupTable1[lvl + j];
-                    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
-                    break;
-                } else if (rnd >= 98 && rnd <= 99) {
-                    item = sPickupTable2[lvl + (99 - rnd)];
-                    SetMonData(mon, MON_DATA_HELD_ITEM, &item);
-                    break;
-                }
+            for (j = 0; j < PICKUP_ITEMS - 1 && rnd >= sPickupPercent[j]; j++) {
+                rnd -= sPickupPercent[j];
             }
+            item = sPickupTables[lvl][j];
+            SetMonData(mon, MON_DATA_HELD_ITEM, &item);
             quantityPickedUp++;
             partyIndex = i;
             itemPickedUp = item;

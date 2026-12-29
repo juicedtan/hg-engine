@@ -4,20 +4,20 @@ Juice: Call me when you want to train!
 Juice: Call me when you want to train!
 Juice: Call me when you want to train!
 Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
+Juice: Yo {STRVAR_1 3, 0, 0}! Rain is pouring down\non {STRVAR_1 3, 3, 0}!\rThat almost never happens there.
+Juice: Yo {STRVAR_1 3, 0, 0}! Rain is pouring down\non {STRVAR_1 3, 3, 0}!\rThat almost never happens there.
+Juice: Yo {STRVAR_1 3, 0, 0}! A thunderstorm just\nrolled in over {STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nWatch out for the lightning!
+Juice: Yo {STRVAR_1 3, 0, 0}! A thunderstorm just\nrolled in over {STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nWatch out for the lightning!
+Juice: Yo {STRVAR_1 3, 0, 0}! Thick fog is covering\n{STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nWho knows what is hiding in it...
+Juice: Yo {STRVAR_1 3, 0, 0}! Thick fog is covering\n{STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nWho knows what is hiding in it...
+Juice: Yo {STRVAR_1 3, 0, 0}! Volcanic ash is\nfalling on {STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nCheck it out before it stops!
+Juice: Yo {STRVAR_1 3, 0, 0}! Volcanic ash is\nfalling on {STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nCheck it out before it stops!
+Juice: Yo {STRVAR_1 3, 0, 0}! It is snowing on\n{STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nCheck it out before it melts!
+Juice: Yo {STRVAR_1 3, 0, 0}! It is snowing on\n{STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nCheck it out before it melts!
+Juice: Yo {STRVAR_1 3, 0, 0}! A sandstorm is\nraging on {STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nCheck it out before it settles!
+Juice: Yo {STRVAR_1 3, 0, 0}! A sandstorm is\nraging on {STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nCheck it out before it settles!
+Juice: {STRVAR_1 3, 0, 0}! LOOK UP! There is\na meteor shower over {STRVAR_1 3, 3, 0}!\rI have never seen anything like it.\nGet there before the night is over!
+Juice: {STRVAR_1 3, 0, 0}! LOOK UP! There is\na meteor shower over {STRVAR_1 3, 3, 0}!\rI have never seen anything like it.\nGet there before the night is over!
 Juice: Call me when you want to train!
 Juice: Call me when you want to train!
 Juice: Call me when you want to train!

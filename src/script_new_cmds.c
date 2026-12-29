@@ -28,6 +28,7 @@
 
 #define SCRIPT_NEW_CMD_BOSS_LEVEL      12 // test mode only: var = trainer number, becomes the highest level on that team
 #define SCRIPT_NEW_CMD_SET_LEVELS      13 // test mode only: the whole party goes to level var
+#define SCRIPT_NEW_CMD_TEST_WEATHER    14 // test mode only: var = 1 to 6 for the same weather on every route, 0 for normal, 7 for a call from Juice, 8 for a meteor shower
 
 #define SCRIPT_NEW_CMD_MAX 256
 
@@ -90,6 +91,7 @@ static struct PartyPokemon *Training_GetMon(SCRIPTCONTEXT *ctx)
 
 #if __has_include("../include/testmode_on.h")
 int LONG_CALL PokeParty_GetPokeCount(struct Party *party);
+void RouteWeather_Test(u32 choice); // src/route_weather.c
 
 static u32 BossTest_GetLevel(u32 trainer)
 {
@@ -205,6 +207,10 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 
     case SCRIPT_NEW_CMD_SET_LEVELS:
         BossTest_SetLevels(ctx->fsys->savedata, GetScriptVar(arg0));
+        break;
+
+    case SCRIPT_NEW_CMD_TEST_WEATHER:
+        RouteWeather_Test(GetScriptVar(arg0));
         break;
 #endif
 

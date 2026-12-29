@@ -419,7 +419,7 @@ arm9 080517D4 2D
 arm9 08051886 21
 
 # PokemonBattleMusic table range
-arm9 080518CA 0B
+arm9 080518CA 24
 
 # sTrainerEncounterMusicParam table range
 arm9 080550D4 2C
@@ -570,3 +570,9 @@ arm9 020701AC 08 E0
 
 # sub_02070854 always call GetMonPicHeightBySpeciesGenderForm
 arm9 020708B0 06 E0
+
+# custom: field weather 4 and 7 use the ash and sand from Diamond and Pearl: sprites, haze, size of the work (src/field/weather_visuals.c)
+0001 02209920 06 00 05 00 F0 00 00 00
+0001 02209974 02 00 04 00 F0 00 00 00
+# weather 2: the streaks of the old rain, no haze
+0001 022098E8 05 00 FF FF F0 00 00 00

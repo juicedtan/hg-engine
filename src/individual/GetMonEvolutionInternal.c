@@ -256,7 +256,6 @@ u16 GetMonEvolutionInternal(struct Party *party, struct PartyPokemon *pokemon, u
 
                     switch (weather) {
                     case WEATHER_SYS_RAIN:
-                    case WEATHER_SYS_HEAVY_RAIN:
                     case WEATHER_SYS_THUNDER:
                         target = evoTable[i].target & 0x7FF;
                         *method_ret = EVO_LEVEL_RAIN;

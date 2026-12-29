@@ -116,13 +116,19 @@ int UNUSED SwitchInAbilityCheck(void *bw, struct BattleStruct *sp)
             if (sp->weather_check_flag == 0) {
                 switch (BattleWorkWeatherGet(bw)) {
                 case WEATHER_SYS_RAIN:
-                case WEATHER_SYS_HEAVY_RAIN:
                 case WEATHER_SYS_THUNDER:
                     scriptnum = BATTLE_SUBSCRIPT_OVERWORLD_RAIN;
                     ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
                     break;
+                case WEATHER_SYS_STORM: // custom: volcanic ash (src/route_weather.c)
+                    scriptnum = BATTLE_SUBSCRIPT_OVERWORLD_ASH;
+                    ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
+                    break;
+                case WEATHER_SYS_SNOWSTORM: // custom: snow on the routes, the top of Mt. Silver keeps its hail
+                    scriptnum = BATTLE_SUBSCRIPT_OVERWORLD_SNOW;
+                    ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
+                    break;
                 case WEATHER_SYS_SNOW:
-                case WEATHER_SYS_SNOWSTORM:
                     // case WEATHER_SYS_BLIZZARD:
                     scriptnum = BATTLE_SUBSCRIPT_OVERWORLD_HAIL;
                     ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
