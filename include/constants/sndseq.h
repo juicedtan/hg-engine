@@ -8,6 +8,7 @@
 #define SEQ_SILENCE_FIELD             1001
 #define SEQ_SILENCE_DUNGEON           1002
 #define SEQ_TEST_TITLE                1003
+#define SEQ_PLATINUM_LEGENDARY       SEQ_TEST_TITLE // custom: filled from the Platinum ROM by scripts/platinum_music.py
 #define SEQ_GS_TITLE                  1004
 #define SEQ_GS_TITLE01                1005
 #define SEQ_GS_OPENING_TITLE_G        1006
@@ -157,6 +158,7 @@
 #define SEQ_GS_WIFI_PRESENT           1150
 #define SEQ_GS_WIFIUNION              1151
 #define SEQ_GS_WIFIGAME               1152
+#define SEQ_PLATINUM_REGI            SEQ_GS_WIFIGAME // custom: filled from the Platinum ROM by scripts/platinum_music.py
 #define SEQ_GS_WIFIPARADE             1153
 #define SEQ_GS_WIFITOWER              1154
 #define SEQ_GS_GURUGURU               1155
@@ -1422,6 +1424,9 @@ enum {
     ANIM_MUSIC_COMBO_JOHTO_WILD_THEME,
     ANIM_MUSIC_COMBO_KIMONO_GIRL,
     ANIM_MUSIC_COMBO_RED,
+    ANIM_MUSIC_COMBO_PLATINUM_LEGENDARY, // custom, the number of combos is in bytereplacement (080517AA)
+    ANIM_MUSIC_COMBO_PLATINUM_NIGHTMARE,
+    ANIM_MUSIC_COMBO_PLATINUM_REGI,
 };
 
 #endif // POKEHEARTGOLD_CONSTANTS_SNDSEQ_H

@@ -412,8 +412,8 @@ arm9 0204B94C FC
 
 #ifdef EXPAND_MUSIC_TABLES
 # MainMusicComboTable combo range
-arm9 080517AA 2D
-arm9 080517D4 2D
+arm9 080517AA 30
+arm9 080517D4 30
 
 # TrainerClassToMusicCombo table range
 arm9 08051886 21

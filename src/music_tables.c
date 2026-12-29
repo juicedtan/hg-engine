@@ -54,6 +54,9 @@ u16 MainMusicComboTable[][2] = {
     [ANIM_MUSIC_COMBO_KIMONO_GIRL] = { 0x2D, SEQ_GS_VS_TRAINER },
     [ANIM_MUSIC_COMBO_RED] = { 0x2E, SEQ_GS_VS_CHAMP },
     // (***END OF VANILLA ENTRIES***)
+    [ANIM_MUSIC_COMBO_PLATINUM_LEGENDARY] = { 0x22, SEQ_PLATINUM_LEGENDARY },
+    [ANIM_MUSIC_COMBO_PLATINUM_NIGHTMARE] = { 0x24, SEQ_PLATINUM_LEGENDARY }, // same song with the intro of Lugia
+    [ANIM_MUSIC_COMBO_PLATINUM_REGI] = { 0x22, SEQ_PLATINUM_REGI },
 };
 
 // format is one byte for trainer class, then one byte for combo (combo increments by 4 because each combo is four bytes long)
@@ -114,9 +117,9 @@ struct MonBattleMusic PokemonBattleMusic[] = {
     { .species = SPECIES_LATIAS, .combo = ANIM_MUSIC_COMBO_MEWTWO_LATI_TWINS },
     // (***END VANILLA ENTRIES***)
     // custom: legendaries of the route weather. the number of entries is in bytereplacement (080518CA)
-    { .species = SPECIES_HEATRAN, .combo = ANIM_MUSIC_COMBO_WEATHER_TRIO },
-    { .species = SPECIES_REGIROCK, .combo = ANIM_MUSIC_COMBO_WEATHER_TRIO },
-    { .species = SPECIES_REGICE, .combo = ANIM_MUSIC_COMBO_WEATHER_TRIO },
+    { .species = SPECIES_HEATRAN, .combo = ANIM_MUSIC_COMBO_PLATINUM_LEGENDARY },
+    { .species = SPECIES_REGIROCK, .combo = ANIM_MUSIC_COMBO_PLATINUM_REGI },
+    { .species = SPECIES_REGICE, .combo = ANIM_MUSIC_COMBO_PLATINUM_REGI },
     { .species = SPECIES_KYUREM, .combo = ANIM_MUSIC_COMBO_WEATHER_TRIO },
     { .species = SPECIES_VOLCANION, .combo = ANIM_MUSIC_COMBO_WEATHER_TRIO },
     { .species = SPECIES_THUNDURUS, .combo = ANIM_MUSIC_COMBO_RAIKOU },
@@ -124,10 +127,10 @@ struct MonBattleMusic PokemonBattleMusic[] = {
     { .species = SPECIES_LANDORUS, .combo = ANIM_MUSIC_COMBO_RAIKOU },
     { .species = SPECIES_KELDEO, .combo = ANIM_MUSIC_COMBO_SUICUNE },
     { .species = SPECIES_MANAPHY, .combo = ANIM_MUSIC_COMBO_SUICUNE },
-    { .species = SPECIES_DARKRAI, .combo = ANIM_MUSIC_COMBO_LUGIA },
-    { .species = SPECIES_CRESSELIA, .combo = ANIM_MUSIC_COMBO_LUGIA },
-    { .species = SPECIES_REGISTEEL, .combo = ANIM_MUSIC_COMBO_WEATHER_TRIO },
-    { .species = SPECIES_REGIGIGAS, .combo = ANIM_MUSIC_COMBO_WEATHER_TRIO },
+    { .species = SPECIES_DARKRAI, .combo = ANIM_MUSIC_COMBO_PLATINUM_NIGHTMARE },
+    { .species = SPECIES_CRESSELIA, .combo = ANIM_MUSIC_COMBO_PLATINUM_NIGHTMARE },
+    { .species = SPECIES_REGISTEEL, .combo = ANIM_MUSIC_COMBO_PLATINUM_REGI },
+    { .species = SPECIES_REGIGIGAS, .combo = ANIM_MUSIC_COMBO_PLATINUM_LEGENDARY },
     { .species = SPECIES_ZYGARDE, .combo = ANIM_MUSIC_COMBO_WEATHER_TRIO },
     { .species = SPECIES_DEOXYS, .combo = ANIM_MUSIC_COMBO_WEATHER_TRIO },
     { .species = SPECIES_GENESECT, .combo = ANIM_MUSIC_COMBO_WEATHER_TRIO },

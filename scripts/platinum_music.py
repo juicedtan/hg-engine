@@ -1,0 +1,229 @@
+#!/usr/bin/env python3
+"""Copies songs from your own Platinum ROM into the game's sound file. Runs in every build.
+Nothing from that ROM is stored in this repo: the ROM stays outside, only this script is committed.
+Without the ROM the song's place gets a HeartGold song instead, so the build still works."""
+import os, struct, sys
+import ndspy.rom, ndspy.soundArchive as A, ndspy.soundBank as B, ndspy.soundSequence as Q, ndspy.soundWave as V, ndspy.soundWaveArchive as W
+
+# Platinum song, the number it gets here (songs that nothing plays), HeartGold song used without the ROM
+SONGS = [('SEQ_BA_SECRET2', 1003, 'SEQ_GS_VS_KODAI'),   # Heatran, Regigigas, Darkrai
+         ('SEQ_PL_BA_REGI', 1152, 'SEQ_GS_VS_KODAI')]   # Regirock, Regice, Registeel
+# HeartGold always has WAVE_ARC_BASIC in memory. Every battle song adds its notes and one small set of samples to that,
+# 53 KB for the biggest one. The songs from Platinum are made the same way and stay under the same size
+LIMIT = 53 * 1024
+SHARED = 'WAVE_ARC_BASIC'
+PLAYER_BGM = 7
+CACHE = 'build/platinum_rom_path.txt'
+CODE = b'CPU'
+
+STEP = [7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767]
+IDX = [-1, -1, -1, -1, 2, 4, 6, 8]
+
+def is_platinum(p):
+    try:
+        with open(p, 'rb') as h: return h.read(16)[12:15] == CODE
+    except OSError: return False
+
+def find_rom():
+    if os.path.exists(CACHE):
+        p = open(CACHE, encoding='utf-8').read().strip()
+        if is_platinum(p): return p
+    for top in ('/mnt/d/personal', os.path.expanduser('~')):
+        for d, sub, files in os.walk(top):
+            sub[:] = [s for s in sub if s not in ('.git', 'build', 'base', 'node_modules', '.venv', '$RECYCLE.BIN')]
+            for f in files:
+                if f.lower().endswith('.nds') and is_platinum(os.path.join(d, f)):
+                    if os.path.isdir('build'): open(CACHE, 'w', encoding='utf-8').write(os.path.join(d, f))
+                    return os.path.join(d, f)
+
+# ---- samples
+def adpcm_step(pred, idx, n):
+    s = STEP[idx]; diff = s >> 3
+    if n & 1: diff += s >> 2
+    if n & 2: diff += s >> 1
+    if n & 4: diff += s
+    pred = max(-32767, pred - diff) if n & 8 else min(32767, pred + diff)
+    return pred, max(0, min(88, idx + IDX[n & 7]))
+
+def decode(w):
+    """-> samples, first sample of the loop"""
+    d = w.data
+    if w.waveType == V.WaveType.ADPCM:
+        pred, idx = struct.unpack_from('<hH', d, 0); idx = min(idx & 0x7F, 88); out = []
+        for b in d[4:w.totalLength * 4]:
+            for n in (b & 15, b >> 4):
+                pred, idx = adpcm_step(pred, idx, n); out.append(pred)
+        return out, max(0, w.loopOffset - 1) * 8
+    if w.waveType == V.WaveType.PCM8: return [(b - 256 if b > 127 else b) * 256 for b in d[:w.totalLength * 4]], w.loopOffset * 4
+    n = min(len(d) // 2, w.totalLength * 2)
+    return list(struct.unpack_from('<%dh' % n, d, 0)), w.loopOffset * 2
+
+def encode(x):
+    """the start values are tried out, so that the first samples are right too"""
+    best = None
+    for start in (0, 16, 32, 48, 60):
+        pred, idx, out, err = max(-32767, x[0]), start, bytearray(), 0
+        head = struct.pack('<hH', pred, idx); lo = None
+        for k, s in enumerate(x):
+            st = STEP[idx]; diff = s - pred; n = 0
+            if diff < 0: n = 8; diff = -diff
+            if diff >= st: n |= 4; diff -= st
+            if diff >= st >> 1: n |= 2; diff -= st >> 1
+            if diff >= st >> 2: n |= 1
+            pred, idx = adpcm_step(pred, idx, n)
+            if k < 64: err += (s - pred) ** 2
+            if lo is None: lo = n
+            else: out.append(lo | n << 4); lo = None
+        if best is None or err < best[0]: best = (err, head + bytes(out))
+    return best[1]
+
+def resample(x, ratio, count, loop):
+    """count output samples, reading x every 1/ratio samples through a windowed sinc. Reads round the loop at its end"""
+    import math
+    step = 1 / ratio; cut = min(1.0, ratio) * .94; half = int(math.ceil(8 / cut)); size = len(x); span = size - loop if loop is not None else 0
+    phases = 64; table = []
+    for p in range(phases + 1):
+        f = p / phases; row = []
+        for k in range(-half + 1, half + 1):
+            t = k - f; a = math.pi * t * cut
+            row.append((1.0 if abs(a) < 1e-9 else math.sin(a) / a) * cut * (.5 + .5 * math.cos(math.pi * max(-1, min(1, t / half)))))
+        g = sum(row); table.append([r / g for r in row])
+    pad = ([0] * half) + x
+    if loop is not None and span > 0: pad += [x[loop + k % span] for k in range(half + int(step) + 2)]
+    else: pad += [0] * (half + int(step) + 2)
+    out = []; end = len(pad)
+    for i in range(count):
+        pos = i * step; b = int(pos); row = table[int((pos - b) * phases + .5)]; o = b + 1
+        seg = pad[o:o + 2 * half]
+        if len(seg) < 2 * half: seg = seg + [0] * (2 * half - len(seg))
+        out.append(max(-32767, min(32767, int(sum(map(float.__mul__, row, map(float, seg)))))))
+    return out
+
+def shrink(w, ratio):
+    """the same sound as ADPCM with fewer samples. Loops keep a whole number of words, and the pitch stays exact"""
+    if ratio >= .97 and w.waveType == V.WaveType.ADPCM: return w
+    x, loop = decode(w)
+    if not x: return w
+    if w.isLooped:
+        span = len(x) - loop; new = max(8, round(span * ratio / 8) * 8); ratio = new / span
+        lead = loop * ratio; front = -int(-lead // 8) * 8           # room before the loop, a whole number of words
+        shift = front - lead                                      # silence in front so that the loop starts on a word
+        keep = [0] * int(round(shift / ratio)) + x; loop2 = loop + int(round(shift / ratio))
+        out = resample(keep, ratio, front + new, loop2)
+        offs, total = 1 + front // 8, 1 + (front + new) // 8
+    else:
+        count = max(8, -int(-len(x) * ratio // 8) * 8); out = resample(x, ratio, count, None); offs, total = 1, 1 + count // 8
+        offs = 0
+    return V.SWAV.fromData(encode(out), waveType=V.WaveType.ADPCM, isLooped=w.isLooped, sampleRate=int(w.sampleRate * ratio), time=min(65535, int(round(w.time / ratio))), loopOffset=offs, totalLength=total)
+
+# ---- which notes does the song play on which instrument
+def played(raw):
+    s = Q.SSEQ(raw); s.parse(); ev = s.events; at = {id(e): i for i, e in enumerate(ev)}; use = {}
+    starts = [0] + [at[id(e.firstEvent)] for e in ev if isinstance(e, Q.BeginTrackSequenceEvent)]
+    for first in starts:
+        todo, seen = [(first, 0, 0, ())], set()
+        while todo:
+            st = todo.pop()
+            while st not in seen and st[0] < len(ev):
+                seen.add(st); i, inst, tr, stack = st; e = ev[i]; i += 1
+                if isinstance(e, Q.InstrumentSwitchSequenceEvent): inst = e.instrumentID
+                elif isinstance(e, Q.TransposeSequenceEvent): tr = e.value - 256 if e.value > 127 else e.value
+                elif isinstance(e, Q.NoteSequenceEvent): use.setdefault(inst, set()).add(max(0, min(127, e.type + tr)))
+                elif isinstance(e, Q.RandomSequenceEvent):
+                    if e.subType < 0x80: use.setdefault(inst, set()).update([max(0, min(127, e.subType + tr))])
+                    elif e.subType == 0x81: todo += [(i, k, tr, stack) for k in range(max(0, e.randMin), min(e.randMax, 767) + 1)][:32]
+                elif isinstance(e, Q.IfSequenceEvent): todo.append((i + 1, inst, tr, stack))
+                elif isinstance(e, Q.CallSequenceEvent):
+                    if len(stack) < 4: stack, i = stack + (i,), at[id(e.destination)]
+                elif isinstance(e, Q.ReturnSequenceEvent):
+                    if not stack: break
+                    i, stack = stack[-1], stack[:-1]
+                elif isinstance(e, Q.JumpSequenceEvent): i = at[id(e.destination)]
+                elif isinstance(e, Q.EndTrackSequenceEvent): break
+                st = (i, inst, tr, stack)
+    return use
+
+def same(w): return bytes(w.data), w.sampleRate, w.loopOffset if w.isLooped else -1
+
+def take(src, name, shared):
+    """-> sequence, trimmed bank, list of (wave, highest pitch ratio it is played at) without the samples that HeartGold has too"""
+    seq = next((s for n, s in src.sequences if n == name and s is not None), None)
+    if seq is None: sys.exit('platinum_music.py: %s is not in that ROM' % name)
+    raw = bytes(seq.save()[0]); use = played(raw); bank = src.banks[seq.bankID][1]; index, waves = {}, []
+    def conv(n, notes):
+        if n is None or n.type != B.NoteType.PCM: return n
+        ids = bank.waveArchiveIDs; a = ids[n.waveArchiveIDID] if n.waveArchiveIDID < len(ids) else None
+        if a is None or a < 0: return None
+        wave = src.waveArchives[a][1].waves[n.waveID]
+        if same(wave) in shared: return B.NoteDefinition(shared[same(wave)], 0, n.pitch, n.attack, n.decay, n.sustain, n.release, n.pan, n.type)
+        key = (a, n.waveID); up = 2 ** ((max(notes) - n.pitch) / 12) if notes else 1
+        if key not in index: index[key] = len(waves); waves.append([wave, up])
+        else: waves[index[key]][1] = max(waves[index[key]][1], up)
+        return B.NoteDefinition(index[key], 1, n.pitch, n.attack, n.decay, n.sustain, n.release, n.pan, n.type)
+    out = [None] * (max([i for i in use if i < len(bank.instruments)], default=-1) + 1)
+    quiet = B.NoteDefinition(3, 0, 60, 127, 127, 0, 127, 64, B.NoteType.PSG_SQUARE_WAVE)
+    for i in sorted(use):
+        t = bank.instruments[i] if i < len(bank.instruments) else None; notes = use[i]
+        if t is None: continue
+        if isinstance(t, B.SingleNoteInstrument): out[i] = B.SingleNoteInstrument(conv(t.noteDefinition, notes))
+        elif isinstance(t, B.RangeInstrument):
+            lo, hi = t.firstPitch, t.firstPitch + len(t.noteDefinitions) - 1; mine = [n for n in notes if lo <= n <= hi]
+            if mine: lo2, hi2 = min(mine), max(mine); out[i] = B.RangeInstrument(lo2, [conv(t.noteDefinitions[n - lo], [n]) if n in notes else quiet for n in range(lo2, hi2 + 1)])
+        else:
+            regs, low = [], 0
+            for r in t.regions:
+                mine = [n for n in notes if low <= n <= r.lastPitch]; low = r.lastPitch + 1
+                regs.append(B.RegionalInstrument.Region(r.lastPitch, conv(r.noteDefinition, mine) if mine else quiet))
+            out[i] = B.RegionalInstrument(regs)
+    return seq, raw, B.SBNK(), out, waves
+
+def fit(waves, room):
+    """lower every sample to the same highest sound frequency, as high as fits"""
+    def at(cap): return [min(1.0, cap / max(1, w.sampleRate * up)) for w, up in waves]
+    def size(cap):
+        t = 0x40
+        for (w, up), r in zip(waves, at(cap)):
+            n = len(w.data) - 4 if w.waveType == V.WaveType.ADPCM else len(w.data) // (2 if w.waveType == V.WaveType.PCM8 else 4)
+            t += n * r + 28
+        return t
+    lo, hi = 1000, 200000
+    if size(hi) > room:
+        while hi - lo > 50:
+            m = (lo + hi) // 2
+            if size(m) > room: hi = m
+            else: lo = m
+        cap = lo
+    else: cap = hi
+    return [shrink(w, r) for (w, up), r in zip(waves, at(cap))], cap, at(cap)
+
+def put(lst, name, item):
+    for i, (n, o) in enumerate(lst):
+        if n == name: lst[i] = (name, item); return i
+    lst.append((name, item)); return len(lst) - 1
+
+def main(path):
+    d = A.SDAT(open(path, 'rb').read()); rom = find_rom(); src = None
+    basic = next(i for i, (n, w) in enumerate(d.waveArchives) if n == SHARED)
+    shared = {same(w): i for i, w in reversed(list(enumerate(d.waveArchives[basic][1].waves)))}
+    if rom:
+        import ndspy.rom
+        r = ndspy.rom.NintendoDSRom.fromFile(rom); src = A.SDAT(r.getFileByName('data/sound/pl_sound_data.sdat'))
+    for name, slot, spare in SONGS:
+        if src is None:
+            s = next(s for n, s in d.sequences if n == spare)
+            d.sequences[slot] = (d.sequences[slot][0], Q.SSEQ(*s.save()))
+            print('platinum_music.py: no Platinum ROM found, song %d is %s for now' % (slot, spare)); continue
+        seq, raw, bank, inst, waves = take(src, name, shared); tag = name.replace('SEQ_', '')
+        bank.instruments = inst; bank.waveArchiveIDs = [0, 0]; room = LIMIT - 200 - len(raw) - len(bank.save()[0])
+        full = sum(len(w.save()) for w, _ in waves); new, cap, ratios = fit(waves, room); arc = W.SWAR(); arc.waves = new
+        bank.waveArchiveIDs = [basic, put(d.waveArchives, 'WAVE_PL_' + tag, arc)]
+        q = Q.SSEQ(raw); q.bankID = put(d.banks, 'BANK_PL_' + tag, bank); q.unk02 = 0
+        q.volume = seq.volume; q.channelPressure, q.polyphonicPressure, q.playerID = 30, 64, PLAYER_BGM
+        d.sequences[slot] = (d.sequences[slot][0], q)
+        total = len(raw) + len(bank.save()[0]) + len(arc.save()[0])
+        if total > LIMIT: sys.exit('platinum_music.py: %s is too big for a battle' % name)
+        print('platinum_music.py: %s is song %d, %d of %d KB, sound quality %d%%' % (name, slot, total // 1024, LIMIT // 1024, round(100 * sum(ratios) / len(ratios)) if ratios else 100))
+    out = d.save()
+    open(path, 'wb').write(out)
+
+if __name__ == '__main__': main(sys.argv[1])

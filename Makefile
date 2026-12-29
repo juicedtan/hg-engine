@@ -519,6 +519,7 @@ endif
 
 	@echo "move an updated gs_sound_data.sdat:"
 	cp $(SDAT_BUILD) $(SDAT_TARGET)
+	$(PYTHON) scripts/platinum_music.py $(SDAT_TARGET)
 
 	@echo "text data:"
 	cp $(MSGDATA_NARC) $(MSGDATA_TARGET)

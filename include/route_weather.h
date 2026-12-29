@@ -20,7 +20,7 @@
 
 enum { ROLL_RAIN, ROLL_STORM, ROLL_FOG, ROLL_ASH, ROLL_SNOW, ROLL_SAND, ROLL_METEOR, ROLL_MAX };
 
-u32 RouteWeather_GetCurrentRoll(FieldSystem *fieldSystem);
-BOOL RouteWeather_IsTest(void);
+u32 LONG_CALL RouteWeather_GetCurrentRoll(FieldSystem *fieldSystem);
+BOOL LONG_CALL RouteWeather_IsTest(void);
 
 #endif // HG_ENGINE_ROUTE_WEATHER_H

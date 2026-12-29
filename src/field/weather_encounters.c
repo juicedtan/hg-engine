@@ -96,7 +96,7 @@ static void RouteWeather_ChangeWildSlots(FieldSystem *fieldSystem, struct WildSl
 #define METEOR_SHINY_ODDS 128
 #define METEOR_SHINY_TEST 4
 
-u32 GetShinySwapPID(struct PartyPokemon *mon); // src/party_menu.c, keeps the nature, the sex and the ability
+u32 LONG_CALL GetShinySwapPID(struct PartyPokemon *mon); // src/party_menu.c, keeps the nature, the sex and the ability
 
 void RouteWeather_TryMeteorShiny(struct PartyPokemon *mon)
 {
