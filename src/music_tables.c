@@ -57,6 +57,10 @@ u16 MainMusicComboTable[][2] = {
     [ANIM_MUSIC_COMBO_PLATINUM_LEGENDARY] = { 0x22, SEQ_PLATINUM_LEGENDARY },
     [ANIM_MUSIC_COMBO_PLATINUM_NIGHTMARE] = { 0x24, SEQ_PLATINUM_LEGENDARY }, // same song with the intro of Lugia
     [ANIM_MUSIC_COMBO_PLATINUM_REGI] = { 0x22, SEQ_PLATINUM_REGI },
+    [ANIM_MUSIC_COMBO_PLATINUM_LAKE_TRIO] = { 0x22, SEQ_PLATINUM_LAKE_TRIO },
+    [ANIM_MUSIC_COMBO_PLATINUM_DIALGA_PALKIA] = { 0x22, SEQ_PLATINUM_DIALGA_PALKIA },
+    [ANIM_MUSIC_COMBO_PLATINUM_ARCEUS] = { 0x22, SEQ_PLATINUM_ARCEUS },
+    [ANIM_MUSIC_COMBO_JUICE] = { 0x25, SEQ_BLACK2_HUGH },
 };
 
 // format is one byte for trainer class, then one byte for combo (combo increments by 4 because each combo is four bytes long)
@@ -95,7 +99,7 @@ u8 TrainerClassToMusicCombo[][2] = {
     { TRAINERCLASS_KIMONO_GIRL, ANIM_MUSIC_COMBO_KIMONO_GIRL * 4 },
     { TRAINERCLASS_PKMN_TRAINER_RED, ANIM_MUSIC_COMBO_RED * 4 },
     // (***END OF VANILLA ENTRIES***)
-    { TRAINERCLASS_JUICE, ANIM_MUSIC_COMBO_FRONTIER_BRAIN * 4 },
+    { TRAINERCLASS_JUICE, ANIM_MUSIC_COMBO_JUICE * 4 },
 };
 
 struct MonBattleMusic {
@@ -142,6 +146,13 @@ struct MonBattleMusic PokemonBattleMusic[] = {
     { .species = SPECIES_HOOPA, .combo = ANIM_MUSIC_COMBO_LUGIA },
     { .species = SPECIES_DIANCIE, .combo = ANIM_MUSIC_COMBO_LUGIA },
     { .species = SPECIES_MEW, .combo = ANIM_MUSIC_COMBO_MEWTWO_LATI_TWINS },
+    { .species = SPECIES_UXIE, .combo = ANIM_MUSIC_COMBO_PLATINUM_LAKE_TRIO },
+    { .species = SPECIES_MESPRIT, .combo = ANIM_MUSIC_COMBO_PLATINUM_LAKE_TRIO },
+    { .species = SPECIES_AZELF, .combo = ANIM_MUSIC_COMBO_PLATINUM_LAKE_TRIO },
+    { .species = SPECIES_DIALGA, .combo = ANIM_MUSIC_COMBO_PLATINUM_DIALGA_PALKIA },
+    { .species = SPECIES_PALKIA, .combo = ANIM_MUSIC_COMBO_PLATINUM_DIALGA_PALKIA },
+    { .species = SPECIES_GIRATINA, .combo = ANIM_MUSIC_COMBO_PLATINUM_DIALGA_PALKIA },
+    { .species = SPECIES_ARCEUS, .combo = ANIM_MUSIC_COMBO_PLATINUM_ARCEUS },
 };
 
 struct TrainerMusic {

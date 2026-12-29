@@ -1,40 +1,51 @@
 #!/usr/bin/env python3
-"""Copies songs from your own Platinum ROM into the game's sound file. Runs in every build.
-Nothing from that ROM is stored in this repo: the ROM stays outside, only this script is committed.
-Without the ROM the song's place gets a HeartGold song instead, so the build still works."""
+"""Copies songs from your own Platinum and Black 2 ROMs into the game's sound file. Runs in every build.
+Nothing from those ROMs is stored in this repo: they stay outside, only this script is committed.
+Without the ROM a song's place gets a HeartGold song instead, so the build still works."""
 import os, struct, sys
 import ndspy.rom, ndspy.soundArchive as A, ndspy.soundBank as B, ndspy.soundSequence as Q, ndspy.soundWave as V, ndspy.soundWaveArchive as W
 
-# Platinum song, the number it gets here (songs that nothing plays), HeartGold song used without the ROM
-SONGS = [('SEQ_BA_SECRET2', 1003, 'SEQ_GS_VS_KODAI'),   # Heatran, Regigigas, Darkrai
-         ('SEQ_PL_BA_REGI', 1152, 'SEQ_GS_VS_KODAI')]   # Regirock, Regice, Registeel
-# HeartGold always has WAVE_ARC_BASIC in memory. Every battle song adds its notes and one small set of samples to that,
-# 53 KB for the biggest one. The songs from Platinum are made the same way and stay under the same size
+# ROM, song, the number it gets here (songs that nothing plays), HeartGold song used without the ROM
+SONGS = [('Platinum', 'SEQ_BA_SECRET2', 1003, 'SEQ_GS_VS_KODAI'),   # Heatran, Regigigas, Darkrai, Cresselia
+         ('Platinum', 'SEQ_PL_BA_REGI', 1152, 'SEQ_GS_VS_KODAI'),   # Regirock, Regice, Registeel
+         ('Platinum', 'SEQ_BA_DPOKE1', 1149, 'SEQ_GS_VS_KODAI'),   # Uxie, Mesprit, Azelf
+         ('Platinum', 'SEQ_BA_DPOKE2', 1150, 'SEQ_GS_VS_KODAI'),    # Dialga, Palkia, Giratina
+         ('Platinum', 'SEQ_BA_SECRET1', 1151, 'SEQ_GS_VS_KODAI'),    # Arceus
+         ('Black 2', 'SEQ_BGM_VS_HUE', 1153, 'SEQ_GS_BA_BRAIN')]    # Juice (Hugh's theme)
+# What is free in a battle: 763 KB minus about 700 KB that is always loaded (samples, cries, battle sounds, file tables).
+# 53 KB plays, 92 KB is silent. A song also uses the samples in WAVE_ARC_BASIC, which is always in memory
 LIMIT = 53 * 1024
 SHARED = 'WAVE_ARC_BASIC'
 PLAYER_BGM = 7
-CACHE = 'build/platinum_rom_path.txt'
-CODE = b'CPU'
+ROMS = {'Platinum': ('build/platinum_rom_path.txt', (b'CPU',)), 'Black 2': ('build/bw2_rom_path.txt', (b'IRE', b'IRD'))}
 
 STEP = [7,8,9,10,11,12,13,14,16,17,19,21,23,25,28,31,34,37,41,45,50,55,60,66,73,80,88,97,107,118,130,143,157,173,190,209,230,253,279,307,337,371,408,449,494,544,598,658,724,796,876,963,1060,1166,1282,1411,1552,1707,1878,2066,2272,2499,2749,3024,3327,3660,4026,4428,4871,5358,5894,6484,7132,7845,8630,9493,10442,11487,12635,13899,15289,16818,18500,20350,22385,24623,27086,29794,32767]
 IDX = [-1, -1, -1, -1, 2, 4, 6, 8]
 
-def is_platinum(p):
+def is_rom(p, codes):
     try:
-        with open(p, 'rb') as h: return h.read(16)[12:15] == CODE
+        with open(p, 'rb') as h: return h.read(16)[12:15] in codes
     except OSError: return False
 
-def find_rom():
-    if os.path.exists(CACHE):
-        p = open(CACHE, encoding='utf-8').read().strip()
-        if is_platinum(p): return p
+def find_rom(which):
+    cache, codes = ROMS[which]
+    if os.path.exists(cache):
+        p = open(cache, encoding='utf-8').read().strip()
+        if is_rom(p, codes): return p
     for top in ('/mnt/d/personal', os.path.expanduser('~')):
         for d, sub, files in os.walk(top):
             sub[:] = [s for s in sub if s not in ('.git', 'build', 'base', 'node_modules', '.venv', '$RECYCLE.BIN')]
             for f in files:
-                if f.lower().endswith('.nds') and is_platinum(os.path.join(d, f)):
-                    if os.path.isdir('build'): open(CACHE, 'w', encoding='utf-8').write(os.path.join(d, f))
+                if f.lower().endswith('.nds') and is_rom(os.path.join(d, f), codes):
+                    if os.path.isdir('build'): open(cache, 'w', encoding='utf-8').write(os.path.join(d, f))
                     return os.path.join(d, f)
+
+def open_rom(which):
+    """-> the biggest sound file in that ROM, or None"""
+    p = find_rom(which)
+    if p is None: return None
+    files = [f for f in ndspy.rom.NintendoDSRom.fromFile(p).files if f[:4] == b'SDAT']
+    return A.SDAT(max(files, key=len)) if files else None
 
 # ---- samples
 def adpcm_step(pred, idx, n):
@@ -203,20 +214,20 @@ def put(lst, name, item):
     lst[free[0]] = (name, item); return free[0]
 
 def main(path):
-    d = A.SDAT(open(path, 'rb').read()); rom = find_rom(); src = None
+    d = A.SDAT(open(path, 'rb').read()); sources = {}
     basic = next(i for i, (n, w) in enumerate(d.waveArchives) if n == SHARED)
     shared = {same(w): i for i, w in reversed(list(enumerate(d.waveArchives[basic][1].waves)))}
-    if rom:
-        import ndspy.rom
-        r = ndspy.rom.NintendoDSRom.fromFile(rom); src = A.SDAT(r.getFileByName('data/sound/pl_sound_data.sdat'))
-    for name, slot, spare in SONGS:
-        if src is None:
+    for rom, name, slot, spare in SONGS:
+        if rom not in sources: sources[rom] = open_rom(rom)
+        src = sources[rom]
+        if src is None or all(n != name for n, s in src.sequences):
             s = next(s for n, s in d.sequences if n == spare)
-            d.sequences[slot] = (d.sequences[slot][0], Q.SSEQ(*s.save()))
-            print('platinum_music.py: no Platinum ROM found, song %d is %s for now' % (slot, spare)); continue
+            q = Q.SSEQ(s.save()[0]); q.bankID, q.unk02, q.volume, q.channelPressure, q.polyphonicPressure, q.playerID = s.bankID, s.unk02, s.volume, s.channelPressure, s.polyphonicPressure, s.playerID
+            d.sequences[slot] = (d.sequences[slot][0], q)
+            print('platinum_music.py: %s ROM not found, song %d is %s for now' % (rom, slot, spare)); continue
         seq, raw, bank, inst, waves = take(src, name, shared); tag = name.replace('SEQ_', '')
         bank.instruments = inst; bank.waveArchiveIDs = [0, 0]; room = LIMIT - 200 - len(raw) - len(bank.save()[0])
-        full = sum(len(w.save()) for w, _ in waves); new, cap, ratios = fit(waves, room); arc = W.SWAR(); arc.waves = new
+        new, cap, ratios = fit(waves, room); arc = W.SWAR(); arc.waves = new
         bank.waveArchiveIDs = [basic, put(d.waveArchives, 'WAVE_PL_' + tag, arc)]
         q = Q.SSEQ(raw); q.bankID = put(d.banks, 'BANK_PL_' + tag, bank); q.unk02 = 0
         q.volume = seq.volume; q.channelPressure, q.polyphonicPressure, q.playerID = 30, 64, PLAYER_BGM

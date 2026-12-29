@@ -412,14 +412,14 @@ arm9 0204B94C FC
 
 #ifdef EXPAND_MUSIC_TABLES
 # MainMusicComboTable combo range
-arm9 080517AA 30
-arm9 080517D4 30
+arm9 080517AA 34
+arm9 080517D4 34
 
 # TrainerClassToMusicCombo table range
 arm9 08051886 21
 
 # PokemonBattleMusic table range
-arm9 080518CA 24
+arm9 080518CA 2B
 
 # sTrainerEncounterMusicParam table range
 arm9 080550D4 2C

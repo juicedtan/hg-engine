@@ -155,11 +155,15 @@
 #define SEQ_GS_BA_BRAIN               1147
 #define SEQ_GS_WINBRAIN               1148
 #define SEQ_GS_WIFI_ACCESS            1149
+#define SEQ_PLATINUM_LAKE_TRIO SEQ_GS_WIFI_ACCESS // custom: filled from the Platinum ROM by scripts/platinum_music.py
 #define SEQ_GS_WIFI_PRESENT           1150
+#define SEQ_PLATINUM_DIALGA_PALKIA SEQ_GS_WIFI_PRESENT // custom: filled from the Platinum ROM by scripts/platinum_music.py
 #define SEQ_GS_WIFIUNION              1151
+#define SEQ_PLATINUM_ARCEUS SEQ_GS_WIFIUNION // custom: filled from the Platinum ROM by scripts/platinum_music.py
 #define SEQ_GS_WIFIGAME               1152
 #define SEQ_PLATINUM_REGI            SEQ_GS_WIFIGAME // custom: filled from the Platinum ROM by scripts/platinum_music.py
 #define SEQ_GS_WIFIPARADE             1153
+#define SEQ_BLACK2_HUGH SEQ_GS_WIFIPARADE // custom: filled from the Black 2 ROM by scripts/platinum_music.py
 #define SEQ_GS_WIFITOWER              1154
 #define SEQ_GS_GURUGURU               1155
 #define SEQ_GS_BLD_GTC                1156
@@ -1427,6 +1431,10 @@ enum {
     ANIM_MUSIC_COMBO_PLATINUM_LEGENDARY, // custom, the number of combos is in bytereplacement (080517AA)
     ANIM_MUSIC_COMBO_PLATINUM_NIGHTMARE,
     ANIM_MUSIC_COMBO_PLATINUM_REGI,
+    ANIM_MUSIC_COMBO_PLATINUM_LAKE_TRIO,
+    ANIM_MUSIC_COMBO_PLATINUM_DIALGA_PALKIA,
+    ANIM_MUSIC_COMBO_PLATINUM_ARCEUS,
+    ANIM_MUSIC_COMBO_JUICE,
 };
 
 #endif // POKEHEARTGOLD_CONSTANTS_SNDSEQ_H
