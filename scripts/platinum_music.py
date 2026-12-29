@@ -197,9 +197,10 @@ def fit(waves, room):
     return [shrink(w, r) for (w, up), r in zip(waves, at(cap))], cap, at(cap)
 
 def put(lst, name, item):
-    for i, (n, o) in enumerate(lst):
-        if n == name: lst[i] = (name, item); return i
-    lst.append((name, item)); return len(lst) - 1
+    """into an empty place. New ones at the end would be 778 and up, and hg-engine loads those as cries (CRY_PSEUDOBANK_START)"""
+    free = [i for i in range(600, 778) if lst[i][0] == name] + [i for i in range(600, 778) if lst[i][1] is None]
+    if not free: sys.exit('platinum_music.py: no empty place for %s' % name)
+    lst[free[0]] = (name, item); return free[0]
 
 def main(path):
     d = A.SDAT(open(path, 'rb').read()); rom = find_rom(); src = None
