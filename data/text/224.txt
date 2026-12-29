@@ -5,3 +5,4 @@
 {COLOR 255}Magmortarites{COLOR 0}
 {COLOR 255}Electivirites{COLOR 0}
 {COLOR 255}Haxorites{COLOR 0}
+{COLOR 255}Ash Rocks{COLOR 0}

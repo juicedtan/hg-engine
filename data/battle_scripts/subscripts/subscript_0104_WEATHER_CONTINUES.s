@@ -22,6 +22,7 @@ _loop:
     GetMonBySpeedOrder BSCRIPT_VAR_MSG_BATTLER_TEMP
     EndOfTurnWeatherEffect BATTLER_CATEGORY_MSG_TEMP
     CompareVarToValue OPCODE_EQU, BSCRIPT_VAR_TEMP_DATA, 1, _148
+    CompareVarToValue OPCODE_EQU, BSCRIPT_VAR_TEMP_DATA, 3, _ashBurn
     CompareVarToValue OPCODE_EQU, BSCRIPT_VAR_HP_CALC, 0, _140
     CompareVarToValue OPCODE_GT, BSCRIPT_VAR_HP_CALC, 0, _126
 
@@ -83,6 +84,19 @@ _140:
 
 _148:
     Call BATTLE_SUBSCRIPT_ABILITY_RESTORE_STATUS
+    GoTo _140
+
+_ashBurn: // custom: volcanic ash, BtlCmd_EndOfTurnWeatherEffect has already checked who can be burned
+    PlayBattleAnimation BATTLER_CATEGORY_SIDE_EFFECT_MON, BATTLE_ANIMATION_BURNED
+    Wait
+    UpdateMonData OPCODE_FLAG_ON, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_STATUS, STATUS_BURN
+    // {0} was burned!
+    PrintMessage 85, TAG_NICKNAME, BATTLER_CATEGORY_SIDE_EFFECT_MON
+    Wait
+    SetHealthbarStatus BATTLER_CATEGORY_SIDE_EFFECT_MON, BATTLE_ANIMATION_BURNED
+    WaitButtonABTime 30
+    TryEatBerry BATTLER_CATEGORY_SIDE_EFFECT_MON, HELD_ITEM_USE_REMOVE_CONDITION, _140
+    CallFromVar BSCRIPT_VAR_TEMP_DATA
     GoTo _140
 
 _152:

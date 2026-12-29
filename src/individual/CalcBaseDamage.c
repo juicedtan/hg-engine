@@ -175,6 +175,9 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
     case MOVE_WATER_SPOUT:
         movepower = (150 * AttackingMon.hp) / AttackingMon.maxhp;
         movepower = movepower < 1 ? 1 : movepower;
+        if (moveno == MOVE_ERUPTION && (attackerWeather & FIELD_CONDITION_ASH_ALL)) { // custom: full power in volcanic ash
+            movepower = 150;
+        }
         break;
     case MOVE_REVERSAL:
     case MOVE_FLAIL:
@@ -561,7 +564,7 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
 
     // Field effects (weather conditions, Terrains, Imprison, Ion Deluge, Magic Room, Gravity, etc.):
 
-    if ((attackerWeather & (FIELD_CONDITION_FOG | FIELD_CONDITION_HAIL_ALL | FIELD_CONDITION_SANDSTORM_ALL | FIELD_CONDITION_RAIN_ALL | FIELD_CONDITION_SNOW_ALL))
+    if ((attackerWeather & (FIELD_CONDITION_FOG | FIELD_CONDITION_HAIL_ALL | FIELD_CONDITION_SANDSTORM_ALL | FIELD_CONDITION_RAIN_ALL | FIELD_CONDITION_SNOW_ALL | FIELD_CONDITION_ASH_ALL))
         && (moveno == MOVE_SOLAR_BEAM || moveno == MOVE_SOLAR_BLADE)) {
         basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__0_5);
     }

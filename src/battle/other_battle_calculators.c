@@ -908,6 +908,15 @@ BOOL LONG_CALL CalcAccuracy(void *bw, struct BattleStruct *sp, int attacker, int
         accuracy = accuracy * 6 / 10;
     }
 
+    // custom: volcanic ash, 0.8x accuracy unless the user is Fire, Ground or Rock. magma storm always has 100
+    if (weather & FIELD_CONDITION_ASH_ALL) {
+        if (move_no == MOVE_MAGMA_STORM) {
+            accuracy = 100;
+        } else if (!HasType(sp, attacker, TYPE_FIRE) && !HasType(sp, attacker, TYPE_GROUND) && !HasType(sp, attacker, TYPE_ROCK)) {
+            accuracy = accuracy * 8 / 10;
+        }
+    }
+
     // 6. Chain the accuracy and evasion modifiers
 
     // 6.1 Gravity
@@ -3362,8 +3371,8 @@ int LONG_CALL GetDynamicMoveType(struct BattleSystem *bsys, struct BattleStruct 
             if (weather & FIELD_CONDITION_FOG) {
                 type = TYPE_NORMAL;
             }
-            if (weather & FIELD_CONDITION_SHADOWY_AURA_ALL) {
-                type = TYPE_TYPELESS;
+            if (weather & FIELD_CONDITION_ASH_ALL) { // custom: volcanic ash
+                type = TYPE_FIRE;
             }
         }
         break;

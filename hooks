@@ -529,6 +529,8 @@ arm9 GF_AssertFail 0202551C 0
 arm9 form_evo_hook_1 02077224 1
 # actually setting the new mon form
 arm9 form_evo_hook_2 0207641C 0
+# asks before evolutions that depend on the time of day
+arm9 evo_prompt_hook 02075E14 1
 
 #ifdef IMPLEMENT_REUSABLE_REPELS
 0002 PlayerStepEvent_RepelCounterDecrement 0224BAE4 2

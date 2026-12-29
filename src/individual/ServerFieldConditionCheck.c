@@ -204,6 +204,16 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                 }
             }
 
+            if (sp->field_condition & FIELD_CONDITION_ASH_TEMP) { // custom: volcanic ash
+                if (--sp->fcc.weather_count == 0) {
+                    LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_ASH_END);
+                    sp->next_server_seq_no = sp->server_seq_no;
+                    sp->server_seq_no = 22;
+                    sp->temp_work = BATTLE_ANIMATION_WEATHER_ASH;
+                    ret = 1;
+                }
+            }
+
             sp->fcc_seq_no++;
             break;
         }
@@ -259,6 +269,17 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                 sp->server_seq_no = 22;
                 // Reuse same animation for now
                 sp->temp_work = 54;
+                ret = 1;
+            }
+
+            if (sp->field_condition & FIELD_CONDITION_ASH_ALL) { // custom: volcanic ash
+                sp->mp.id = BATTLE_MSG_ASH_FALLS; // Volcanic ash is falling.
+                sp->mp.tag = TAG_NONE;
+                LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_WEATHER_CONTINUES);
+                sp->next_server_seq_no = sp->server_seq_no;
+                sp->server_seq_no = 22;
+                // the screen shakes about 1 turn in 3
+                sp->temp_work = (BattleRand(bw) % 3 == 0) ? BATTLE_ANIMATION_WEATHER_ASH_SHAKE : BATTLE_ANIMATION_WEATHER_ASH;
                 ret = 1;
             }
 

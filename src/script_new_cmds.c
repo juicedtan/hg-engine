@@ -7,6 +7,7 @@
 #include "../include/roamer.h"
 #include "../include/save.h"
 #include "../include/script.h"
+#include "../include/trainer_data.h"
 #include "../include/types.h"
 
 #define SCRIPT_NEW_CMD_REPEL_USE 0
@@ -24,6 +25,9 @@
 #define SCRIPT_NEW_CMD_UNOWN_TRACKER    9 // buffers the missing Unown letters (src/unown_tracker.c), var = which tip to give, 0 for no Unown yet
 #define SCRIPT_NEW_CMD_UNOWN_FUSION     10 // var = 0 if all 28 letters are in the party or PC, 1 if some are not, 2 if the party is full
 #define SCRIPT_NEW_CMD_UNOWN_FUSE       11 // takes away every Unown
+
+#define SCRIPT_NEW_CMD_BOSS_LEVEL      12 // test mode only: var = trainer number, becomes the highest level on that team
+#define SCRIPT_NEW_CMD_SET_LEVELS      13 // test mode only: the whole party goes to level var
 
 #define SCRIPT_NEW_CMD_MAX 256
 
@@ -83,6 +87,54 @@ static struct PartyPokemon *Training_GetMon(SCRIPTCONTEXT *ctx)
     }
     return mon;
 }
+
+#if __has_include("../include/testmode_on.h")
+int LONG_CALL PokeParty_GetPokeCount(struct Party *party);
+
+static u32 BossTest_GetLevel(u32 trainer)
+{
+    u8 data[64], *party;
+    u32 size = 8, highest = 0; // ivs, ability slot, level, species, ball seal
+
+    ReadWholeNarcMemberByIdPair(data, ARC_TRAINER_DATA, trainer);
+    if (data[0] & TRAINER_DATA_TYPE_ITEMS) size += 2;
+    if (data[0] & TRAINER_DATA_TYPE_MOVES) size += 8;
+    if (data[0] & TRAINER_DATA_TYPE_ABILITY) size += 2;
+    if (data[0] & TRAINER_DATA_TYPE_BALL) size += 2;
+    if (data[0] & TRAINER_DATA_TYPE_IV_EV_SET) size += 12;
+    if (data[0] & TRAINER_DATA_TYPE_NATURE_SET) size += 1;
+    if (data[0] & TRAINER_DATA_TYPE_SHINY_LOCK) size += 1;
+
+    party = AllocAndReadWholeNarcMemberByIdPair(ARC_TRAINER_PARTY_DATA, trainer, 11);
+    for (int i = 0; i < (data[3] & 0x7F); i++) {
+        u32 level = party[i * size + 2];
+        if (level > highest) {
+            highest = level;
+        }
+    }
+    sys_FreeMemoryEz(party);
+    return highest;
+}
+
+static void BossTest_SetLevels(void *savedata, u32 level)
+{
+    struct Party *party = SaveData_GetPlayerPartyPtr(savedata);
+
+    if (level < 1 || level > 100) {
+        return;
+    }
+    for (int i = PokeParty_GetPokeCount(party) - 1; i >= 0; i--) {
+        struct PartyPokemon *mon = Party_GetMonByIndex(party, i);
+        if (GetMonData(mon, MON_DATA_IS_EGG, NULL)) {
+            continue;
+        }
+        u32 exp = GetExpByGrowthRateAndLevel(PokePersonalParaGet(GetMonData(mon, MON_DATA_SPECIES, NULL), PERSONAL_EXP_GROUP), level);
+        SetMonData(mon, MON_DATA_EXPERIENCE, &exp);
+        SetMonData(mon, MON_DATA_LEVEL, &level);
+        RecalcPartyPokemonStats(mon);
+    }
+}
+#endif
 
 BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
 {
@@ -145,6 +197,16 @@ BOOL Script_RunNewCmd(SCRIPTCONTEXT *ctx)
     case SCRIPT_NEW_CMD_UNOWN_FUSE:
         UnownFusion_Fuse(ctx->fsys);
         break;
+
+#if __has_include("../include/testmode_on.h")
+    case SCRIPT_NEW_CMD_BOSS_LEVEL:
+        SetScriptVar(arg0, BossTest_GetLevel(GetScriptVar(arg0)));
+        break;
+
+    case SCRIPT_NEW_CMD_SET_LEVELS:
+        BossTest_SetLevels(ctx->fsys->savedata, GetScriptVar(arg0));
+        break;
+#endif
 
     default:
         break;

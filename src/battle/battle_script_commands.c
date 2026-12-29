@@ -3495,15 +3495,38 @@ BOOL BtlCmd_CalcWeatherBallParams(void *bw, struct BattleStruct *sp)
         if (weather & FIELD_CONDITION_HAIL_ALL) {
             sp->move_type = TYPE_ICE;
         }
-        // In Pokémon XD: Gale of Darkness, when used during a shadowy aura, Weather Ball's power doubles to 100, and the move becomes a typeless physical move
-        if (weather & FIELD_CONDITION_SHADOWY_AURA_ALL) {
-            sp->move_type = TYPE_TYPELESS;
+        if (weather & FIELD_CONDITION_ASH_ALL) { // custom: volcanic ash
+            sp->move_type = TYPE_FIRE;
         }
     } else {
         sp->damage_power = sp->moveTbl[sp->current_move_index].power;
     }
 
     return FALSE;
+}
+
+// custom: volcanic ash has a 30% chance to burn. Overcoat and Safety Goggles block it, and so does everything that blocks other burns
+static BOOL TryVolcanicAshBurn(struct BattleSystem *bsys, struct BattleStruct *ctx, int battlerId, int ability, int hold_effect)
+{
+    if (ctx->battlemon[battlerId].hp == 0
+        || ctx->battlemon[battlerId].condition != 0
+        || (ctx->battlemon[battlerId].effect_of_moves & 0x40080) // underground or underwater
+        || HasType(ctx, battlerId, TYPE_FIRE) || HasType(ctx, battlerId, TYPE_GROUND) || HasType(ctx, battlerId, TYPE_ROCK)
+        || hold_effect == HOLD_EFFECT_SPORE_POWDER_IMMUNITY
+        || (ctx->side_condition[IsClientEnemy(bsys, battlerId)] & SIDE_STATUS_SAFEGUARD)
+        || (ctx->terrainOverlay.numberOfTurnsLeft > 0 && ctx->terrainOverlay.type == MISTY_TERRAIN && IsClientGrounded(ctx, battlerId))) {
+        return FALSE;
+    }
+    switch (ability) {
+    case ABILITY_OVERCOAT:
+    case ABILITY_WATER_VEIL:
+    case ABILITY_WATER_BUBBLE:
+    case ABILITY_COMATOSE:
+    case ABILITY_THERMAL_EXCHANGE:
+    case ABILITY_PURIFYING_SALT:
+        return FALSE;
+    }
+    return BattleRand(bsys) % 100 < 30;
 }
 
 BOOL BtlCmd_EndOfTurnWeatherEffect(struct BattleSystem *bsys, struct BattleStruct *ctx)
@@ -3564,6 +3587,11 @@ BOOL BtlCmd_EndOfTurnWeatherEffect(struct BattleSystem *bsys, struct BattleStruc
                 }
             }
         }
+    }
+
+    if ((weather & FIELD_CONDITION_ASH_ALL) && TryVolcanicAshBurn(bsys, ctx, battlerId, ability, hold_effect)) {
+        ctx->temp_work = 3; // tells the script to burn state_client
+        ctx->state_client = battlerId;
     }
 
     if (weather & FIELD_CONDITION_RAIN_ALL) {

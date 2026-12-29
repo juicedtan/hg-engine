@@ -388,6 +388,13 @@ int UNUSED SwitchInAbilityCheck(void *bw, struct BattleStruct *sp)
                                 ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
                             }
                             break;
+                        case ABILITY_ASH_CLOUD: // custom: volcanic ash
+                            sp->battlemon[client_no].ability_activated_flag = 1;
+                            if ((sp->field_condition & FIELD_CONDITION_ASH_ALL) == 0) {
+                                scriptnum = BATTLE_SUBSCRIPT_ASH_CLOUD;
+                                ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
+                            }
+                            break;
                         case ABILITY_DESOLATE_LAND:
                             sp->battlemon[client_no].ability_activated_flag = 1;
                             if ((sp->field_condition & FIELD_CONDITION_EXTREMELY_HARSH_SUNLIGHT) == 0) {

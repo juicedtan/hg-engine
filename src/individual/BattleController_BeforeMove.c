@@ -4455,7 +4455,8 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
             || (ctx->field_condition & FIELD_CONDITION_SUN_PERMANENT)
             || (ctx->field_condition & FIELD_CONDITION_SANDSTORM_PERMANENT)
             || (ctx->field_condition & FIELD_CONDITION_HAIL_PERMANENT)
-            || (ctx->field_condition & FIELD_CONDITION_SNOW_PERMANENT)) {
+            || (ctx->field_condition & FIELD_CONDITION_SNOW_PERMANENT)
+            || (ctx->field_condition & FIELD_CONDITION_ASH_PERMANENT)) {
             butItFailedFlag = TRUE;
         }
         if ((ctx->field_condition & FIELD_CONDITION_EXTREMELY_HARSH_SUNLIGHT) || (ctx->field_condition & FIELD_CONDITION_HEAVY_RAIN) || (ctx->field_condition & FIELD_CONDITION_STRONG_WINDS)) {
@@ -4474,7 +4475,8 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
             || (ctx->field_condition & FIELD_CONDITION_SUN_ALL)
             || (ctx->field_condition & FIELD_CONDITION_SANDSTORM_PERMANENT)
             || (ctx->field_condition & FIELD_CONDITION_HAIL_PERMANENT)
-            || (ctx->field_condition & FIELD_CONDITION_SNOW_PERMANENT)) {
+            || (ctx->field_condition & FIELD_CONDITION_SNOW_PERMANENT)
+            || (ctx->field_condition & FIELD_CONDITION_ASH_PERMANENT)) {
             butItFailedFlag = TRUE;
         }
         if ((ctx->field_condition & FIELD_CONDITION_EXTREMELY_HARSH_SUNLIGHT) || (ctx->field_condition & FIELD_CONDITION_HEAVY_RAIN) || (ctx->field_condition & FIELD_CONDITION_STRONG_WINDS)) {
@@ -4493,7 +4495,8 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
             || (ctx->field_condition & FIELD_CONDITION_SUN_PERMANENT)
             || (ctx->field_condition & FIELD_CONDITION_SANDSTORM_ALL)
             || (ctx->field_condition & FIELD_CONDITION_HAIL_PERMANENT)
-            || (ctx->field_condition & FIELD_CONDITION_SNOW_PERMANENT)) {
+            || (ctx->field_condition & FIELD_CONDITION_SNOW_PERMANENT)
+            || (ctx->field_condition & FIELD_CONDITION_ASH_PERMANENT)) {
             butItFailedFlag = TRUE;
         }
         if ((ctx->field_condition & FIELD_CONDITION_EXTREMELY_HARSH_SUNLIGHT) || (ctx->field_condition & FIELD_CONDITION_HEAVY_RAIN) || (ctx->field_condition & FIELD_CONDITION_STRONG_WINDS)) {
@@ -4512,7 +4515,8 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
             || (ctx->field_condition & FIELD_CONDITION_SUN_PERMANENT)
             || (ctx->field_condition & FIELD_CONDITION_SANDSTORM_PERMANENT)
             || (ctx->field_condition & FIELD_CONDITION_HAIL_ALL)
-            || (ctx->field_condition & FIELD_CONDITION_SNOW_PERMANENT)) {
+            || (ctx->field_condition & FIELD_CONDITION_SNOW_PERMANENT)
+            || (ctx->field_condition & FIELD_CONDITION_ASH_PERMANENT)) {
             butItFailedFlag = TRUE;
         }
         if ((ctx->field_condition & FIELD_CONDITION_EXTREMELY_HARSH_SUNLIGHT) || (ctx->field_condition & FIELD_CONDITION_HEAVY_RAIN) || (ctx->field_condition & FIELD_CONDITION_STRONG_WINDS)) {
@@ -4536,7 +4540,27 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
 #else
             || (ctx->field_condition & FIELD_CONDITION_HAIL_ALL)
 #endif
-        ) {
+            || (ctx->field_condition & FIELD_CONDITION_ASH_PERMANENT)) {
+            butItFailedFlag = TRUE;
+        }
+        if ((ctx->field_condition & FIELD_CONDITION_EXTREMELY_HARSH_SUNLIGHT) || (ctx->field_condition & FIELD_CONDITION_HEAVY_RAIN) || (ctx->field_condition & FIELD_CONDITION_STRONG_WINDS)) {
+            BattleController_ResetGeneralMoveFailureFlags(ctx, ctx->attack_client, FALSE);
+            LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_USE_WEATHER_MOVE_FAIL);
+            ctx->next_server_seq_no = CONTROLLER_COMMAND_25;
+            ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+            ctx->waza_status_flag |= MOVE_STATUS_NO_MORE_WORK;
+            ctx->wb_seq_no = BEFORE_MOVE_START;
+            return TRUE;
+        }
+        break;
+    }
+    case MOVE_ASHFALL: { // custom: volcanic ash
+        if ((ctx->field_condition & FIELD_CONDITION_RAIN_PERMANENT)
+            || (ctx->field_condition & FIELD_CONDITION_SUN_PERMANENT)
+            || (ctx->field_condition & FIELD_CONDITION_SANDSTORM_PERMANENT)
+            || (ctx->field_condition & FIELD_CONDITION_HAIL_PERMANENT)
+            || (ctx->field_condition & FIELD_CONDITION_SNOW_PERMANENT)
+            || (ctx->field_condition & FIELD_CONDITION_ASH_ALL)) {
             butItFailedFlag = TRUE;
         }
         if ((ctx->field_condition & FIELD_CONDITION_EXTREMELY_HARSH_SUNLIGHT) || (ctx->field_condition & FIELD_CONDITION_HEAVY_RAIN) || (ctx->field_condition & FIELD_CONDITION_STRONG_WINDS)) {

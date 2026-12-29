@@ -1771,6 +1771,9 @@ _pocket_center_menu:
     menu_item_add 126, 255, 3
     menu_item_add 127, 255, 4
     menu_item_add 129, 255, 6
+#if __has_include("testmode_on.h") // scripts/testmode.py makes this file
+    menu_item_add 188, 255, 7
+#endif
     menu_item_add 128, 255, 5
     menu_exec
     switch VAR_SPECIAL_RESULT
@@ -1780,6 +1783,9 @@ _pocket_center_menu:
     case 3, _pocket_center_move
     case 4, _pocket_center_move_items
     case 6, _training_menu // for now, until it has its own phone contact
+#if __has_include("testmode_on.h") // scripts/testmode.py makes this file
+    case 7, _boss_test
+#endif
     closemsg
     play_se SEQ_SE_DP_PC_LOGOFF
     touchscreen_menu_show
@@ -1825,6 +1831,83 @@ _pocket_center_back:
     fade_screen 6, 1, 1, RGB_BLACK
     wait_fade
     goto _pocket_center_menu
+
+// custom: test mode only, battle any boss from anywhere. the menu numbers are the trainer numbers
+#if __has_include("testmode_on.h") // scripts/testmode.py makes this file
+_boss_test:
+    npc_msg 189
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
+    menu_item_add 190, 255, 0
+    menu_item_add 191, 255, 1
+    menu_item_add 192, 255, 2
+    menu_item_add 137, 255, 3
+    menu_exec
+    switch VAR_SPECIAL_RESULT
+    case 0, _boss_test_0
+    case 1, _boss_test_1
+    case 2, _boss_test_2
+    goto _pocket_center_menu
+_boss_test_0:
+    npc_msg 189
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_x8006
+    menu_item_add 195, 255, 20
+    menu_item_add 196, 255, 21
+    menu_item_add 197, 255, 30
+    menu_item_add 198, 255, 31
+    menu_item_add 199, 255, 34
+    menu_item_add 200, 255, 33
+    menu_item_add 201, 255, 32
+    menu_item_add 202, 255, 35
+    menu_exec
+    goto _boss_test_picked
+_boss_test_1:
+    npc_msg 189
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_x8006
+    menu_item_add 203, 255, 253
+    menu_item_add 204, 255, 254
+    menu_item_add 205, 255, 255
+    menu_item_add 206, 255, 256
+    menu_item_add 207, 255, 257
+    menu_item_add 208, 255, 258
+    menu_item_add 209, 255, 259
+    menu_item_add 210, 255, 261
+    menu_exec
+    goto _boss_test_picked
+_boss_test_2:
+    npc_msg 189
+    menu_init 1, 1, 0, 1, VAR_SPECIAL_x8006
+    menu_item_add 211, 255, 245
+    menu_item_add 212, 255, 247
+    menu_item_add 213, 255, 418
+    menu_item_add 214, 255, 246
+    menu_item_add 215, 255, 244
+    menu_item_add 216, 255, 260
+    menu_exec
+    goto _boss_test_picked
+_boss_test_picked:
+    compare VAR_SPECIAL_x8006, 1000
+    goto_if_ge _boss_test // B button
+    copyvar VAR_SPECIAL_x8007, VAR_SPECIAL_x8006
+    RunNewCommand 12, VAR_SPECIAL_x8007
+    buffer_int 0, VAR_SPECIAL_x8007
+    npc_msg 193
+    getmenuchoice VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _boss_test_battle
+    RunNewCommand 13, VAR_SPECIAL_x8007
+_boss_test_battle:
+    heal_party
+    closemsg
+    touchscreen_menu_show
+    trainer_battle VAR_SPECIAL_x8006, 0, 1, 0
+    heal_party
+    touchscreen_menu_hide
+    npc_msg 194
+    getmenuchoice VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _boss_test_battle
+    goto _boss_test
+#endif
 
 // custom: level cap switch, EV and Exp battles, EV reset, EV and IV check
 scr_seq_0003_075_training:

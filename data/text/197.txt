@@ -1835,3 +1835,17 @@ The opposing {STRVAR_1 1, 0, 0}\nstood its ground!
 {STRVAR_1 1, 0, 0}’s {STRVAR_1 5, 1, 0}\nprevents frostbite!
 The wild {STRVAR_1 1, 0, 0}’s\n{STRVAR_1 5, 1, 0} prevents frostbite!
 The opposing {STRVAR_1 1, 0, 0}’s\n{STRVAR_1 5, 1, 0} prevents frostbite!
+Volcanic ash began to fall!
+The volcanic ash settled.
+Volcanic ash is falling.
+{ALN_CENTER}Yes, let it evolve!
+{ALN_CENTER}No, not right now!
+It’s daytime, so it will become\nEspeon. Is that OK?
+It’s nighttime, so it will become\nUmbreon. Is that OK?
+It knows a Fairy move, so it will\nbecome Sylveon. Is that OK?
+It’s daytime, so it will become\na regular Typhlosion. Is that OK?
+It’s nighttime, so it will become\na Hisuian Typhlosion. Is that OK?
+It’s daytime, so it will become\na Midday Lycanroc. Is that OK?
+It’s nighttime, so it will become\na Midnight Lycanroc. Is that OK?
+It’s daytime, so it will become\nSolgaleo. Is that OK?
+It’s nighttime, so it will become\nLunala. Is that OK?

@@ -1638,6 +1638,7 @@ int LONG_CALL Activate_Moxie_BeastBoost_Others(void *bsys, struct BattleStruct *
         case MOVE_SANDSTORM:
         case MOVE_HAIL:
         case MOVE_SNOWSCAPE:
+        case MOVE_ASHFALL:
             if (ctx->fcc.weather_count == 5) {
                 ctx->fcc.weather_count = 8;
             }

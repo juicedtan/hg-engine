@@ -2200,8 +2200,8 @@ const EvolutionTable __data[MAX_SPECIES_INCLUDING_FORMS + 1] =
 
     [SPECIES_QUILAVA] = {
         .entries = {
-            { EVO_LEVEL, 36, MON_WITH_FORM(SPECIES_TYPHLOSION, 1) },
-            { EVO_NONE, 0, SPECIES_NONE },
+            { EVO_LEVEL_DAY, 36, SPECIES_TYPHLOSION },
+            { EVO_LEVEL_NIGHT, 36, MON_WITH_FORM(SPECIES_TYPHLOSION, 1) },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },
             { EVO_NONE, 0, SPECIES_NONE },

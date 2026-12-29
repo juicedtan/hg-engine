@@ -7693,7 +7693,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_LAST_HEARTS,
             .contestType = CONTEST_BEAUTY,
         },
-        .description = "The user attacks in\\nan explosive fury.\\nThe lower the user’s\\nHP, the less powerful\\nthis attack becomes.",
+        .description = "An explosive attack.\\nThe lower the user’s\\nHP, the weaker it is,\\nunless volcanic ash\\nis falling.",
     },
 
     [MOVE_SKILL_SWAP] = {
@@ -12526,7 +12526,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = APPEAL_SUCCESSIVE,
             .contestType = CONTEST_TOUGH,
         },
-        .description = "The foe becomes\\ntrapped within a\\nmaelstrom of fire\\nthat rages for two\\nto five turns.",
+        .description = "Traps the target in\\na storm of fire for\\nfour or five turns.\\nSure aim in volcanic\\nash.",
     },
 
     [MOVE_DARK_VOID] = {
@@ -25154,6 +25154,32 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .contestType = CONTEST_COOL,
         },
         .description = "Speaks the very first\\nword. No type resists\\nit or is weak to it.",
+    },
+    [MOVE_ASHFALL] = {
+        .names = {
+            .name = "Ashfall",
+            .capsName = "ASHFALL",
+            .fullName = "Ashfall",
+        },
+        .data = {
+            .effect = MOVE_EFFECT_WEATHER_ASH,
+            .split = SPLIT_STATUS,
+            .power = 0,
+            .type = TYPE_FIRE,
+            .accuracy = 0,
+            .pp = ((CHAMPIONS_PP_CHANGES) ? (5) : (10)),
+            .effectChance = 0,
+        },
+        .battle = {
+            .target = RANGE_FIELD,
+            .priority = 0,
+            .flags = 0x00,
+        },
+        .contest = {
+            .appeal = 0,
+            .contestType = CONTEST_COOL,
+        },
+        .description = "Ash falls for 5 turns.\\nIt may burn and lowers\\naccuracy. Fire, Rock\\nand Ground types are\\nimmune.",
     },
     [NUM_OF_MOVES] = {
         .names = {

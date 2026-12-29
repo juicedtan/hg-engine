@@ -43,7 +43,7 @@ const AbilityFlags UNUSED sAbilityFlags[] = {
     [ABILITY_HUGE_POWER] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_POISON_POINT] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_INNER_FOCUS] = { .ignoredByMoldBreaker = TRUE, .disabledByNeutralizingGas = TRUE },
-    [ABILITY_MAGMA_ARMOR] = { .ignoredByMoldBreaker = TRUE, .disabledByNeutralizingGas = TRUE },
+    [ABILITY_ASH_CLOUD] = { .ignoredByMoldBreaker = TRUE, .disabledByNeutralizingGas = TRUE },
     [ABILITY_WATER_VEIL] = { .ignoredByMoldBreaker = TRUE, .disabledByNeutralizingGas = TRUE },
     [ABILITY_MAGNET_PULL] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_SOUNDPROOF] = { .ignoredByMoldBreaker = TRUE, .disabledByNeutralizingGas = TRUE },

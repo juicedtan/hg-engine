@@ -221,5 +221,8 @@
 
 #define BATTLE_MSG_LUNAR_DANCE  (1787)
 #define BATTLE_MSG_HEALING_WISH (1790)
+#define BATTLE_MSG_ASH_STARTED  (1837) // custom: volcanic ash
+#define BATTLE_MSG_ASH_STOPPED  (1838)
+#define BATTLE_MSG_ASH_FALLS    (1839)
 
 #endif

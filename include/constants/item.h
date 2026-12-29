@@ -2700,8 +2700,9 @@
 #define ITEM_MAGMORTARITE (MAX_BASE_ITEM_NUM + 5)
 #define ITEM_ELECTIVIRITE (MAX_BASE_ITEM_NUM + 6)
 #define ITEM_HAXORITE (MAX_BASE_ITEM_NUM + 7)
+#define ITEM_ASH_ROCK (MAX_BASE_ITEM_NUM + 8)
 
-#define MAX_TOTAL_ITEM_NUM ITEM_HAXORITE
+#define MAX_TOTAL_ITEM_NUM ITEM_ASH_ROCK
 
 #define NUM_MEGA_STONES   (48) // includes the pixie plate, doesn't include plza megas due to overflowing bag
 #define NUM_HMS           (ITEM_HM08 - ITEM_HM01 + 1) // intentionally do not include HM07_ORAS (Dive)

@@ -554,6 +554,8 @@
 #define BATTLE_SUBSCRIPT_WISH_MAKER                             (544)
 #define BATTLE_SUBSCRIPT_CELEBRATE                              (545)
 #define BATTLE_SUBSCRIPT_TECTONIC_TITAN_STAYS                   (546)
+#define BATTLE_SUBSCRIPT_ASH_CLOUD                              (547) // custom: volcanic ash
+#define BATTLE_SUBSCRIPT_ASH_END                                (548)
 
 #define MAX_BASE_SUBSCRIPT_NUM 538
 
@@ -837,6 +839,8 @@
 #define BATTLE_ANIMATION_WEATHER_SNOW       54
 #define BATTLE_ANIMATION_EAT_BERRY          55
 #define BATTLE_ANIMATION_TOXIC_SPIKES       56
+#define BATTLE_ANIMATION_WEATHER_ASH        57 // custom: volcanic ash
+#define BATTLE_ANIMATION_WEATHER_ASH_SHAKE  58 // the same, and the screen shakes
 
 #define MOVE_SIDE_EFFECT_BREAK_SCREENS           0x800000
 #define MOVE_SIDE_EFFECT_CHECK_SUBSTITUTE        0x1000000

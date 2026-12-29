@@ -227,5 +227,6 @@
 #define HOLD_EFFECT_HEARTHFLAME_MASK                   219
 #define HOLD_EFFECT_POWERING_UP_MOVE_ONCE              220
 #define HOLD_EFFECT_FRZ_USER                           221 // Frosted Orb
+#define HOLD_EFFECT_EXTEND_ASH                         222 // Ash Rock
 
 #endif

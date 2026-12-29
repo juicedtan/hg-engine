@@ -579,6 +579,27 @@ bx r0
 .pool
 
 
+// 02075E14, custom: the evolution scene's step function. EvolutionPrompt_Run can ask a question first
+.global evo_prompt_hook
+evo_prompt_hook:
+push {r4, lr}
+sub sp, #0x90
+mov r4, r0
+bl EvolutionPrompt_Run
+cmp r0, #0
+bne evo_prompt_skip
+mov r0, r4
+add r0, #0x70
+ldr r1, =0x02075E1C | 1
+bx r1
+
+evo_prompt_skip:
+add sp, #0x90
+pop {r4, pc}
+
+.pool
+
+
 .global BagApp_GetRepelStepCountAddr
 BagApp_GetRepelStepCountAddr:
     push {r4, lr}
