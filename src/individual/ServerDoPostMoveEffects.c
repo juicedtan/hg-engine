@@ -746,6 +746,35 @@ void __attribute__((section(".init"))) ServerDoPostMoveEffectsInternal(void *bsy
             }
         }
 
+        // custom: Instruct gives its target the same kind of extra action as Dancer
+        BOOL instructed = FALSE;
+        if (!ctx->dancerContext.isActive && ctx->current_move_index == MOVE_INSTRUCT && ctx->oneTurnFlag[ctx->attack_client].instructFlag) {
+            int target = ctx->defence_client;
+            int move = ctx->waza_no_old[target];
+            int slot = BattleMon_GetMoveIndex(&ctx->battlemon[target], move);
+            ctx->oneTurnFlag[ctx->attack_client].instructFlag = FALSE;
+            if (!((ctx->waza_status_flag | ctx->moveStatusFlagForSpreadMoves[target]) & WAZA_STATUS_FLAG_NO_OUT) && slot < 4 && ctx->battlemon[target].pp[slot]) {
+                int foe = BATTLER_OPPONENT(target);
+                if (ctx->battlemon[foe].hp == 0 && (BattleTypeGet(bsys) & BATTLE_TYPE_DOUBLES)) {
+                    foe = BATTLER_ALLY(foe);
+                }
+                // the same target as before, if it is still standing
+                if (ctx->playerActions[target][3] == SELECT_FIGHT_COMMAND && ctx->playerActions[target][1] < CLIENT_MAX
+                    && (int)ctx->playerActions[target][1] != target && ctx->battlemon[ctx->playerActions[target][1]].hp) {
+                    foe = ctx->playerActions[target][1];
+                }
+                instructed = TRUE;
+                ctx->battlemon[target].pp[slot]--;
+                ctx->oneTurnFlag[target].pp_dec_flag = TRUE;
+                ctx->dancerContext.isActive = TRUE;
+                ctx->dancerContext.originalAttacker = ctx->attack_client;
+                ctx->dancerContext.originalDefender = ctx->defence_client;
+                ctx->dancerContext.extraActions[0].moveNumberOrAction = move;
+                ctx->dancerContext.extraActions[0].attacker = target;
+                ctx->dancerContext.extraActions[0].defender = ctx->moveTbl[move].target == RANGE_USER ? target : foe;
+            }
+        }
+
         if (ctx->dancerContext.isActive) {
             for (int i = 0; i < CLIENT_MAX; i++) {
                 if (ctx->dancerContext.extraActions[i].moveNumberOrAction != 0) {
@@ -767,7 +796,7 @@ void __attribute__((section(".init"))) ServerDoPostMoveEffectsInternal(void *bsy
 
                         CopyBattleMonToPartyMon(bsys, ctx, ctx->attack_client);
 
-                        LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_HANDLE_DANCER);
+                        LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, instructed ? BATTLE_SUBSCRIPT_INSTRUCTED : BATTLE_SUBSCRIPT_HANDLE_DANCER);
                         ctx->next_server_seq_no = CONTROLLER_COMMAND_23;
                         ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
                         ctx->swoam_seq_no = 0;
@@ -2414,8 +2443,22 @@ int LONG_CALL MovePerformance_Step_10(void *bsys, struct BattleStruct *ctx, int 
             ctx->movePerformanceSubstep++;
             FALLTHROUGH;
         case MOVE_PERFORMANCE_SUB_STEP_10_4_BEAK_BLAST_BURN:
-            // TODO
             ctx->movePerformanceSubstep++;
+            if (ctx->oneTurnFlag[ctx->defence_client].pendingBeakBlastFlag
+                && ctx->battlemon[ctx->attack_client].hp
+                && ctx->battlemon[ctx->attack_client].condition == 0
+                && !HasType(ctx, ctx->attack_client, TYPE_FIRE)
+                && !CheckSubstitute(ctx, ctx->defence_client)
+                && (ctx->oneSelfFlag[ctx->defence_client].physical_damage || ctx->oneSelfFlag[ctx->defence_client].special_damage)
+                && !CanBattlerAvoidContactEffects(GetBattlerAbility(ctx, ctx->attack_client), HeldItemHoldEffectGet(ctx, ctx->attack_client), ctx->current_move_index, ctx->moveTbl[ctx->current_move_index].flag)) {
+                ctx->addeffect_type = SIDE_EFFECT_TYPE_MOVE_EFFECT;
+                ctx->state_client = ctx->attack_client;
+                ctx->battlerIdTemp = ctx->defence_client;
+                LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_BURN);
+                ctx->next_server_seq_no = ctx->server_seq_no;
+                ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+                return TRUE;
+            }
             FALLTHROUGH;
         case MOVE_PERFORMANCE_SUB_STEP_10_5_POISON_TOUCH: {
 #ifdef DEBUG_MOVE_PERFORMANCE_LOGIC

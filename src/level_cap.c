@@ -15,7 +15,7 @@
 #define LEVEL_CAP_LEAGUE 55 // Lance
 #define LEVEL_CAP_RED    97
 
-static const u8 sJohtoCaps[8] = { 14, 18, 21, 27, 35, 36, 40, 43 }; // Falkner, Bugsy, Whitney, Morty, Chuck, Jasmine, Pryce, Clair
+static const u8 sJohtoCaps[8] = { 14, 18, 21, 27, 36, 38, 41, 45 }; // Falkner, Bugsy, Whitney, Morty, Chuck, Jasmine, Pryce, Clair
 static const u8 sKantoCaps[8] = { 58, 59, 60, 61, 62, 62, 63, 63 }; // Brock, Misty, Lt. Surge, Erika, Blaine, Janine, Blue, Sabrina
 
 u32 LONG_CALL GetNextBossLevel(void)

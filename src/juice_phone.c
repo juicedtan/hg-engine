@@ -139,16 +139,55 @@ BOOL Task_StartMenu_OpenPokegear(TaskManager *taskManager)
 // custom: when he is called he drops in next to the player, and leaves again when the menu is closed
 #define JUICE_OVERWORLD_TAG 7000 // data/graphics/overworlds/custom/0000.png
 #define JUICE_OBJECT_ID     250  // map objects use low numbers, the player is 255 and the follower 253
+#define LARVITAR_OBJECT_ID  249  // he never goes anywhere without his Larvitar
 
 u32 LONG_CALL PlayerAvatar_GetFacingDirection(FIELD_PLAYER_AVATAR *avatar);
 u32 LONG_CALL MapObject_CheckCollisionInDirection(LocalMapObject *object, u32 direction); // 1 = out of its range, 2 = wall or height, 4 = somebody there
 void LONG_CALL MapObject_Remove(LocalMapObject *object);
 BOOL LONG_CALL MetatileBehavior_IsSurfableWater(u8 tile);
 
-// where he stands: in front of the player if that is free, otherwise the first free side. returns 0 for nowhere, or the direction (0-3: up, down, left, right) + 1
-u32 Juice_Appear(FieldSystem *fieldSystem)
+static const s8 sStep[4][2] = { { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 } };
+
+// water, stairs, doors
+static BOOL Juice_IsBadTile(FieldSystem *fieldSystem, int x, int y)
 {
-    static const s8 sStep[4][2] = { { 0, -1 }, { 0, 1 }, { -1, 0 }, { 1, 0 } };
+    u8 tile = GetMetatileBehaviorAt(fieldSystem, x, y);
+    return MetatileBehavior_IsSurfableWater(tile) || (tile >= 0x5E && tile <= 0x6F);
+}
+
+// new objects start at height 0, they have to be on the same floor as the player
+static LocalMapObject *Juice_CreateObject(FieldSystem *fieldSystem, int x, int y, u32 direction, u32 sprite, u32 id)
+{
+    LocalMapObject *object = CreateSpecialFieldObject(fieldSystem->mapObjectMan, x, y, direction, sprite, 0, fieldSystem->location->mapId);
+    if (object != NULL) {
+        MapObject_SetID(object, id);
+        u32 *to = (u32 *)object;
+        u32 *from = (u32 *)fieldSystem->playerAvatar->mapObject;
+        to[0x50 / 4] = to[0x5C / 4] = to[0x68 / 4] = from[0x68 / 4];
+        to[0x74 / 4] = from[0x74 / 4];
+    }
+    return object;
+}
+
+// next to him or else behind him. direction = where he stands, seen from the player. without room Larvitar stays in its ball
+static void Juice_AddLarvitar(FieldSystem *fieldSystem, LocalMapObject *juice, int x, int y, u32 direction)
+{
+    u32 side = direction < 2 ? 3 : 1;
+    u32 sides[3] = { side, side ^ 1, direction };
+    for (u32 i = 0; i < 3; i++) {
+        int x2 = x + sStep[sides[i]][0];
+        int y2 = y + sStep[sides[i]][1];
+        if ((MapObject_CheckCollisionInDirection(juice, sides[i]) & ~1) == 0 && !Juice_IsBadTile(fieldSystem, x2, y2)) {
+            Juice_CreateObject(fieldSystem, x2, y2, direction ^ 1, FollowingPokemon_GetSpriteID(SPECIES_LARVITAR, 0, 0), LARVITAR_OBJECT_ID);
+            return;
+        }
+    }
+}
+
+// sprite = 0 for Juice, or the species of a legendary that shows up in the same way (Celebi, Arceus)
+// where he stands: in front of the player if that is free, otherwise the first free side. returns 0 for nowhere, or the direction (0-3: up, down, left, right) + 1
+u32 Juice_Appear(FieldSystem *fieldSystem, u32 sprite)
+{
     FIELD_PLAYER_AVATAR *avatar = fieldSystem->playerAvatar;
     LocalMapObject *player = avatar->mapObject;
     u32 facing = PlayerAvatar_GetFacingDirection(avatar);
@@ -163,23 +202,24 @@ u32 Juice_Appear(FieldSystem *fieldSystem)
         }
         int x = GetPlayerXCoord(avatar) + sStep[direction][0];
         int y = GetPlayerYCoord(avatar) + sStep[direction][1];
-        u8 tile = GetMetatileBehaviorAt(fieldSystem, x, y);
-        if (MetatileBehavior_IsSurfableWater(tile) || (tile >= 0x5E && tile <= 0x6F)) { // water, stairs, doors
+        if (Juice_IsBadTile(fieldSystem, x, y)) {
             continue;
         }
-        LocalMapObject *juice = CreateSpecialFieldObject(fieldSystem->mapObjectMan, x, y, direction ^ 1, JUICE_OVERWORLD_TAG, 0, fieldSystem->location->mapId);
+        LocalMapObject *juice = Juice_CreateObject(fieldSystem, x, y, direction ^ 1, sprite == 0 ? JUICE_OVERWORLD_TAG : FollowingPokemon_GetSpriteID(sprite, 0, 0), JUICE_OBJECT_ID);
         if (juice == NULL) {
             return 0;
         }
-        MapObject_SetID(juice, JUICE_OBJECT_ID);
-        // new objects start at height 0, he has to be on the same floor as the player
-        u32 *to = (u32 *)juice;
-        u32 *from = (u32 *)player;
-        to[0x50 / 4] = to[0x5C / 4] = to[0x68 / 4] = from[0x68 / 4];
-        to[0x74 / 4] = from[0x74 / 4];
+        if (sprite == 0) {
+            Juice_AddLarvitar(fieldSystem, juice, x, y, direction);
+        }
         return direction + 1;
     }
     return 0;
+}
+
+BOOL Juice_IsLarvitarHere(FieldSystem *fieldSystem)
+{
+    return GetMapObjectByID(fieldSystem->mapObjectMan, LARVITAR_OBJECT_ID) != NULL;
 }
 
 // remove = FALSE only checks if he is there
@@ -188,6 +228,10 @@ BOOL Juice_IsHere(FieldSystem *fieldSystem, BOOL remove)
     LocalMapObject *juice = GetMapObjectByID(fieldSystem->mapObjectMan, JUICE_OBJECT_ID);
     if (juice != NULL && remove) {
         MapObject_Remove(juice);
+        LocalMapObject *larvitar = GetMapObjectByID(fieldSystem->mapObjectMan, LARVITAR_OBJECT_ID);
+        if (larvitar != NULL) {
+            MapObject_Remove(larvitar);
+        }
     }
     return juice != NULL;
 }

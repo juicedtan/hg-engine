@@ -227,3 +227,27 @@ SAND-\nSTORM
 JUICE\nCALLS
 Done! New weather starts when you walk\nonto the next route.
 METEOR\nSHOWER
+There is a small hole in the shrine.\nA Ball would fit in there.\rPut the GS Ball in it? {YESNO 0}
+{STRVAR_1 3, 0, 0} put the GS Ball\nin the shrine.
+The shrine started to glow!
+The shrine feels warm.\rWhat if Celebi walked at the front\nof your team?
+The GS Ball rolled back out of\nthe shrine.
+Kurt: Ah, {STRVAR_1 3, 0, 0}! You drove Team\nRocket out of the Radio Tower!\rI want to show you something.\nThis Ball is gold and silver.\rI took it apart, I put it back\ntogether, and it still won’t open.\rBut last night it started to shake.\nTake it with you!
+Kurt: Ilex Forest is restless too.\rTake the Ball to the shrine there.\nThe forest’s protector may be waiting.
+Say, aren’t you the one who beat Red?\nThen I want you to have this.\rWe found it deep under the ruins.\nIt’s as old as the Unown.\rNone of us got a sound out of it.\nMaybe it plays for you.
+There was a picture right next to it.\rSomeone plays it outside, here at\nthe ruins, and the sky opens.
+{STRVAR_1 3, 0, 0} played the Azure Flute.\r...\rNothing happened here.
+Play the Azure Flute? {YESNO 0}
+{STRVAR_1 3, 0, 0} played the Azure Flute!\rThe melody rose into the sky above\nthe ruins!
+Something enormous is coming down!
+The light is gone.\rPlay the flute again to call it back.
+Arceus looks at the Research Center.\rIt wants to walk at the front\nof your team.
+The Azure Flute stays silent.\rIts work is done.
+There is no room to play it here.
+The circle won’t stop glowing.\rThe full-grown dragon heard its child\nbeing born!\rIt wants to see how strong you are.\nIt can’t be caught, only fought.\rFace it now? {YESNO 0}
+The full-grown dragon is waiting in\nits circle.\fIt can’t be caught, only fought.\rFace it now? {YESNO 0}
+It went back into its circle.\rIt will wait for you there.
+Arceus covered you in its light!\rYour Pokémon are healthy again.\rThe dragon went back into its circle.\nIt will wait for you there.
+It lowered its head to you.\rYou passed its test of strength!\rIts circle is quiet now.
+Cynthia: ARCEUS has to stand at the\nfront of your team.\rThe {COLOR 1}Mystri Stage{COLOR 0} also needs one\nfree place in your party, for what\fmight be born here.
+There has to be one free place\nin your party...

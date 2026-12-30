@@ -283,7 +283,10 @@ struct __attribute__((packed)) OneTurnEffect {
     u32 numberOfKOs : 3;
     u32 pendingFocusPunchFlag : 1;
     u32 gainedProtectFlagFromAlly : 1;
-    u32 : 10;
+    u32 pendingBeakBlastFlag : 1; /**< custom: the beak is hot until the pokémon moves */
+    u32 pendingShellTrapFlag : 1; /**< custom: the shell trap is set until the pokémon moves */
+    u32 instructFlag : 1; /**< custom: this pokémon used Instruct, the target moves again */
+    u32 : 7;
 
     /* 0x04 */ int physical_damage[4]; /**< [don't use] physical damage as indexed by battler.  Counter doesn't use this, use OneSelfTurnEffect's physical_damage (sp->oneSelfFlag[battler].physical_damage) */
     /* 0x14 */ int physical_damager; /**< [don't use] last battler that physically damaged this pokémon.  Counter doesn't use this, use OneSelfTurnEffect's physical_damager (sp->oneSelfFlag[battler].physical_damager) */

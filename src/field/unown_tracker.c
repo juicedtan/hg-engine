@@ -1,16 +1,17 @@
-#include "../include/types.h"
+#include "../../include/types.h"
 
-#include "../include/bag.h"
-#include "../include/constants/species.h"
-#include "../include/message.h"
-#include "../include/pokemon.h"
-#include "../include/pokemon_storage_system.h"
-#include "../include/save.h"
-#include "../include/script.h"
+#include "../../include/bag.h"
+#include "../../include/constants/species.h"
+#include "../../include/message.h"
+#include "../../include/pokemon.h"
+#include "../../include/pokemon_storage_system.h"
+#include "../../include/save.h"
+#include "../../include/script.h"
 
 // custom: the researcher at the Ruins of Alph lists the Unown letters the player has not caught yet,
 // and once the player has all 28 with them, every Unown fuses into Alphown.
 // see _tracker in data/scr_seq/scr_seq_00038_ruins_research_center.s
+// lives with the map code, because the always loaded code is full
 
 #define UNOWN_LETTERS     28 // A-Z, !, ?
 #define UNOWN_PER_LINE    14
@@ -41,10 +42,10 @@
 int LONG_CALL Pokedex_GetSeenFormByIdx_Unown(void *pokedex, int idx, u32 caught); // -1 after the last one
 
 int LONG_CALL PokeParty_GetPokeCount(struct Party *party);
-void *SaveArray_Get(SaveData *saveData, int id);
-struct BoxPokemon *PCStorage_GetMonByIndexPair(PCStorage *storage, u32 boxno, u32 slotno);
-void PCStorage_DeleteBoxMonByIndexPair(PCStorage *storage, u32 boxno, u32 slotno);
-BOOL PCStorage_PlaceMonInFirstEmptySlotInAnyBox(PCStorage *storage, struct BoxPokemon *boxMon);
+void * LONG_CALL SaveArray_Get(SaveData *saveData, int id);
+struct BoxPokemon * LONG_CALL PCStorage_GetMonByIndexPair(PCStorage *storage, u32 boxno, u32 slotno);
+void LONG_CALL PCStorage_DeleteBoxMonByIndexPair(PCStorage *storage, u32 boxno, u32 slotno);
+BOOL LONG_CALL PCStorage_PlaceMonInFirstEmptySlotInAnyBox(PCStorage *storage, struct BoxPokemon *boxMon);
 
 static u32 UnownTracker_GetPuzzle(u32 letter)
 {
@@ -87,7 +88,7 @@ static u32 UnownTracker_BufferMissing(MessageFormat *format, u32 slot, u32 lette
 }
 
 // scripts/testmode.py makes this file: while test mode is on he puts all 28 letters in the PC the first time
-#if __has_include("../include/testmode_on.h")
+#if __has_include("../../include/testmode_on.h")
 static void UnownTracker_GiveAll(FieldSystem *fieldSystem, void *pokedex)
 {
     if (CheckScriptFlag(FLAG_ALPHOWN) || Pokedex_GetSeenFormByIdx_Unown(pokedex, UNOWN_LETTERS - 1, TRUE) >= 0) {
@@ -105,7 +106,7 @@ static void UnownTracker_GiveAll(FieldSystem *fieldSystem, void *pokedex)
 #endif
 
 // buffers how many were caught (0) and the missing letters (1)
-u32 UnownTracker_Run(FieldSystem *fieldSystem)
+static u32 UnownTracker_Run(FieldSystem *fieldSystem)
 {
     MessageFormat **format = FieldSysGetAttrAddr(fieldSystem, SCRIPTENV_MSGFMT);
     void *pokedex = SaveData_GetDexPtr(fieldSystem->savedata);
@@ -113,7 +114,7 @@ u32 UnownTracker_Run(FieldSystem *fieldSystem)
     u32 caught = 0, count = 0, length = 0;
     u32 result = TRACKER_LAST_TWO;
 
-#if __has_include("../include/testmode_on.h")
+#if __has_include("../../include/testmode_on.h")
     UnownTracker_GiveAll(fieldSystem, pokedex);
 #endif
     for (int i = 0; i < UNOWN_LETTERS; i++) {
@@ -160,7 +161,7 @@ static BOOL UnownFusion_IsUnown(struct BoxPokemon *mon)
 }
 
 // can the fusion happen? it needs one of each letter in the party or the PC. buffers the letters that are not there (1)
-u32 UnownFusion_Check(FieldSystem *fieldSystem)
+static u32 UnownFusion_Check(FieldSystem *fieldSystem)
 {
     MessageFormat **format = FieldSysGetAttrAddr(fieldSystem, SCRIPTENV_MSGFMT);
     struct Party *party = SaveData_GetPlayerPartyPtr(fieldSystem->savedata);
@@ -199,7 +200,7 @@ static void UnownFusion_TakeItem(FieldSystem *fieldSystem, struct BoxPokemon *mo
 }
 
 // every Unown in the party and the PC is gone after this, the script gives Alphown
-void UnownFusion_Fuse(FieldSystem *fieldSystem)
+static void UnownFusion_Fuse(FieldSystem *fieldSystem)
 {
     struct Party *party = SaveData_GetPlayerPartyPtr(fieldSystem->savedata);
     PCStorage *storage = SaveArray_Get(fieldSystem->savedata, SAVE_PCSTORAGE);
@@ -220,4 +221,26 @@ void UnownFusion_Fuse(FieldSystem *fieldSystem)
             }
         }
     }
+}
+
+BOOL LONG_CALL Script_RunNewCmd(SCRIPTCONTEXT *ctx); // src/script_new_cmds.c, has the list of all commands
+
+// the game calls this one, and it passes on everything that has nothing to do with Unown
+BOOL Script_RunNewCmdField(SCRIPTCONTEXT *ctx)
+{
+    u8 sw = ctx->script_ptr[0];
+
+    if (sw < 9 || sw > 11) {
+        return Script_RunNewCmd(ctx);
+    }
+    ctx->script_ptr++;
+    u16 var = ScriptReadHalfword(ctx);
+    if (sw == 9) {
+        SetScriptVar(var, UnownTracker_Run(ctx->fsys));
+    } else if (sw == 10) {
+        SetScriptVar(var, UnownFusion_Check(ctx->fsys));
+    } else {
+        UnownFusion_Fuse(ctx->fsys);
+    }
+    return FALSE;
 }

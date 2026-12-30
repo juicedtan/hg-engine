@@ -10,12 +10,153 @@
 #include "constants/move_effects.h"
 #include "constants/moves.h"
 #include "constants/species.h"
+#include "constants/trainerclass.h"
 
 #include "battle.h"
+#include "overlay.h"
 #include "pokemon.h"
+#include "trainer_ai.h"
 
 // function declarations
-void AITypeCalc(struct BattleStruct *sp, u32 move, u32 type, int atkAbility, int defAbility, int held_effect, int type1, int type2, u32 *flag);
+
+// custom: the original AI functions in overlay 10
+#define TrainerAI_Init          ((void (*)(struct BattleSystem *, struct BattleStruct *, u8, u8))(0x0221BE20 | 1))
+#define TrainerAI_MainSingles   ((u8 (*)(struct BattleSystem *, struct BattleStruct *))(0x0221BF44 | 1))
+#define TrainerAI_MainDoubles   ((u8 (*)(struct BattleSystem *, struct BattleStruct *))(0x0221C038 | 1))
+#define TrainerAI_ShouldSwitch  ((BOOL (*)(struct BattleSystem *, struct BattleStruct *, int))(0x022203A4 | 1))
+#define Battler_GetRandomOpposingBattlerId ((u8 (*)(struct BattleSystem *, struct BattleStruct *, int))(0x02253DA0 | 1))
+#define TrainerAI_ShouldUseItem ((BOOL (*)(struct BattleSystem *, int))(0x022206B0 | 1))
+
+struct TrainerAIShared gTrainerAI = { 0 };
+
+// trainers that also think about switching. Everybody else picks moves just as well
+static const u8 sSwitchingClasses[] = {
+    TRAINERCLASS_PKMN_TRAINER_ETHAN, TRAINERCLASS_PKMN_TRAINER_LYRA, TRAINERCLASS_RIVAL, TRAINERCLASS_JUICE,
+    TRAINERCLASS_ACE_TRAINER_M, TRAINERCLASS_ACE_TRAINER_F, TRAINERCLASS_ACE_TRAINER_M_GS, TRAINERCLASS_ACE_TRAINER_F_GS, TRAINERCLASS_VETERAN, TRAINERCLASS_DOUBLE_TEAM,
+    TRAINERCLASS_KIMONO_GIRL, TRAINERCLASS_ELDER, TRAINERCLASS_MYSTERY_MAN,
+    TRAINERCLASS_LEADER_FALKNER, TRAINERCLASS_LEADER_BUGSY, TRAINERCLASS_LEADER_WHITNEY, TRAINERCLASS_LEADER_MORTY, TRAINERCLASS_LEADER_CHUCK,
+    TRAINERCLASS_LEADER_JASMINE, TRAINERCLASS_LEADER_PRYCE, TRAINERCLASS_LEADER_CLAIR,
+    TRAINERCLASS_LEADER_BROCK, TRAINERCLASS_LEADER_MISTY, TRAINERCLASS_LEADER_LT_SURGE, TRAINERCLASS_LEADER_ERIKA, TRAINERCLASS_LEADER_JANINE,
+    TRAINERCLASS_LEADER_SABRINA, TRAINERCLASS_LEADER_BLAINE, TRAINERCLASS_LEADER_BLUE,
+    TRAINERCLASS_ELITE_FOUR_WILL, TRAINERCLASS_ELITE_FOUR_KOGA, TRAINERCLASS_ELITE_FOUR_BRUNO, TRAINERCLASS_ELITE_FOUR_KAREN, TRAINERCLASS_CHAMPION, TRAINERCLASS_PKMN_TRAINER_LANCE,
+    TRAINERCLASS_PKMN_TRAINER_RED, TRAINERCLASS_CHAMPION_CYNTHIA,
+    TRAINERCLASS_EXECUTIVE_ARIANA, TRAINERCLASS_EXECUTIVE_ARCHER, TRAINERCLASS_EXECUTIVE_PROTON, TRAINERCLASS_EXECUTIVE_PETREL, TRAINERCLASS_ROCKET_BOSS,
+};
+
+static BOOL TrainerThinksAboutSwitching(struct BattleSystem *bsys, int battler)
+{
+    int trainerClass = bsys->trainers[battler].tr_type;
+
+    if (BattleTypeGet(bsys) & (BATTLE_TYPE_FRONTIER | BATTLE_TYPE_LINK)) {
+        return TRUE;
+    }
+    for (u32 i = 0; i < NELEMS(sSwitchingClasses); i++) {
+        if (sSwitchingClasses[i] == trainerClass) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
+// load the AI, ask it, and put everything back. -2 if there is no room for it right now
+static int RunTrainerAI(struct BattleSystem *bsys, struct BattleStruct *ctx, int battler, int mode)
+{
+    int restore = -1, ret = -2;
+
+    if (IsOverlayLoaded(OVERLAY_WIFI)) {
+        restore = OVERLAY_WIFI;
+    } else if (IsOverlayLoaded(OVERLAY_POKEDEX)) {
+        restore = OVERLAY_POKEDEX;
+    }
+    if (restore >= 0) {
+        UnloadOverlayByID(restore);
+    }
+    if (HandleLoadOverlay(OVERLAY_TRAINERAI, 2)) {
+        if (HandleLoadOverlay(OVERLAY_CALCBASEDAMAGE, 2)) {
+            ret = ((int (*)(struct BattleSystem *, struct BattleStruct *, int, int, struct TrainerAIShared *))(0x021E5900 | 1))(bsys, ctx, battler, mode, &gTrainerAI);
+            UnloadOverlayByID(OVERLAY_CALCBASEDAMAGE);
+        }
+        UnloadOverlayByID(OVERLAY_TRAINERAI);
+    }
+    gTrainerAI.damageRoll = 0;
+    if (restore >= 0) {
+        HandleLoadOverlay(restore, 2);
+    }
+    return ret;
+}
+
+/**
+ *  @brief which move a trainer's Pokemon uses, replaces the original function in overlay 10
+ */
+u8 LONG_CALL TrainerAI_Main(struct BattleSystem *bsys, u8 battler)
+{
+    struct BattleStruct *ctx = bsys->sp;
+
+    if (!(BattleTypeGet(bsys) & (BATTLE_TYPE_ROAMER | BATTLE_TYPE_SAFARI | BATTLE_TYPE_TUTORIAL))) {
+        int slot = gTrainerAI.move[battler];
+        if (gTrainerAI.moveTurn[battler] != ctx->total_turn + 1) {
+            slot = RunTrainerAI(bsys, ctx, battler, AI_MODE_MOVE);
+        }
+        gTrainerAI.moveTurn[battler] = 0;
+        if (slot >= 0) {
+            return slot;
+        }
+    }
+
+    // the original: roaming Pokemon, and trainers that can only Struggle
+    if (!(ctx->aiWorkTable.ai_status_flag & 0x10)) {
+        ctx->aiWorkTable.ai_attack_client = battler;
+        ctx->aiWorkTable.ai_defence_client = Battler_GetRandomOpposingBattlerId(bsys, ctx, battler);
+        TrainerAI_Init(bsys, ctx, battler, 0xF);
+    }
+    return BattleTypeGet(bsys) & BATTLE_TYPE_DOUBLES ? TrainerAI_MainDoubles(bsys, ctx) : TrainerAI_MainSingles(bsys, ctx);
+}
+
+/**
+ *  @brief fight, use an item or switch, replaces the original function in overlay 10
+ *
+ *  @return SELECT_*_COMMAND
+ */
+int LONG_CALL TrainerAI_PickCommand(struct BattleSystem *bsys, int battler)
+{
+    struct BattleStruct *ctx = bsys->sp;
+
+    if (!(BattleTypeGet(bsys) & BATTLE_TYPE_TRAINER) && IsClientEnemy(bsys, battler)) {
+        return SELECT_FIGHT_COMMAND;
+    }
+
+    if (TrainerThinksAboutSwitching(bsys, battler)) {
+        int slot = RunTrainerAI(bsys, ctx, battler, AI_MODE_SWITCH);
+        if (slot >= 0) {
+            ctx->ai_reshuffle_sel_mons_no[battler] = slot;
+            return SELECT_POKEMON_COMMAND;
+        }
+    } else if (TrainerAI_ShouldSwitch(bsys, ctx, battler)) {
+        if (ctx->ai_reshuffle_sel_mons_no[battler] == 6) {
+            int slot = RunTrainerAI(bsys, ctx, battler, AI_MODE_REPLACE);
+            if (slot < 0 || slot >= 6) {
+                return SELECT_FIGHT_COMMAND;
+            }
+            ctx->ai_reshuffle_sel_mons_no[battler] = slot;
+        }
+        return SELECT_POKEMON_COMMAND;
+    }
+
+    return TrainerAI_ShouldUseItem(bsys, battler) ? SELECT_ITEM_COMMAND : SELECT_FIGHT_COMMAND;
+}
+
+/**
+ *  @brief who comes in after a knockout, replaces the original function in overlay 12
+ *
+ *  @return party slot, 6 if there is nobody
+ */
+int LONG_CALL TrainerAI_PostKOSwitchIn(struct BattleSystem *bsys, int battler)
+{
+    struct BattleStruct *ctx = bsys->sp;
+    int slot = RunTrainerAI(bsys, ctx, battler, TrainerThinksAboutSwitching(bsys, battler) ? AI_MODE_REPLACE_SMART : AI_MODE_REPLACE);
+
+    return slot < 0 ? 6 : slot;
+}
 
 /**
  *  @brief set up type calc flags for AI to respect and make decisions based on

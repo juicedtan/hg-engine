@@ -6,3 +6,13 @@
 {COLOR 255}Electivirites{COLOR 0}
 {COLOR 255}Haxorites{COLOR 0}
 {COLOR 255}Ash Rocks{COLOR 0}
+{COLOR 255}GS Balls{COLOR 0}
+{COLOR 255}Mewtwo Armor{COLOR 0}
+{COLOR 255}Typhlosionites{COLOR 0}
+{COLOR 255}Clawitzites{COLOR 0}
+{COLOR 255}Tinkatonites{COLOR 0}
+{COLOR 255}Cryogonites{COLOR 0}
+{COLOR 255}Dodrionites{COLOR 0}
+{COLOR 255}Torterranites{COLOR 0}
+{COLOR 255}Infernites{COLOR 0}
+{COLOR 255}Empoleonites{COLOR 0}

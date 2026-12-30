@@ -240,6 +240,30 @@ static BOOL RouteWeather_FindRare(FieldSystem *fieldSystem, u32 slot)
     return FALSE;
 }
 
+// two calls about the story come before the weather, each of them once: Kurt has the GS Ball, the scientist has the Azure Flute
+#define FLAG_RADIO_TOWER  198 // FLAG_BEAT_RADIO_TOWER_ROCKETS
+#define FLAG_BEAT_RED     (0x550 + 260)
+#define FLAG_GOT_GS_BALL  2613
+#define FLAG_GOT_FLUTE    2615
+#define FLAG_CALL_GS_BALL 2620
+#define FLAG_CALL_FLUTE   2621
+
+static BOOL RouteWeather_FindNews(void *flags, BOOL calls)
+{
+    static const u16 sNews[2][3] = { { FLAG_RADIO_TOWER, FLAG_GOT_GS_BALL, FLAG_CALL_GS_BALL }, { FLAG_BEAT_RED, FLAG_GOT_FLUTE, FLAG_CALL_FLUTE } };
+    for (u32 i = 0; i < 2; i++) {
+        if (CheckScriptFlagPassSave(flags, sNews[i][0]) && !CheckScriptFlagPassSave(flags, sNews[i][1]) && !CheckScriptFlagPassSave(flags, sNews[i][2])) {
+            if (calls) {
+                SetScriptFlagPassSave(flags, sNews[i][2]);
+                sCallMap = 47; // not in the message
+                sCallRoll = ROLL_MAX + i;
+            }
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 // every step (src/repel.c). TRUE when the phone rings
 BOOL RouteWeather_StepEvent(FieldSystem *fieldSystem)
 {
@@ -265,7 +289,7 @@ BOOL RouteWeather_StepEvent(FieldSystem *fieldSystem)
     for (u32 i = 0; i < 8; i++) {
         last |= CheckScriptFlagPassSave(flags, FLAG_WEATHER_CALL_SLOT + i) ? 1 << i : 0;
     }
-    if (last == (slot & 0xFF)) {
+    if (last == (slot & 0xFF) && !RouteWeather_FindNews(flags, FALSE)) {
         return FALSE;
     }
     if (sCallSteps < STEPS_BEFORE_CALL) {
@@ -278,6 +302,10 @@ BOOL RouteWeather_StepEvent(FieldSystem *fieldSystem)
         return FALSE;
     }
     sCallSteps = 0;
+    if (RouteWeather_FindNews(flags, TRUE)) {
+        EventSet_Script(fieldSystem, SCRIPT_WEATHER_CALL, NULL);
+        return TRUE;
+    }
     for (u32 i = 0; i < 8; i++) {
         if (slot & (1 << i)) {
             SetScriptFlagPassSave(flags, FLAG_WEATHER_CALL_SLOT + i);

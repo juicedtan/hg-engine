@@ -12,6 +12,7 @@
 .include "asm/include/movements.inc"
 .include "asm/include/rankings.inc"
 .include "asm/include/spawns.inc"
+.include "data/scr_seq/story_flags.inc"
 .include "asm/include/std_scripts.inc"
 .include "asm/include/trainers.inc"
 
@@ -102,6 +103,7 @@ scrdef scr_seq_0003_073_autobattle_testing
 scrdef scr_seq_0003_074_pocket_center
 scrdef scr_seq_0003_075_training
 scrdef scr_seq_0003_076_weather_call
+scrdef scr_seq_0003_077_azure_flute
 scrdef_end
 
 scr_seq_0003_002:
@@ -1485,6 +1487,84 @@ scr_seq_0003_047:
     end
 
 // custom: Juice calls about rare weather (src/route_weather.c)
+// custom: the Azure Flute, from src/item.c
+scr_seq_0003_077_azure_flute:
+    scrcmd_609
+    lockall
+    setvar VAR_SPECIAL_x8006, MAP_D24R0101
+    RunNewCommand 16, VAR_SPECIAL_x8006
+    compare VAR_SPECIAL_x8006, 0
+    goto_if_eq _flute_nothing
+    goto_if_set FLAG_CAUGHT_ARCEUS, _flute_silent
+    npc_msg 239
+    touchscreen_menu_hide
+    getmenuchoice VAR_SPECIAL_RESULT
+    touchscreen_menu_show
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _flute_close
+    setvar VAR_SPECIAL_x8006, SPECIES_ARCEUS
+    RunNewCommand 15, VAR_SPECIAL_x8006 // only to see if there is room
+    RunNewCommand 8, VAR_SPECIAL_x8007
+    compare VAR_SPECIAL_x8006, 0
+    goto_if_eq _flute_no_room
+    stop_bgm 0
+    buffer_players_name 0
+    play_fanfare SEQ_ME_POKEGET
+    npc_msg 240
+    wait_fanfare
+    closemsg
+    play_se SEQ_SE_GS_TAMASYUTUGEN
+    screen_shake 0, 2, 2, 12
+    npc_msg 241
+    closemsg
+    fade_screen 6, 6, 0, RGB_WHITE
+    wait_fade
+    setvar VAR_SPECIAL_x8006, SPECIES_ARCEUS
+    RunNewCommand 15, VAR_SPECIAL_x8006
+    fade_screen 6, 6, 1, RGB_WHITE
+    wait_fade
+    stop_se SEQ_SE_GS_TAMASYUTUGEN
+    play_cry SPECIES_ARCEUS, 0
+    wait_cry
+    RunNewCommand 1, VAR_SPECIAL_x8006 // level of the next boss
+    compare VAR_SPECIAL_x8006, 97
+    goto_if_le _flute_battle
+    setvar VAR_SPECIAL_x8006, 97
+_flute_battle:
+    scrcmd_686 SPECIES_ARCEUS, VAR_SPECIAL_x8006 // a wild battle with a fateful encounter
+    RunNewCommand 8, VAR_SPECIAL_x8007
+    check_battle_won VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _flute_lost
+    get_static_encounter_outcome VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 4
+    goto_if_ne _flute_gone
+    setflag FLAG_CAUGHT_ARCEUS
+    npc_msg 243
+    goto _flute_wait
+_flute_gone:
+    npc_msg 242
+    goto _flute_wait
+_flute_silent:
+    npc_msg 244
+    goto _flute_wait
+_flute_no_room:
+    npc_msg 245
+    goto _flute_wait
+_flute_nothing:
+    buffer_players_name 0
+    npc_msg 238
+_flute_wait:
+    wait_button
+_flute_close:
+    closemsg
+    releaseall
+    end
+_flute_lost:
+    white_out
+    releaseall
+    end
+
 scr_seq_0003_076_weather_call:
     set_phone_call 25, 0, 0
     call _136C
@@ -1969,11 +2049,21 @@ _juice_face_right:
     goto _juice_drop
 _juice_drop:
     make_object_visible 250 // the name is backwards, this one hides
+    RunNewCommand 17, VAR_SPECIAL_x8007 // 1 if his Larvitar has room too
+    compare VAR_SPECIAL_x8007, 0
+    goto_if_eq _juice_drop_music
+    make_object_visible 249
+_juice_drop_music:
     fade_out_bgm 0, 10
     stop_bgm 0
     play_se SEQ_SE_GS_RAKKA01
     apply_movement 250, _juice_step_drop
     scrcmd_374 250
+    compare VAR_SPECIAL_x8007, 0
+    goto_if_eq _juice_land
+    apply_movement 249, _juice_step_drop
+    scrcmd_374 249
+_juice_land:
     wait_movement
     screen_shake 0, 1, 1, 8
     play_se SEQ_SE_DP_SUTYA2
@@ -2004,6 +2094,11 @@ _training_menu:
     goto_if_eq _training_end
     play_se SEQ_SE_DP_TELE
     apply_movement 250, _juice_step_fly
+    RunNewCommand 17, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _juice_gone
+    apply_movement 249, _juice_step_fly
+_juice_gone:
     wait_movement
     RunNewCommand 8, VAR_SPECIAL_RESULT
     fade_out_bgm 0, 10

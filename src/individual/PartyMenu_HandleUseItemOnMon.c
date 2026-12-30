@@ -63,6 +63,17 @@ u16 NatureToMintItem[] = {
     [NATURE_SERIOUS] = ITEM_SERIOUS_MINT,
 };
 
+// custom: using the item on the pokémon switches it to this form, using it again switches it back
+static const struct {
+    u16 item;
+    u16 species;
+    u16 form;
+} sFormItems[] = {
+    { ITEM_MEWTWO_ARMOR, SPECIES_MEWTWO, 3 },
+    { ITEM_ADAMANT_CRYSTAL, SPECIES_DIALGA, 1 },
+    { ITEM_LUSTROUS_GLOBE, SPECIES_PALKIA, 1 },
+};
+
 int __attribute__((section(".init"))) PartyMenu_HandleUseItemOnMon_Internal(struct PartyMenu *partyMenu)
 {
     struct ItemData *itemData = LoadItemDataOrGfx(partyMenu->args->itemId, 0, HEAP_ID_PARTY_MENU);
@@ -140,6 +151,20 @@ u32 UseItemMonAttrChangeCheck(struct PartyMenu *wk, void *dat)
         PokeList_FormDemoOverlayLoad(wk);
         ChangePartyPokemonToForm(pp, wk->args->species); // this works alright
         return TRUE;
+    }
+
+    // custom: items that switch a pokémon between two forms
+
+    for (u32 i = 0; i < NELEMS(sFormItems); i++) {
+        if (wk->args->itemId == sFormItems[i].item
+            && GetMonData(pp, MON_DATA_SPECIES, NULL) == sFormItems[i].species
+            && GetMonData(pp, MON_DATA_IS_EGG, NULL) == FALSE) {
+            wk->args->species = GetMonData(pp, MON_DATA_FORM, NULL) == sFormItems[i].form ? 0 : sFormItems[i].form;
+            sys_FreeMemoryEz(dat);
+            PokeList_FormDemoOverlayLoad(wk);
+            ChangePartyPokemonToForm(pp, wk->args->species);
+            return TRUE;
+        }
     }
 
     // handle oricorio form changes

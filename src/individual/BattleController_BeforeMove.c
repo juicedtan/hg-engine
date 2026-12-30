@@ -61,6 +61,8 @@ enum {
     CHECK_STATUS_DONE,
 };
 
+BOOL LONG_CALL CanSleepTalkCallMove(struct BattleStruct *sp, u32 move);
+
 static const u16 sMovesCallingOtherMoves[] = {
     MOVE_ASSIST,
     MOVE_COPYCAT,
@@ -1175,6 +1177,26 @@ void __attribute__((section(".init"))) BattleController_BeforeMove(struct Battle
 
         LoopCheckFunctionForSpreadMove(bsys, ctx, BattleController_TryConsumeDamageReductionBerry);
         ctx->wb_seq_no++;
+        // custom: Spectral Thief takes the boosts before it hits
+        if (ctx->current_move_index == MOVE_SPECTRAL_THIEF && !(ctx->waza_status_flag & WAZA_STATUS_FLAG_NO_OUT) && ctx->defence_client < CLIENT_MAX
+            && !(ctx->moveStatusFlagForSpreadMoves[ctx->defence_client] & WAZA_STATUS_FLAG_NO_OUT)) {
+            BOOL stole = FALSE;
+            for (int stat = STAT_ATTACK; stat <= STAT_EVASION; stat++) {
+                s8 *from = &ctx->battlemon[ctx->defence_client].states[stat];
+                s8 *to = &ctx->battlemon[ctx->attack_client].states[stat];
+                if (*from > 6) {
+                    *to = *to + *from - 6 > 12 ? 12 : *to + *from - 6;
+                    *from = 6;
+                    stole = TRUE;
+                }
+            }
+            if (stole) {
+                LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_SPECTRAL_THIEF);
+                ctx->next_server_seq_no = ctx->server_seq_no;
+                ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+                return;
+            }
+        }
         FALLTHROUGH;
     }
     case BEFORE_MOVE_END: {
@@ -1352,6 +1374,18 @@ void BattleController_CheckTruant(struct BattleSystem *bsys, struct BattleStruct
 
 BOOL BattleController_CheckFocusPunch(struct BattleSystem *bsys UNUSED, struct BattleStruct *ctx)
 {
+    // custom: the beak cools down once it is used, and the trap only goes off after a physical hit
+    BOOL trapIsSet = ctx->oneTurnFlag[ctx->attack_client].pendingShellTrapFlag;
+    ctx->oneTurnFlag[ctx->attack_client].pendingBeakBlastFlag = FALSE;
+    ctx->oneTurnFlag[ctx->attack_client].pendingShellTrapFlag = FALSE;
+    if (ctx->current_move_index == MOVE_SHELL_TRAP && !(trapIsSet && ctx->oneTurnFlag[ctx->attack_client].physical_damager_bit)) {
+        LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_SHELL_TRAP_FAIL);
+        ctx->next_server_seq_no = CONTROLLER_COMMAND_25;
+        ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+        ctx->waza_status_flag |= MOVE_STATUS_NO_MORE_WORK;
+        ctx->wb_seq_no = BEFORE_MOVE_START;
+        return TRUE;
+    }
 
     if (
         ((ctx->oneTurnFlag[ctx->attack_client].physical_damager_bit) || (ctx->oneTurnFlag[ctx->attack_client].special_damager_bit))
@@ -3692,7 +3726,7 @@ BOOL BattleController_CheckAbilityFailures4_StatusBasedFailures(struct BattleSys
     int attacker = ctx->attack_client;
     BOOL doChecking = FALSE;
     BOOL doesNotAffect = FALSE;
-    BOOL ShieldsDownCanActivate = (MoldBreakerAbilityCheck(ctx, attacker, defender, ABILITY_SHIELDS_DOWN) || (ctx->battlemon[defender].species == SPECIES_MINIOR && ctx->battlemon[defender].form_no == 1));
+    BOOL ShieldsDownCanActivate = ctx->battlemon[defender].species == SPECIES_MINIOR && ctx->battlemon[defender].form_no < 7 && GetBattlerAbility(ctx, defender) == ABILITY_SHIELDS_DOWN /* custom: only in its shell */;
     BOOL hasLeafGuard = MoldBreakerAbilityCheck(ctx, attacker, defender, ABILITY_LEAF_GUARD) && (GetBattlerWeather(bsys, ctx, defender) & FIELD_CONDITION_SUN_ALL);
 
     BOOL hasFlowerVeil = HasType(ctx, defender, TYPE_GRASS) && (MoldBreakerAbilityCheck(ctx, attacker, defender, ABILITY_FLOWER_VEIL) || MoldBreakerAbilityCheck(ctx, attacker, BATTLER_ALLY(defender), ABILITY_FLOWER_VEIL));
@@ -4439,8 +4473,26 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
         }
         break;
     }
-    case MOVE_INSTRUCT: {
-        // TODO
+    case MOVE_INSTRUCT: { // custom: the target has to know its last move, with PP left, and be free to use it again
+        struct BattlePokemon *target = &ctx->battlemon[ctx->defence_client];
+        int move = ctx->waza_no_old[ctx->defence_client];
+        int slot = move == MOVE_NONE ? 4 : BattleMon_GetMoveIndex(target, move);
+        butItFailedFlag = target->hp == 0 || slot >= 4 || target->pp[slot] == 0 || !CanSleepTalkCallMove(ctx, move)
+            || (target->condition2 & (STATUS2_RECHARGE | STATUS2_BIDE | STATUS2_LOCKED_INTO_MOVE | STATUS2_RAMPAGE));
+        switch (move) {
+        case MOVE_BANEFUL_BUNKER:
+        case MOVE_BURNING_BULWARK:
+        case MOVE_DETECT:
+        case MOVE_INSTRUCT:
+        case MOVE_KINGS_SHIELD:
+        case MOVE_OBSTRUCT:
+        case MOVE_PROTECT:
+        case MOVE_SILK_TRAP:
+        case MOVE_SPIKY_SHIELD:
+        case MOVE_TRANSFORM:
+            butItFailedFlag = TRUE;
+        }
+        ctx->oneTurnFlag[ctx->attack_client].instructFlag = !butItFailedFlag;
         break;
     }
     case MOVE_MIMIC: {

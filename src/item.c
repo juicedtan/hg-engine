@@ -29,6 +29,8 @@ void ItemMenuUseFunc_Nectar(struct ItemMenuUseData *data, const struct ItemCheck
 void ItemMenuUseFunc_RotomCatalog(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED);
 void ItemMenuUseFunc_PocketCenter(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2);
 BOOL ItemFieldUseFunc_PocketCenter(struct ItemFieldUseData *data);
+void ItemMenuUseFunc_FormItem(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2);
+BOOL ItemFieldUseFunc_MewtwoArmor(struct ItemFieldUseData *data);
 
 const struct ItemUseFuncDat sNewItemFieldUseFuncs[] = {
     { ItemMenuUseFunc_RevealGlass, ItemFieldUseFunc_RevealGlass, NULL },
@@ -38,6 +40,8 @@ const struct ItemUseFuncDat sNewItemFieldUseFuncs[] = {
     { ItemMenuUseFunc_Nectar, NULL, NULL },
     { ItemMenuUseFunc_RotomCatalog, NULL, NULL },
     { ItemMenuUseFunc_PocketCenter, ItemFieldUseFunc_PocketCenter, NULL },
+    { ItemMenuUseFunc_PocketCenter, ItemFieldUseFunc_PocketCenter, NULL }, // the Azure Flute has its own script
+    { ItemMenuUseFunc_FormItem, ItemFieldUseFunc_MewtwoArmor, NULL }, // custom: Mewtwo Armor, Adamant Crystal, Lustrous Globe
 };
 
 extern const struct ItemUseFuncDat sItemFieldUseFuncs[NUM_VANILLA_FIELD_USE_FUNCS];
@@ -277,6 +281,27 @@ void *_CreateRevealGlassWork(FieldSystem *fieldSystem)
     return sub_0203FAE8(fieldSystem, HEAPID_WORLD, ITEM_REVEAL_GLASS);
 }
 
+// custom: items that switch a pokémon between two forms, see sFormItems in PartyMenu_HandleUseItemOnMon.c
+void ItemMenuUseFunc_FormItem(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED)
+{
+    FieldSystem *fieldSystem = data->taskManager->fieldSystem;
+    struct BagViewAppWork *env = data->taskManager->env;
+    env->atexit_TaskEnv = sub_0203FAE8(fieldSystem, HEAPID_WORLD, data->itemId);
+    sub_0203C8F0(env, 0x0203CA9C | 1);
+}
+
+static void *_CreateMewtwoArmorWork(FieldSystem *fieldSystem)
+{
+    return sub_0203FAE8(fieldSystem, HEAPID_WORLD, ITEM_MEWTWO_ARMOR);
+}
+
+// only the armor is a key item, so only the armor can be registered
+BOOL ItemFieldUseFunc_MewtwoArmor(struct ItemFieldUseData *data)
+{
+    RegisteredItem_CreateGoToAppTask(data, (FieldApplicationWorkCtor)_CreateMewtwoArmorWork, FALSE);
+    return TRUE;
+}
+
 void ItemMenuUseFunc_DNASplicers(struct ItemMenuUseData *data, const struct ItemCheckUseData *dat2 UNUSED)
 {
     FieldSystem *fieldSystem = data->taskManager->fieldSystem; // TaskManager_GetFieldSystem(data->taskManager);
@@ -332,6 +357,9 @@ void ItemMenuUseFunc_RotomCatalog(struct ItemMenuUseData *data, const struct Ite
 // custom: Pocket Center, a key item that heals the party and opens the PC boxes (scr_seq_0003_074_pocket_center)
 #define SCRIPT_POCKET_CENTER 2074
 
+#define SCRIPT_AZURE_FLUTE   2077 // custom: only does something outside at the Ruins of Alph (scr_seq_0003_077_azure_flute)
+static u16 sKeyItemScript = SCRIPT_POCKET_CENTER;
+
 // runs a script from inside a task: the script's own task goes on top of this one, like TaskManager_Call does
 static BOOL Task_PocketCenter(TaskManager *taskManager)
 {
@@ -339,7 +367,7 @@ static BOOL Task_PocketCenter(TaskManager *taskManager)
     if (taskManager->state == 0) {
         taskManager->state++;
         fieldSystem->taskman = NULL; // EventSet_Script only starts when no task is running
-        EventSet_Script(fieldSystem, SCRIPT_POCKET_CENTER, NULL);
+        EventSet_Script(fieldSystem, sKeyItemScript, NULL);
         ((TaskManager *)fieldSystem->taskman)->prev = taskManager;
         return FALSE;
     }
@@ -351,12 +379,13 @@ void ItemMenuUseFunc_PocketCenter(struct ItemMenuUseData *data, const struct Ite
 {
     struct BagViewAppWork *env = data->taskManager->env;
     ItemMenuUseFunc_Bicycle(data, dat2);
+    sKeyItemScript = data->itemId == ITEM_AZURE_FLUTE ? SCRIPT_AZURE_FLUTE : SCRIPT_POCKET_CENTER;
     env->atexit_TaskFunc = Task_PocketCenter;
 }
 
 // from the Y button
 BOOL ItemFieldUseFunc_PocketCenter(struct ItemFieldUseData *data)
 {
-    EventSet_Script(data->fieldSystem, SCRIPT_POCKET_CENTER, NULL);
+    EventSet_Script(data->fieldSystem, data->itemId == ITEM_AZURE_FLUTE ? SCRIPT_AZURE_FLUTE : SCRIPT_POCKET_CENTER, NULL);
     return FALSE;
 }

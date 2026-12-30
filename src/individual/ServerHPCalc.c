@@ -43,6 +43,7 @@ void ServerHPCalc(struct BattleSystem *bw, struct BattleStruct *sp)
             && (sp->damage < 0)
             && (GetBattlerAbility(sp, sp->attack_client) != ABILITY_INFILTRATOR)
             && (GetBattlerAbility(sp, sp->attack_client) != ABILITY_STALWART)
+            && sp->current_move_index != MOVE_SPECTRAL_THIEF // custom
             && !IsMoveSoundBased(sp->current_move_index)) {
             if ((sp->battlemon[sp->defence_client].moveeffect.substituteHp + sp->damage) <= 0) {
                 sp->oneSelfFlag[sp->attack_client].shell_bell_damage += (sp->battlemon[sp->defence_client].moveeffect.substituteHp * -1);

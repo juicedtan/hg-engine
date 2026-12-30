@@ -694,7 +694,11 @@ SCR_SEQ_OBJ_DIR := $(BUILD)/scr_seq
 SCR_SEQ_NARC := $(BUILD_NARC)/scr_seq.narc
 SCR_SEQ_TARGET := $(FILESYS)/a/0/1/2
 SCR_SEQ_DEPENDENCIES_DIR := data/scr_seq
-SCR_SEQ_DEPS := $(SCRIPT_INCLUDES) $(wildcard $(SCR_SEQ_DEPENDENCIES_DIR)/*.inc)
+SCR_SEQ_DEPS := $(SCRIPT_INCLUDES) $(wildcard $(SCR_SEQ_DEPENDENCIES_DIR)/*.inc) $(BUILD)/rom_scripts/done
+
+# custom: the original map scripts that data/scr_seq/*_patch.s add to
+$(BUILD)/rom_scripts/done: scripts/rom_scripts.py
+	$(PYTHON) scripts/rom_scripts.py $(ROMNAME) $(BUILD)/rom_scripts
 
 # the five digit scripts are hg-engine's own common and trainer scripts and are always built
 # keep in sync with ENGINE_MANAGED_SCRIPTS in tools/source/dumptools/dump_event_scripts.py

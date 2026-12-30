@@ -31,11 +31,7 @@ _skipDisguiseMessage:
     PrintMessage 1351, TAG_NICKNAME, BATTLER_CATEGORY_MSG_TEMP
     Wait 
     WaitButtonABTime 30
-    UpdateMonDataFromVar OPCODE_GET, BATTLER_CATEGORY_MSG_TEMP, BMON_DATA_MAXHP, BSCRIPT_VAR_HP_CALC
-    DivideVarByValue BSCRIPT_VAR_HP_CALC, 8
-    UpdateVar OPCODE_MUL, BSCRIPT_VAR_HP_CALC, -1
-    UpdateVar OPCODE_FLAG_ON, BSCRIPT_VAR_BATTLE_STATUS, BATTLE_STATUS_NO_BLINK
-    GoToSubscript BATTLE_SUBSCRIPT_UPDATE_HP
+    // custom: no HP is lost, the way Disguise worked when it came out
     GoTo _074
 
 _067:

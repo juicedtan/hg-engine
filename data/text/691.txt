@@ -18,10 +18,10 @@ Juice: Yo {STRVAR_1 3, 0, 0}! A sandstorm is\nraging on {STRVAR_1 3, 3, 0}!\rTha
 Juice: Yo {STRVAR_1 3, 0, 0}! A sandstorm is\nraging on {STRVAR_1 3, 3, 0}!\rThat almost never happens there.\nCheck it out before it settles!
 Juice: {STRVAR_1 3, 0, 0}! LOOK UP! There is\na meteor shower over {STRVAR_1 3, 3, 0}!\rI have never seen anything like it.\nGet there before the night is over!
 Juice: {STRVAR_1 3, 0, 0}! LOOK UP! There is\na meteor shower over {STRVAR_1 3, 3, 0}!\rI have never seen anything like it.\nGet there before the night is over!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
+Juice: Yo {STRVAR_1 3, 0, 0}! That was you at\nthe Radio Tower? Unreal!\rListen, Kurt in Azalea Town has been\nasking for you.\rSomething about a Ball that shakes.
+Juice: Yo {STRVAR_1 3, 0, 0}! That was you at\nthe Radio Tower? Unreal!\rListen, Kurt in Azalea Town has been\nasking for you.\rSomething about a Ball that shakes.
+Juice: {STRVAR_1 3, 0, 0}! You beat RED?!\nI need to sit down...\rOh, and the scientist at the Ruins of\nAlph has a present for you.\rHe says it’s really, really old.
+Juice: {STRVAR_1 3, 0, 0}! You beat RED?!\nI need to sit down...\rOh, and the scientist at the Ruins of\nAlph has a present for you.\rHe says it’s really, really old.
 Juice: Call me when you want to train!
 Juice: Call me when you want to train!
 Juice: Call me when you want to train!

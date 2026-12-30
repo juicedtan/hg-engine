@@ -8,6 +8,11 @@ _Start:
     CompareVarToValue OPCODE_NEQ, BSCRIPT_VAR_SIDE_EFFECT_TYPE, SIDE_EFFECT_TYPE_TOXIC_SPIKES, _CheckAbilities_Textless
     CheckAbility CHECK_OPCODE_HAVE, BATTLER_CATEGORY_SIDE_EFFECT_MON, ABILITY_IMMUNITY, _AbilityBlock
     CheckAbility CHECK_OPCODE_HAVE, BATTLER_CATEGORY_SIDE_EFFECT_MON, ABILITY_COMATOSE, _AbilityBlock
+    // custom: Minior in its shell (forms 0 to 6)
+    CompareMonDataToValue OPCODE_NEQ, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_ABILITY, ABILITY_SHIELDS_DOWN, _noShell1
+    CompareMonDataToValue OPCODE_LTE, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_FORM, 6, _AbilityBlock
+
+_noShell1:
     CheckAbility CHECK_OPCODE_HAVE, BATTLER_CATEGORY_SIDE_EFFECT_MON, ABILITY_PURIFYING_SALT, _AbilityBlock
     // Skip Leaf Guard check if weather is suppressed.
     CheckIgnoreWeather _CheckFlowerVeil
@@ -38,6 +43,11 @@ _CheckAbilities_Textless:
     CompareVarToValue OPCODE_NEQ, BSCRIPT_VAR_SIDE_EFFECT_TYPE, SIDE_EFFECT_TYPE_HELD_ITEM, _CheckIgnorableAbilities
     CheckAbility CHECK_OPCODE_HAVE, BATTLER_CATEGORY_SIDE_EFFECT_MON, ABILITY_IMMUNITY, _End
     CheckAbility CHECK_OPCODE_HAVE, BATTLER_CATEGORY_SIDE_EFFECT_MON, ABILITY_COMATOSE, _End
+    // custom: Minior in its shell (forms 0 to 6)
+    CompareMonDataToValue OPCODE_NEQ, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_ABILITY, ABILITY_SHIELDS_DOWN, _noShell2
+    CompareMonDataToValue OPCODE_LTE, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_FORM, 6, _End
+
+_noShell2:
     CheckAbility CHECK_OPCODE_HAVE, BATTLER_CATEGORY_SIDE_EFFECT_MON, ABILITY_PURIFYING_SALT, _End
     CheckIgnoreWeather _CheckIgnorableFlowerVeil_Textless
     CompareVarToValue OPCODE_FLAG_NOT, BSCRIPT_VAR_FIELD_CONDITION, FIELD_CONDITION_SUN_ALL, _CheckIgnorableFlowerVeil_Textless
@@ -84,6 +94,11 @@ _CheckItemAnimationSkips:
 _CheckIgnorableAbilities:
     CheckIgnorableAbility CHECK_OPCODE_HAVE, BATTLER_CATEGORY_SIDE_EFFECT_MON, ABILITY_IMMUNITY, _AbilityBlock
     CompareMonDataToValue OPCODE_EQU, BATTLER_CATEGORY_DEFENDER, BMON_DATA_ABILITY, ABILITY_COMATOSE, _AbilityBlock
+    // custom: Minior in its shell (forms 0 to 6)
+    CompareMonDataToValue OPCODE_NEQ, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_ABILITY, ABILITY_SHIELDS_DOWN, _noShell3
+    CompareMonDataToValue OPCODE_LTE, BATTLER_CATEGORY_SIDE_EFFECT_MON, BMON_DATA_FORM, 6, _AbilityBlock
+
+_noShell3:
     CheckIgnorableAbility CHECK_OPCODE_HAVE, BATTLER_CATEGORY_SIDE_EFFECT_MON, ABILITY_PURIFYING_SALT, _AbilityBlock
     CheckIgnoreWeather _CheckIgnorableFlowerVeil
     CompareVarToValue OPCODE_FLAG_NOT, BSCRIPT_VAR_FIELD_CONDITION, FIELD_CONDITION_SUN_ALL, _CheckIgnorableFlowerVeil

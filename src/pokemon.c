@@ -598,6 +598,9 @@ void LoadIconChangeAnim(struct IconFormChangeData *work, struct PartyPokemon *mo
             break;
         case SPECIES_SHAYMIN:
         case SPECIES_MELOETTA: // custom
+        case SPECIES_MEWTWO: // custom: see sFormItems
+        case SPECIES_DIALGA:
+        case SPECIES_PALKIA:
             work->duration = 35;
             work->fileId = 1;
             break;
@@ -620,6 +623,9 @@ void _EmitParticles(struct IconFormChangeData *partyMenu)
             break;
         case SPECIES_SHAYMIN:
         case SPECIES_MELOETTA: // custom
+        case SPECIES_MEWTWO: // custom: see sFormItems
+        case SPECIES_DIALGA:
+        case SPECIES_PALKIA:
             QueueEmitterWithCallback(partyMenu->particleSystem, 0, particleEmitCallback, partyMenu);
             QueueEmitterWithCallback(partyMenu->particleSystem, 1, particleEmitCallback, partyMenu);
             PlaySE(SEQ_SE_PL_W363);

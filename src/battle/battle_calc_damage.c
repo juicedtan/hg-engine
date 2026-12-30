@@ -14,11 +14,11 @@
 #include "overlay.h"
 #include "pokemon.h"
 #include "q412.h"
+#include "trainer_ai.h"
 
 // function declarations
 int CalcBaseDamage(void *bw, struct BattleStruct *sp, int moveno, u32 side_cond, u32 field_cond, u16 pow, u8 type, u8 attacker, u8 defender, u8 critical);
 // u16 GetBattleMonItem(struct BattleStruct *sp, int client_no);
-void CalcDamageOverall(void *bw, struct BattleStruct *sp);
 int AdjustDamageForRoll(void *bw, struct BattleStruct *sp, int damage);
 
 int CalcBaseDamage(void *bw, struct BattleStruct *sp, int moveno, u32 side_cond UNUSED, u32 field_cond, u16 pow UNUSED, u8 type UNUSED, u8 attacker, u8 defender, u8 critical)
@@ -182,10 +182,14 @@ int CalcBaseDamage(void *bw, struct BattleStruct *sp, int moveno, u32 side_cond 
 
     ovyId = OVERLAY_CALCBASEDAMAGE;
     offset = 0x023C0400 | 1;
-    HandleLoadOverlay(ovyId, 2);
+    if (!gTrainerAI.damageRoll) { // custom: src/battle/ai.c keeps it loaded for the AI
+        HandleLoadOverlay(ovyId, 2);
+    }
     internalFunc = (int (*)(struct BattleSystem *bw, struct BattleStruct *sp, struct DamageCalcStruct *damageCalc))(offset);
     ret = internalFunc(bw, sp, &damageCalc);
-    UnloadOverlayByID(ovyId);
+    if (!gTrainerAI.damageRoll) {
+        UnloadOverlayByID(ovyId);
+    }
 
     return ret;
 }
@@ -445,7 +449,7 @@ void CalcDamageOverall(void *bw, struct BattleStruct *sp)
     // https://www.smogon.com/forums/threads/scarlet-violet-battle-mechanics-research.3709545/post-10498744
     // note: this may change - BDSP is `* 15 / 10`
     if (sp->critical > 1) {
-        damage = damage * 150 / 100;
+        damage = damage * 175 / 100; // custom: 1.75x, was 1.5x
     }
 
 #ifdef DEBUG_DAMAGE_CALC
@@ -463,7 +467,7 @@ void CalcDamageOverall(void *bw, struct BattleStruct *sp)
     }
 #endif // DEBUG_DAMAGE_ROLLS
 
-    damage *= (100 - (BattleRand(bw) % 16)); // 85-100% damage roll
+    damage *= gTrainerAI.damageRoll ? gTrainerAI.damageRoll : (100 - (BattleRand(bw) % 16)); // 85-100% damage roll. custom: the trainer AI always counts with the same one
     damage /= 100;
 
 #ifdef DEBUG_DAMAGE_CALC
@@ -752,7 +756,7 @@ void CalcDamageOverall(void *bw, struct BattleStruct *sp)
         // 6.9.3 Sniper
         if ((sp->rawSpeedNonRNGClientOrder[i] == attacker)
             && (attackerAbility == ABILITY_SNIPER) && (sp->critical > 1)) {
-            finalModifier = QMul_RoundUp(finalModifier, UQ412__1_5);
+            finalModifier = QMul_RoundUp(finalModifier, 5851); // custom: 2.5x in total with the 1.75x of the critical hit
 #ifdef DEBUG_DAMAGE_CALC
             debug_printf("\n=================\n");
             debug_printf("[CalcBaseDamage] 6.9.3 Sniper\n");

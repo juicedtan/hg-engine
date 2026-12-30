@@ -60,6 +60,23 @@ void randomize(int arr[], int n)
 
 extern u32 gLastPokemonLevelForMoneyCalc;
 
+#define TRAINER_ROCKET_BOSS_GIOVANNI 700
+
+static u32 GetHighestPartyLevel(void)
+{
+    struct Party *party = SaveData_GetPlayerPartyPtr(SaveBlock2_get());
+    u32 highest = 1;
+
+    for (int i = 0; i < party->count; i++) {
+        struct PartyPokemon *mon = Party_GetMonByIndex(party, i);
+        u32 level = GetMonData(mon, MON_DATA_LEVEL, NULL);
+        if (!GetMonData(mon, MON_DATA_IS_EGG, NULL) && level > highest) {
+            highest = level;
+        }
+    }
+    return highest;
+}
+
 /**
  *  @brief create the trainer Party from the trainer data file and trainer party file
  *
@@ -156,6 +173,12 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
         if (bp->trainer_id[num] == TRAINER_JUICE && GetTrainingOpponent() != SPECIES_NONE) {
             species = GetTrainingOpponent();
             level = GetNextBossLevel();
+        }
+
+        // custom: Giovanni's whole team is at the level of the highest Pokemon in the player's party
+        if (bp->trainer_id[num] == TRAINER_ROCKET_BOSS_GIOVANNI) {
+            level = GetHighestPartyLevel();
+            gLastPokemonLevelForMoneyCalc = level;
         }
 
         // item field - conditional
@@ -484,6 +507,9 @@ BOOL LONG_CALL AddWildPartyPokemon(int inTarget, EncounterInfo *encounterInfo, s
         InitBoxMonMoveset(&encounterPartyPokemon->box);
     }
 
+#if __has_include("../../include/testmode_on.h")
+    if (!change_form) // custom: in test mode a wild mega stays one, to look at it
+#endif
     ChangeToBattleForm(encounterPartyPokemon);
 
     return PokeParty_Add(encounterBattleParam->poke_party[inTarget], encounterPartyPokemon);

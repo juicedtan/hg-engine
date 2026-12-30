@@ -272,6 +272,18 @@ BOOL BattleFormChangeCheck(void *bw, struct BattleStruct *sp, int *seq_no)
             break;
         }
 
+        // custom: Minior loses its shell at half HP. forms 0 to 6 have it, 7 to 13 are the same colors without it
+        if ((sp->battlemon[client].species == SPECIES_MINIOR)
+            && (sp->battlemon[client].hp)
+            && (GetBattlerAbility(sp, client) == ABILITY_SHIELDS_DOWN)
+            && ((sp->battlemon[client].form_no >= 7) != (sp->battlemon[client].hp <= (s32)(sp->battlemon[client].maxhp / 2)))) {
+            sp->battlemon[client].form_no = (sp->battlemon[client].form_no + 7) % 14;
+            BattleFormChange(client, sp->battlemon[client].form_no, bw, sp, 0);
+            *seq_no = BATTLE_SUBSCRIPT_SHIELDS_DOWN;
+            ret = TRUE;
+            break;
+        }
+
         // handle Wishiwashi TODO test (also at some point add custom transform text)
         if ((sp->battlemon[client].species == SPECIES_WISHIWASHI)
             && (sp->battlemon[client].hp)

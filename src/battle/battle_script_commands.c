@@ -1201,6 +1201,7 @@ BOOL btl_scr_cmd_24_jumptocurmoveeffectscript(void *bw UNUSED, struct BattleStru
             sheer_force_active = TRUE;
             break;
 
+        case MOVE_EFFECT_HIGH_CRITICAL_FLINCH_HIT: // custom: sky attack
         case MOVE_EFFECT_HIGH_CRITICAL_BURN_HIT: // blaze kick
         case MOVE_EFFECT_HIGH_CRITICAL_POISON_HIT: // cross poison
             effect = MOVE_EFFECT_HIGH_CRITICAL;

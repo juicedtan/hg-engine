@@ -558,6 +558,13 @@
 #define BATTLE_SUBSCRIPT_ASH_END                                (548)
 #define BATTLE_SUBSCRIPT_OVERWORLD_ASH                          (549) // custom: the weather of the route
 #define BATTLE_SUBSCRIPT_OVERWORLD_SNOW                         (550)
+#define BATTLE_SUBSCRIPT_INSTRUCT                               (551) // custom: the Gen 7 moves that were missing
+#define BATTLE_SUBSCRIPT_INSTRUCTED                             (552)
+#define BATTLE_SUBSCRIPT_BEAK_BLAST_HEAT                        (553)
+#define BATTLE_SUBSCRIPT_SHELL_TRAP_SET                         (554)
+#define BATTLE_SUBSCRIPT_SHELL_TRAP_FAIL                        (555)
+#define BATTLE_SUBSCRIPT_SPECTRAL_THIEF                         (556)
+#define BATTLE_SUBSCRIPT_SHIELDS_DOWN                           (557) // custom: Minior
 
 #define MAX_BASE_SUBSCRIPT_NUM 538
 
@@ -791,6 +798,7 @@
 #define MOVE_SUBSCRIPT_PTR_POISON_OR_FLINCH (219)
 #define MOVE_SUBSCRIPT_PTR_SALT_CURE        (220)
 #define MOVE_SUBSCRIPT_PTR_CELEBRATE        (221)
+#define MOVE_SUBSCRIPT_PTR_INSTRUCT         (222)
 
 // define your custom subscripts below like this
 // #define MOVE_SUBSCRIPT_PTR_CUSTOM_1 (MAX_BASE_SUBSCRIPT_PTR_NUM + 1)

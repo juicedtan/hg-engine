@@ -250,7 +250,6 @@ const u16 ParentalBondSingleStrikeMovesList[] = {
     MOVE_RAZOR_WIND,
     MOVE_SHADOW_FORCE,
     MOVE_SKULL_BASH,
-    MOVE_SKY_ATTACK,
     MOVE_SKY_DROP,
     MOVE_SOLAR_BEAM,
     MOVE_SOLAR_BLADE,
@@ -1840,7 +1839,8 @@ int CalcCritical(void *bw, struct BattleStruct *sp, int attacker, int defender, 
 #ifdef DEBUG_BATTLE_SCENARIOS
         attackerHasLaserFocus // only allow crits with Laser Focus
 #else
-        BattleRand(bw) % CriticalRateTable[temp] == 0
+        // custom: a move with a high critical-hit ratio has 1 in 6 on its own, not 1 in 8
+        BattleRand(bw) % ((temp == 1 && critical_count > 0) ? 6 : CriticalRateTable[temp]) == 0
 #endif
         || (ability == ABILITY_MERCILESS && (defender_condition & STATUS_POISON_ALL))
         || (sp->moveTbl[sp->current_move_index].effect == MOVE_EFFECT_ALWAYS_CRITICAL)
@@ -4675,7 +4675,8 @@ void LONG_CALL HandleTransform(struct BattleStruct *sp)
 
 BOOL LONG_CALL ShouldPreventMonCapture(struct BattleSystem *bsys)
 {
-    return BattleTypeGet(bsys) & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_TOTEM);
+    // custom: the full-grown dragons at the Sinjoh Ruins only test your strength (FLAG_DRAGON_TRIAL in data/scr_seq/story_flags.inc)
+    return (BattleTypeGet(bsys) & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_TOTEM)) || CheckScriptFlag(2625);
 }
 
 BOOL LONG_CALL ov07_02232F60(void *ballData, s32 ballAnim_Unused);

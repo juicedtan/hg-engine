@@ -8,7 +8,7 @@
 //Sky attack
 
 a010_143:
-    checkturn _0010, _0460
+    checkturn _0460, _0460 // custom: no charge turn any more
     end
 _0010:
     initspriteresource

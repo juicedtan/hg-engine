@@ -516,6 +516,9 @@ u32 LONG_CALL MoldBreakerAbilityCheckInternal(int attacker, int defender, int at
 {
     BOOL ret = FALSE;
 
+    if ((u32)defenderAbility != ability) { // custom: the check below reads a file from the ROM, only do that for an ability that is there
+        return FALSE;
+    }
     if ((attacker == defender) || !AbilityIsIgnoredByMoldBreaker(ability)) {
         return (u32)defenderAbility == ability;
     }
@@ -664,6 +667,7 @@ BOOL IsMoveAffectedByKingsRock(struct BattleStruct *sp, u32 move)
         case MOVE_EFFECT_HIT_TWICE_AND_FLINCH:
         case MOVE_EFFECT_FLINCH_HIT:
         case MOVE_EFFECT_CHARGE_TURN_HIGH_CRIT_FLINCH:
+        case MOVE_EFFECT_HIGH_CRITICAL_FLINCH_HIT:
         case MOVE_EFFECT_FLINCH_DOUBLE_DAMAGE_FLY_OR_BOUNCE:
         case MOVE_EFFECT_FLINCH_MINIMIZE_DOUBLE_HIT:
         case MOVE_EFFECT_ALWAYS_FLINCH_FIRST_TURN_ONLY:

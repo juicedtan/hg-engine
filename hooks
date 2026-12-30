@@ -21,6 +21,9 @@
 
 arm9 GetMonSpriteCharAndPlttNarcIdsEx 020701E4
 arm9 GetMonPicHeightBySpeciesGenderForm 020708D8
+# battle sprites of up to 96x96 (src/big_sprites.c)
+arm9 BigSprite_Part_hook 02008334 1
+arm9 BigSprite_Whole_hook 020083A4 2
 arm9 PokeOtherFormMonsNoGet 08072634 2
 arm9 PokeIconSpriteIndex 080741BC 3
 arm9 BoxPokemon_IconFormOffset 080742CC 1
@@ -609,6 +612,13 @@ arm9 ScrCmd_WildBattle 02043E5C 1
 0012 ov12_0225C7AC_SkipInvalid 0225C7AC 2
 0012 ov12_0225BB7C_SkipInvalid 0225BB7C 2
 0012 ov12_0225BFC2_SkipInvalid 0225BFC2 2
+
+#ifndef DEBUG_BATTLE_SCENARIOS
+# custom: smarter trainers (src/battle/ai.c, src/individual/TrainerAI.c)
+0010 TrainerAI_Main 0221BEF4 2
+0010 TrainerAI_PickCommand 022205BC 2
+0012 TrainerAI_PostKOSwitchIn 02258800 2
+#endif
 
 #ifdef DEBUG_BATTLE_SCENARIOS
 0010 TestBattle_AISelectMove 0221BEF4 2

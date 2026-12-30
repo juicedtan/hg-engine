@@ -14,6 +14,7 @@
 .include "asm/include/movements.inc"
 .include "asm/include/rankings.inc"
 .include "asm/include/spawns.inc"
+.include "data/scr_seq/story_flags.inc"
 .include "asm/include/std_scripts.inc"
 .include "asm/include/trainers.inc"
 
@@ -116,10 +117,21 @@ _00E4:
 	step 75, 1
 	step_end
 
+// custom: the Azure Flute, after Red
+_flute:
+	msgbox_extern 40, 236
+	giveitem_no_check ITEM_AZURE_FLUTE, 1
+	setflag FLAG_GOT_FLUTE
+	msgbox_extern 40, 237
+	goto _0366
+
 scr_seq_D24R0102_001:
 	play_se SEQ_SE_DP_SELECT
 	lockall
 	faceplayer
+	goto_if_set FLAG_GOT_FLUTE, _no_flute
+	goto_if_defeated 260, _flute
+_no_flute:
 	compare VAR_UNOWN_REPORT_LEVEL, 8
 	goto_if_eq _033C
 	compare VAR_UNOWN_REPORT_LEVEL, 7

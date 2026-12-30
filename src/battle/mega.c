@@ -645,6 +645,60 @@ const struct MegaStruct sMegaTable[] = {
         .targetForm = 1,
         .baseForm = 0,
     },
+    {
+        .monindex = SPECIES_TYPHLOSION,
+        .itemindex = ITEM_TYPHLOSIONITE,
+        .targetForm = 2,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_TYPHLOSION,
+        .itemindex = ITEM_TYPHLOSIONITE,
+        .targetForm = 3,
+        .baseForm = 1,
+    }, // Hisuian
+    {
+        .monindex = SPECIES_CLAWITZER,
+        .itemindex = ITEM_CLAWITZITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_TINKATON,
+        .itemindex = ITEM_TINKATONITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_CRYOGONAL,
+        .itemindex = ITEM_CRYOGONITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_DODRIO,
+        .itemindex = ITEM_DODRIONITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_TORTERRA,
+        .itemindex = ITEM_TORTERRANITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_INFERNAPE,
+        .itemindex = ITEM_INFERNITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_EMPOLEON,
+        .itemindex = ITEM_EMPOLEONITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
 };
 
 const struct MegaStructMove sMegaMoveTable[] = {

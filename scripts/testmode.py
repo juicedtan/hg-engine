@@ -10,7 +10,7 @@ ROM, ENC = 'rom.nds', 'data/Encounters.c'
 ELM = 'data/scr_seq/scr_seq_00843_testmode_elm.s'  # script 843 is Elm's lab, entry 0 is talking to Elm
 SAVED, HOOK, EXCLUDE = '.git/testmode_Encounters.c', '.git/hooks/pre-commit', '.git/info/exclude'
 MARK = '# made by testmode.py'
-FLAG, MENU, MEGA = 'include/testmode_on.h', 'src/party_menu.c', 'src/battle/mega.c'; UNOWN = 'src/unown_tracker.c'; BOSS = 'data/scr_seq/scr_seq_00003_commonscript.s', 'src/script_new_cmds.c', 'src/route_weather.c'  # adds Shiny Swap to the party menu
+FLAG, MENU, MEGA = 'include/testmode_on.h', 'src/party_menu.c', 'src/battle/mega.c'; UNOWN = 'src/field/unown_tracker.c'; BOSS = 'data/scr_seq/scr_seq_00003_commonscript.s', 'src/script_new_cmds.c', 'src/route_weather.c', 'src/field/enemy_party.c'  # adds Shiny Swap to the party menu
 HOOKS, HOOK_MARK = 'hooks', '# test mode, scripts/testmode.py takes these away again'
 FLY = ['arm9 TestMode_FlypointFlagAction 02066930 3', 'arm9 TestMode_GetMapUnlockLevel 0202EE70 1', '0101 TestMode_FlyAnywhere 021EA804 3']  # src/party_menu.c
 ELM_START = struct.pack('<HHHH', 73, 1500, 96, 104)  # play_se select, lockall, faceplayer
@@ -58,6 +58,23 @@ testmode_has_center:
     giveitem_no_check ITEM_MAGMORTARITE, 1
     giveitem_no_check ITEM_ELECTIVIRITE, 1
     giveitem_no_check ITEM_HAXORITE, 1
+    giveitem_no_check ITEM_TYPHLOSIONITE, 1
+    giveitem_no_check ITEM_CLAWITZITE, 1
+    giveitem_no_check ITEM_TINKATONITE, 1
+    giveitem_no_check ITEM_CRYOGONITE, 1
+    giveitem_no_check ITEM_DODRIONITE, 1
+    giveitem_no_check ITEM_TORTERRANITE, 1
+    giveitem_no_check ITEM_INFERNITE, 1
+    giveitem_no_check ITEM_EMPOLEONITE, 1
+    giveitem_no_check ITEM_DRAGON_SCALE, 1
+    giveitem_no_check ITEM_MEWTWO_ARMOR, 1
+    giveitem_no_check ITEM_ADAMANT_CRYSTAL, 1
+    hasitem ITEM_AZURE_FLUTE, 1, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne testmode_has_flute
+    giveitem_no_check ITEM_GS_BALL, 1
+    giveitem_no_check ITEM_AZURE_FLUTE, 1
+testmode_has_flute:
     giveitem_no_check ITEM_ASH_ROCK, 1
     giveitem_no_check ITEM_TM117, 1
     closemsg
@@ -124,7 +141,7 @@ def on(args):
         if p not in ex.split('\n'): ex = ex.rstrip('\n') + '\n' + p + '\n'
     write(EXCLUDE, ex)
     write(HOOK, '#!/bin/sh\n%s\necho "STOP: test mode is on. Run: python3 scripts/testmode.py off"\nexit 1\n' % MARK); os.chmod(HOOK, 0o755)
-    print('Test mode is ON. Talk to Elm for a Pocket Center (heals, opens the PC and the training menu), 10 Master Balls, 100 Rare Candies, a Frosted Orb, a Kommonite, a Jynxite, a Kingdranite, a Magmortarite, an Electivirite, a Haxorite and TM117 Hyper Voice. Every Pokemon can Fly anywhere from the party menu. Megas are unlocked. BOSS TEST in the Pocket Center starts any boss battle, and TEST WEATHER in there sets the weather of the routes. The Ruins of Alph researcher puts all 28 Unown in your PC.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
+    print('Test mode is ON. Talk to Elm for a Pocket Center (heals, opens the PC and the training menu), 10 Master Balls, 100 Rare Candies, a Frosted Orb, a Kommonite, a Jynxite, a Kingdranite, a Magmortarite, an Electivirite, a Haxorite, a Typhlosionite, a Clawitzite, a Tinkatonite, a Cryogonite, a Dodrionite, a Torterranite, an Infernite, an Empoleonite, a Dragon Scale, the Mewtwo Armor, an Adamant Crystal, TM117 Hyper Voice, the GS Ball and the Azure Flute. Every Pokemon can Fly anywhere from the party menu. Megas are unlocked. BOSS TEST in the Pocket Center starts any boss battle, and TEST WEATHER in there sets the weather of the routes. The Ruins of Alph researcher puts all 28 Unown in your PC.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
     print('Now run: make -j4')
 
 if __name__ == '__main__':
