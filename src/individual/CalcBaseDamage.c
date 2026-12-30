@@ -1210,6 +1210,11 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
                 attackModifier = QMul_RoundUp(attackModifier, UQ412__1_5);
             }
 
+            // custom Asteroid Belt: 1.2x Rock
+            if (AttackingMon.ability == ABILITY_ASTEROID_BELT && (movetype == TYPE_ROCK)) {
+                attackModifier = QMul_RoundUp(attackModifier, UQ412__1_2);
+            }
+
             // custom Soul Linked: 1.3x Dragon and Psychic
             if (AttackingMon.ability == ABILITY_SOUL_LINKED && (movetype == TYPE_DRAGON || movetype == TYPE_PSYCHIC)) {
                 attackModifier = QMul_RoundUp(attackModifier, UQ412__1_3);

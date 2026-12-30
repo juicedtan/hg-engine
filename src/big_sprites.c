@@ -6,7 +6,9 @@
 // second cell, which tells the code below to put the pieces together again.
 
 #include "../include/types.h"
+#include "../include/constants/species.h"
 #include "../include/pokepic.h"
+#include "../include/system.h"
 
 #define RAW_CHAR_DATA(manager) (*(u8 **)((u8 *)(manager) + 0x2FC))
 
@@ -30,6 +32,22 @@ static const struct BigPiece sPieces[] = {
     { 8, 16, 80, 80, 0, 0, 0 }, // the middle comes last and leaves things the way the game expects
 };
 
+// these keep switching between their two pictures while they stand still, so that what floats around them never stops
+static const u16 sFloatingSpecies[] = {
+    SPECIES_MEGA_TYPHLOSION_HISUIAN, // its spirit flames
+    SPECIES_MEGA_MINIOR, // its asteroid belt
+};
+
+static BOOL IsFloating(Pokepic *pic)
+{
+    for (u32 i = 0; i < NELEMS(sFloatingSpecies); i++) {
+        if (pic->template.charDataID / 6 == sFloatingSpecies[i]) {
+            return TRUE;
+        }
+    }
+    return FALSE;
+}
+
 // a = x, y, z, w, h, u0, v0, u1, v1 of the 80x80 picture (or the part of it that shows), uv = the two cells
 void __attribute__((long_call)) BigSprite_Draw(int *a, Pokepic *pic, void *manager, const int (*uv)[4])
 {
@@ -41,6 +59,11 @@ void __attribute__((long_call)) BigSprite_Draw(int *a, Pokepic *pic, void *manag
     } else if (mark[3] == 0x5A && mark[2] == 0x3C && mark[1] == 0xF1 && mark[0] == 0x8E) {
         flipped = TRUE;
     } else {
+        if (!pic->animActive && pic->whichAnim == 0 && gSystem.vblankCounter % 48 >= 24 && IsFloating(pic)) {
+            for (u32 i = 5; i < 9; i++) {
+                a[i] += uv[1][(i - 5) & 1] - uv[0][(i - 5) & 1];
+            }
+        }
         DrawSpriteFast(a[0], a[1], a[2], a[3], a[4], a[5], a[6], a[7], a[8]);
         return;
     }

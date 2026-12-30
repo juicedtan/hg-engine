@@ -2701,3 +2701,4 @@ Dodrionite
 Torterranite
 Infernite
 Empoleonite
+Miniorite

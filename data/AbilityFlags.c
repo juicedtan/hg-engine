@@ -329,4 +329,5 @@ const AbilityFlags UNUSED sAbilityFlags[] = {
     [ABILITY_SOUL_LINKED] = { .ignoredByMoldBreaker = TRUE, .disabledByNeutralizingGas = TRUE },
     [ABILITY_WISH_MAKER] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_RESOLVE] = { .disabledByNeutralizingGas = TRUE },
+    [ABILITY_ASTEROID_BELT] = { .disabledByNeutralizingGas = TRUE },
 };

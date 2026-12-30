@@ -712,6 +712,90 @@ const struct MegaStruct sMegaTable[] = {
         .targetForm = 4,
         .baseForm = 2,
     }, // Dawn Wings
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 0,
+    }, // every color, with and without its shell
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 1,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 2,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 3,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 4,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 5,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 6,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 7,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 8,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 9,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 10,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 11,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 12,
+    },
+    {
+        .monindex = SPECIES_MINIOR,
+        .itemindex = ITEM_MINIORITE,
+        .targetForm = 14,
+        .baseForm = 13,
+    },
 };
 
 const struct MegaStructMove sMegaMoveTable[] = {

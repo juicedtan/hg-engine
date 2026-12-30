@@ -987,6 +987,13 @@ void LONG_CALL BattleFormChange(int client, int form_no, void *bw, struct Battle
     void *pp2;
 
     pp2 = BattleWorkPokemonParamGet(bw, client, sp->sel_mons_no[client]);
+    if (sp->battlemon[client].species == SPECIES_MINIOR && form_no == FORM_MINIOR_MEGA) { // custom: all colors share one mega, remember which one it was
+        u32 oldForm = GetMonData(pp2, MON_DATA_FORM, NULL);
+        if (oldForm < FORM_MINIOR_MEGA) {
+            u16 reserved = (GetMonData(pp2, MON_DATA_RESERVED_114, NULL) & ~DUMMY_P2_2_MINIOR_COLOR) | ((oldForm % 7) << DUMMY_P2_2_MINIOR_COLOR_SHIFT);
+            SetMonData(pp2, MON_DATA_RESERVED_114, &reserved);
+        }
+    }
     SetMonData(pp2, MON_DATA_FORM, &form_no);
 
     RecalcPartyPokemonStats(pp2);

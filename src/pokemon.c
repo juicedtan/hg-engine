@@ -1243,6 +1243,10 @@ bool8 LONG_CALL RevertFormChange(struct PartyPokemon *pp, u16 species, u8 form_n
         // Form
         ReadFromNarcMemberByIdPair(&work, ARC_CODE_ADDONS, CODE_ADDON_FORM_REVERSION_MAPPING, sizeof(u16) * (newSpecies - SPECIES_MEGA_START), sizeof(u16));
 
+        if (species == SPECIES_MINIOR && form_no == FORM_MINIOR_MEGA) { // custom: back to its own color
+            work = (GetMonData(pp, MON_DATA_RESERVED_114, NULL) & DUMMY_P2_2_MINIOR_COLOR) >> DUMMY_P2_2_MINIOR_COLOR_SHIFT;
+        }
+
         SetMonData(pp, MON_DATA_FORM, &work);
         correct_zacian_zamazenta_kyurem_moves_for_form(pp, work, 0);
         RecalcPartyPokemonStats(pp);

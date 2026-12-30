@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Test mode for looking at Pokemon in game. Nothing it does can be committed by accident.
-  python3 scripts/testmode.py on                          Professor Elm gives 10 Master Balls when you talk to him
+  python3 scripts/testmode.py on                          Professor Elm gives Master Balls, Rare Candies and the items in NOW below
   python3 scripts/testmode.py on 50 HAXORUS MELOETTA      the same, and Route 29 grass has these at level 50 (up to 12)
+  python3 scripts/testmode.py on 50 HAXORUS ITEM_HAXORITE  Elm gives these items instead of the ones in NOW
   python3 scripts/testmode.py off                         puts everything back
 After "on", run: make -j4          After "off", run: make clean && make -j4"""
 import os, re, struct, subprocess, sys
+
+# the items of the current test. Every new test replaces them, so Elm never hands out old ones
+NOW = ['ITEM_MINIORITE']
 
 ROM, ENC = 'rom.nds', 'data/Encounters.c'
 ELM = 'data/scr_seq/scr_seq_00843_testmode_elm.s'  # script 843 is Elm's lab, entry 0 is talking to Elm
@@ -21,11 +25,17 @@ def write(p, t):
     os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8', newline='').write(t)
 
-def elm_source(old):
+def elm_source(old, items):
     """Same script file as the ROM has, except that entry 0 gives the balls first and then carries on as normal."""
     start = 4 + struct.unpack_from('<i', old, 0)[0]
     if not 0 < start < len(old) - 8 or old[start:start + 8] != ELM_START: stop("Elm's script in rom.nds looks different.")
     rest = '\n'.join('    .byte ' + ', '.join(map(str, old[i:i + 16])) for i in range(4, len(old), 16))
+    give = ''.join('''    hasitem %s, 1, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne testmode_has_%d
+    giveitem_no_check %s, 1
+testmode_has_%d:
+''' % (x, n, x, n) for n, x in enumerate(items))
     return '''// made by scripts/testmode.py, never commit this
 .include "asm/include/interop_macros.inc"
 .include "asm/include/scriptmacros.inc"
@@ -51,40 +61,19 @@ testmode_elm:
 testmode_has_center:
     giveitem_no_check ITEM_MASTER_BALL, 10
     giveitem_no_check ITEM_RARE_CANDY, 100
-    giveitem_no_check ITEM_FROSTED_ORB, 1
-    giveitem_no_check ITEM_KOMMONIUM_Z_ITEM, 1
-    giveitem_no_check ITEM_JYNXITE, 1
-    giveitem_no_check ITEM_KINGDRANITE, 1
-    giveitem_no_check ITEM_MAGMORTARITE, 1
-    giveitem_no_check ITEM_ELECTIVIRITE, 1
-    giveitem_no_check ITEM_HAXORITE, 1
-    giveitem_no_check ITEM_TYPHLOSIONITE, 1
-    giveitem_no_check ITEM_CLAWITZITE, 1
-    giveitem_no_check ITEM_TINKATONITE, 1
-    giveitem_no_check ITEM_CRYOGONITE, 1
-    giveitem_no_check ITEM_DODRIONITE, 1
-    giveitem_no_check ITEM_TORTERRANITE, 1
-    giveitem_no_check ITEM_INFERNITE, 1
-    giveitem_no_check ITEM_EMPOLEONITE, 1
-    giveitem_no_check ITEM_DRAGON_SCALE, 1
-    giveitem_no_check ITEM_MEWTWO_ARMOR, 1
-    giveitem_no_check ITEM_ADAMANT_CRYSTAL, 1
-    giveitem_no_check ITEM_LUSTROUS_GLOBE, 1
-    giveitem_no_check ITEM_N_SOLARIZER_FUSE, 1
-    giveitem_no_check ITEM_N_LUNARIZER_FUSE, 1
-    giveitem_no_check ITEM_ULTRANECROZIUM_Z_ITEM, 1
-    hasitem ITEM_AZURE_FLUTE, 1, VAR_SPECIAL_RESULT
-    compare VAR_SPECIAL_RESULT, 0
-    goto_if_ne testmode_has_flute
-    giveitem_no_check ITEM_GS_BALL, 1
-    giveitem_no_check ITEM_AZURE_FLUTE, 1
-testmode_has_flute:
-    giveitem_no_check ITEM_ASH_ROCK, 1
-    giveitem_no_check ITEM_TM117, 1
-    closemsg
+%s    closemsg
     goto orig + %d
     .balign 4, 0
-''' % (rest, start + 8)
+''' % (rest, give, start + 8)
+
+def item(name):
+    """the name of the item in the game, stops if there is no such item"""
+    env = {}
+    for n, v in re.findall(r'#define (\w+)[ \t]+([^/\r\n]+)', read('include/constants/item.h')):
+        try: env[n] = eval(v, {'__builtins__': {}}, env)
+        except Exception: pass
+    if not isinstance(env.get(name), int): stop('there is no ' + name)
+    return read('data/text/222.txt').replace('\r\n', '\n').split('\n')[env[name]]
 
 def species(name):
     name = 'SPECIES_' + name.upper().replace('SPECIES_', '')
@@ -130,7 +119,9 @@ def on(args):
     if os.path.exists(HOOK) and MARK not in read(HOOK): stop('you already have your own git pre-commit hook.')
     import ndspy.narc, ndspy.rom
     scripts = ndspy.narc.NARC(ndspy.rom.NintendoDSRom.fromFile(ROM).getFileByName('a/0/1/2'))
-    source = elm_source(scripts.files[843]); new = None
+    items = [a.upper() for a in args if a.upper().startswith('ITEM_')] or NOW; args = [a for a in args if not a.upper().startswith('ITEM_')]
+    names = [item(x) for x in items]
+    source = elm_source(scripts.files[843], items); new = None
     if args:
         if len(args) < 2 or not args[0].isdigit() or not 1 <= int(args[0]) <= 100 or len(args) > 13:
             stop('write it as: on 50 HAXORUS MELOETTA   (up to 12)')
@@ -145,7 +136,7 @@ def on(args):
         if p not in ex.split('\n'): ex = ex.rstrip('\n') + '\n' + p + '\n'
     write(EXCLUDE, ex)
     write(HOOK, '#!/bin/sh\n%s\necho "STOP: test mode is on. Run: python3 scripts/testmode.py off"\nexit 1\n' % MARK); os.chmod(HOOK, 0o755)
-    print('Test mode is ON. Talk to Elm for a Pocket Center (heals, opens the PC and the training menu), 10 Master Balls, 100 Rare Candies, a Frosted Orb, a Kommonite, a Jynxite, a Kingdranite, a Magmortarite, an Electivirite, a Haxorite, a Typhlosionite, a Clawitzite, a Tinkatonite, a Cryogonite, a Dodrionite, a Torterranite, an Infernite, an Empoleonite, a Dragon Scale, the Mewtwo Armor, an Adamant Crystal, TM117 Hyper Voice, the GS Ball and the Azure Flute. Every Pokemon can Fly anywhere from the party menu. Megas are unlocked. BOSS TEST in the Pocket Center starts any boss battle, and TEST WEATHER in there sets the weather of the routes. The Ruins of Alph researcher puts all 28 Unown in your PC.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
+    print('Test mode is ON. Talk to Elm for a Pocket Center, 10 Master Balls, 100 Rare Candies and: ' + ', '.join(names) + '. Every Pokemon can Fly anywhere from the party menu. Megas are unlocked. BOSS TEST in the Pocket Center starts any boss battle, and TEST WEATHER in there sets the weather of the routes. The Ruins of Alph researcher puts all 28 Unown in your PC.' + (' Route 29: %s at level %s.' % (', '.join(args[1:]), args[0]) if new else ''))
     print('Now run: make -j4')
 
 if __name__ == '__main__':

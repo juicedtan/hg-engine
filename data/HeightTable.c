@@ -1562,4 +1562,5 @@ const HeightTableEntry __data[] =
     [SPECIES_MEGA_TORTERRA] = { 0, 0, 0, 0 },
     [SPECIES_MEGA_INFERNAPE] = { 0, 0, 0, 0 },
     [SPECIES_MEGA_EMPOLEON] = { 0, 0, 0, 0 },
+    [SPECIES_MEGA_MINIOR] = { 0, 0, 0, 0 },
 };

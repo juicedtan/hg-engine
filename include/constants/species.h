@@ -1683,8 +1683,9 @@
 #define SPECIES_MEGA_TORTERRA (MAX_SPECIES_CANONICAL_FORM_NUM + 13)
 #define SPECIES_MEGA_INFERNAPE (MAX_SPECIES_CANONICAL_FORM_NUM + 14)
 #define SPECIES_MEGA_EMPOLEON (MAX_SPECIES_CANONICAL_FORM_NUM + 15)
+#define SPECIES_MEGA_MINIOR (MAX_SPECIES_CANONICAL_FORM_NUM + 16)
 
-#define MAX_SPECIES_INCLUDING_FORMS (SPECIES_MEGA_EMPOLEON)
+#define MAX_SPECIES_INCLUDING_FORMS (SPECIES_MEGA_MINIOR)
 
 // these forms are not "real forms" that need full movesets,
 // but are used as constants for overworld mons that aren't significant form differences that require different entries

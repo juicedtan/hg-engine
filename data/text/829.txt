@@ -16,3 +16,4 @@ a {COLOR 255}Dodrionite{COLOR 0}
 a {COLOR 255}Torterranite{COLOR 0}
 an {COLOR 255}Infernite{COLOR 0}
 an {COLOR 255}Empoleonite{COLOR 0}
+a {COLOR 255}Miniorite{COLOR 0}

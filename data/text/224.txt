@@ -16,3 +16,4 @@
 {COLOR 255}Torterranites{COLOR 0}
 {COLOR 255}Infernites{COLOR 0}
 {COLOR 255}Empoleonites{COLOR 0}
+{COLOR 255}Miniorites{COLOR 0}

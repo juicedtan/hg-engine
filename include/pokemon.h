@@ -32,6 +32,9 @@
 #define DUMMY_P2_2_SPEED_IV_OVERRIDE      (0x0200)
 #define DUMMY_P2_2_SP_ATTACK_IV_OVERRIDE  (0x0400)
 #define DUMMY_P2_2_SP_DEFENSE_IV_OVERRIDE (0x0800)
+#define DUMMY_P2_2_MINIOR_COLOR_SHIFT     (12) // custom: 3 bits, the color a Mega Minior goes back to
+#define DUMMY_P2_2_MINIOR_COLOR           (0x7000)
+#define FORM_MINIOR_MEGA                  (14)
 
 #define MOVE_APPEND_FULL 0xFFFFu
 

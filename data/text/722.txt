@@ -324,3 +324,4 @@ Skips charging turns and\nstretches field effects.
 Boosts Dragon and\nPsychic moves. Floats.
 Wishes every 3 turns.\nSwitching cures status.
 Raises Sp. Atk each time\nit knocks out a foe.
+Contact hurts attackers.\nBoosts Rock moves.
