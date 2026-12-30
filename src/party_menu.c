@@ -58,12 +58,38 @@ u32 GetShinySwapPID(struct PartyPokemon *mon)
     return pid;
 }
 
+#define NARC_FILE_ABILITY_NAMES 720
+#define MSG_CHANGED_FORME       188
+#define MSG_ARMOR_ON            231
+#define MSG_ARMOR_OFF           232
+
+// custom: puts the name of the mon's Ability in the second blank of the next message
+static void BufferMonAbilityName(struct PartyMenu *partyMenu, struct PartyPokemon *mon)
+{
+    MsgData *names = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, ARC_MSG_DATA, NARC_FILE_ABILITY_NAMES, HEAP_ID_PARTY_MENU);
+    String *name = NewString_ReadMsgData(names, GetMonData(mon, MON_DATA_ABILITY, NULL));
+    SetStringAsPlaceholder(partyMenu->msgFormat, 1, name, NULL);
+    String_Delete(name);
+    DestroyMsgData(names);
+}
+
+// custom: the message after a form change from an item (UseItemMonAttrLoadDiffMessage_hook). The Mewtwo Armor also tells the new Ability
+u32 LONG_CALL PartyMenu_GetFormChangeMessage(struct PartyMenu *partyMenu)
+{
+    struct PartyPokemon *mon = Party_GetMonByIndex(partyMenu->args->party, partyMenu->partyMonIndex);
+
+    if (partyMenu->args->itemId != ITEM_MEWTWO_ARMOR) {
+        return MSG_CHANGED_FORME;
+    }
+    BufferMonAbilityName(partyMenu, mon);
+    return GetMonData(mon, MON_DATA_FORM, NULL) != 0 ? MSG_ARMOR_ON : MSG_ARMOR_OFF;
+}
+
 #if __has_include("../include/testmode_on.h")
 #define TESTMODE_SHINY_SWAP
 #define PARTY_MON_CONTEXT_MENU_ABILITY_SWAP (PARTY_MON_CONTEXT_MENU_MAX + 2)
 #define MSG_ABILITY_SWAP                    229
 #define MSG_ABILITY_IS_NOW                  230
-#define NARC_FILE_ABILITY_NAMES             720
 void LONG_CALL PartyMonContextMenuAction_AbilitySwap(struct PartyMenu *partyMenu, int *pState);
 #define PARTY_MON_CONTEXT_MENU_SHINY_SWAP (PARTY_MON_CONTEXT_MENU_MAX + 1)
 #define MSG_SHINY_SWAP                    227
@@ -420,11 +446,7 @@ void LONG_CALL PartyMonContextMenuAction_AbilitySwap(struct PartyMenu *partyMenu
         }
     }
 
-    MsgData *names = NewMsgDataFromNarc(MSGDATA_LOAD_LAZY, ARC_MSG_DATA, NARC_FILE_ABILITY_NAMES, HEAP_ID_PARTY_MENU);
-    String *name = NewString_ReadMsgData(names, GetMonData(mon, MON_DATA_ABILITY, NULL));
-    SetStringAsPlaceholder(partyMenu->msgFormat, 1, name, NULL);
-    String_Delete(name);
-    DestroyMsgData(names);
+    BufferMonAbilityName(partyMenu, mon);
     PlaySE(SEQ_SE_PL_W363);
     PartyMenu_PrintSwapMessageAndStay(partyMenu, pState, mon, MSG_ABILITY_IS_NOW);
 }

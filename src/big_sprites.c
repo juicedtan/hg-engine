@@ -26,6 +26,7 @@ static const struct BigPiece sPieces[] = {
     { 88, 16, 8, 80, 1, 8, 0 },
     { 0, 0, 64, 16, 1, 16, 0 },
     { 64, 0, 32, 16, 1, 16, 16 },
+    { 8, 16, 4, 1, 1, 64, 40 }, // the game unlocks a sprite with its first 4 pixels, those always have to be empty
     { 8, 16, 80, 80, 0, 0, 0 }, // the middle comes last and leaves things the way the game expects
 };
 

@@ -151,7 +151,7 @@ This is a crystallized form of Z-Power.\nIt upgrades Lycanroc’s Stone Edge\nto
 This is a crystallized form of Z-Power.\nIt upgrades Kommo-o’s Clanging Scales\nto a Z-Move.
 It converts Z-Power into crystals that\nupgrade Solgaleo’s Sunsteel Strike\nto a Z-Move.
 It converts Z-Power into crystals that\nupgrade Lunala’s Moongeist Beam\nto a Z-Move.
-It’s a crystal that turns Necrozma\nfused with Solgaleo or Lunala into\na new form.
+A fragment of the light Necrozma lost.\nHave a fused Necrozma hold it, and it\ncan use Ultra Burst during battle.
 It converts Z-Power into crystals that\nupgrade Mimikyu’s Play Rough to\na Z-Move.
 It converts Z-Power into crystals that\nupgrade Lycanroc’s Stone Edge\nto a Z-Move.
 It converts Z-Power into crystals that\nupgrade Kommo-o’s Clanging Scales\nto a Z-Move.
@@ -165,8 +165,8 @@ A pressed flower petal you receive from\nSophocles during Mina’s trial. The go
 A pressed flower petal you receive from\nNanu during Mina’s trial. The goal is to\ncollect seven different kinds of petals.
 A flower made of the petals you received\nfrom captains. It’s proof that your growth\nhas been recognized by them.
 A novelty badge that you can receive at\nthe Kantonian Gym. Rumor has it that it\nimitates the Badge of a Gym somewhere.
-A machine to fuse Necrozma, which\nneeds light, and Solgaleo.
-A machine to fuse Necrozma, which\nneeds light, and Lunala.
+A machine that changes Necrozma.\nUse it to turn Necrozma into its Dusk Mane\nform, and use it again to undo it.
+A machine that changes Necrozma.\nUse it to turn Necrozma into its Dawn Wings\nform, and use it again to undo it.
 A machine to separate Necrozma,\nwhich needed light, from Solgaleo.
 A machine to separate Necrozma,\nwhich needed light, from Lunala.
 The Normalium Z you were entrusted with\nby Ilima. You were asked to place it on the\npedestal at the back of Verdant Cavern.

@@ -229,3 +229,5 @@ Shiny Swap
 {STRVAR_1 0, 0, 0}’s colors changed!\r
 Ability Swap
 {STRVAR_1 0, 0, 0}’s Ability is now\n{STRVAR_1 5, 1, 0}!\r
+{STRVAR_1 0, 0, 0} put on the armor!\nIts Ability is now {STRVAR_1 5, 1, 0}!\r
+{STRVAR_1 0, 0, 0} took off the armor!\nIts Ability is now {STRVAR_1 5, 1, 0}!\r

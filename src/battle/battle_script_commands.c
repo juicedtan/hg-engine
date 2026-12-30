@@ -2957,11 +2957,7 @@ BOOL btl_scr_cmd_FD_trymegaorultraburstduringpursuit(void *bw, struct BattleStru
 
         newBS.needMega[sp->attack_client] = MEGA_NO_NEED;
         sp->battlerIdTemp = sp->attack_client;
-        if (CheckCanSpeciesMegaEvolveByMove(sp, sp->attack_client)) {
-            script = BATTLE_SUBSCRIPT_HANDLE_MOVE_MEGA_EVOLUTION;
-        } else {
-            script = BATTLE_SUBSCRIPT_HANDLE_MEGA_EVOLUTION;
-        }
+        script = GetMegaEvolutionSubscript(sp, sp->attack_client);
     }
 
     if (script) {

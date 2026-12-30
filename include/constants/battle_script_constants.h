@@ -565,6 +565,7 @@
 #define BATTLE_SUBSCRIPT_SHELL_TRAP_FAIL                        (555)
 #define BATTLE_SUBSCRIPT_SPECTRAL_THIEF                         (556)
 #define BATTLE_SUBSCRIPT_SHIELDS_DOWN                           (557) // custom: Minior
+#define BATTLE_SUBSCRIPT_ULTRA_BURST                            (558) // custom: Necrozma
 
 #define MAX_BASE_SUBSCRIPT_NUM 538
 

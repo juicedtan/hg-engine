@@ -3,6 +3,7 @@
 #include "mega.h"
 
 #include "constants/ability.h"
+#include "constants/battle_script_constants.h"
 #include "constants/file.h"
 #include "constants/item.h"
 #include "constants/moves.h"
@@ -699,6 +700,18 @@ const struct MegaStruct sMegaTable[] = {
         .targetForm = 1,
         .baseForm = 0,
     },
+    {
+        .monindex = SPECIES_NECROZMA,
+        .itemindex = ITEM_ULTRANECROZIUM_Z_ITEM, // the Ultra Fragment
+        .targetForm = 3,
+        .baseForm = 1,
+    }, // Dusk Mane
+    {
+        .monindex = SPECIES_NECROZMA,
+        .itemindex = ITEM_ULTRANECROZIUM_Z_ITEM,
+        .targetForm = 4,
+        .baseForm = 2,
+    }, // Dawn Wings
 };
 
 const struct MegaStructMove sMegaMoveTable[] = {
@@ -937,4 +950,16 @@ BOOL IsMegaSpeciesByMove(u32 species, u32 form)
 #endif // MEGA_EVOLUTIONS
 
     return FALSE;
+}
+
+// custom: the script that shows the change, Necrozma has its own messages
+u32 LONG_CALL GetMegaEvolutionSubscript(struct BattleStruct *sp, u32 client)
+{
+    if (sp->battlemon[client].species == SPECIES_NECROZMA) {
+        return BATTLE_SUBSCRIPT_ULTRA_BURST;
+    }
+    if (CheckCanSpeciesMegaEvolveByMove(sp, client)) {
+        return BATTLE_SUBSCRIPT_HANDLE_MOVE_MEGA_EVOLUTION;
+    }
+    return BATTLE_SUBSCRIPT_HANDLE_MEGA_EVOLUTION;
 }

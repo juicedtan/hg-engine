@@ -601,6 +601,7 @@ void LoadIconChangeAnim(struct IconFormChangeData *work, struct PartyPokemon *mo
         case SPECIES_MEWTWO: // custom: see sFormItems
         case SPECIES_DIALGA:
         case SPECIES_PALKIA:
+        case SPECIES_NECROZMA:
             work->duration = 35;
             work->fileId = 1;
             break;
@@ -626,6 +627,7 @@ void _EmitParticles(struct IconFormChangeData *partyMenu)
         case SPECIES_MEWTWO: // custom: see sFormItems
         case SPECIES_DIALGA:
         case SPECIES_PALKIA:
+        case SPECIES_NECROZMA:
             QueueEmitterWithCallback(partyMenu->particleSystem, 0, particleEmitCallback, partyMenu);
             QueueEmitterWithCallback(partyMenu->particleSystem, 1, particleEmitCallback, partyMenu);
             PlaySE(SEQ_SE_PL_W363);

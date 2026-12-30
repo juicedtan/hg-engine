@@ -116446,6 +116446,164 @@
       "MOVE_ZEN_HEADBUTT"
     ]
   },
+  "SPECIES_NECROZMA_DUSK_MANE": {
+    "LevelMoves": [
+      {
+        "Level": 1,
+        "Move": "MOVE_SUNSTEEL_STRIKE"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_CONFUSION"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_METAL_CLAW"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_MORNING_SUN"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_MOONLIGHT"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_CHARGE_BEAM"
+      },
+      {
+        "Level": 8,
+        "Move": "MOVE_STEALTH_ROCK"
+      },
+      {
+        "Level": 16,
+        "Move": "MOVE_SLASH"
+      },
+      {
+        "Level": 24,
+        "Move": "MOVE_NIGHT_SLASH"
+      },
+      {
+        "Level": 32,
+        "Move": "MOVE_PSYCHO_CUT"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_STORED_POWER"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_ROCK_BLAST"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_IRON_DEFENSE"
+      },
+      {
+        "Level": 64,
+        "Move": "MOVE_POWER_GEM"
+      },
+      {
+        "Level": 68,
+        "Move": "MOVE_SUNSTEEL_STRIKE"
+      },
+      {
+        "Level": 72,
+        "Move": "MOVE_PHOTON_GEYSER"
+      },
+      {
+        "Level": 80,
+        "Move": "MOVE_GRAVITY"
+      },
+      {
+        "Level": 88,
+        "Move": "MOVE_PRISMATIC_LASER"
+      }
+    ],
+    "MachineMoves": [],
+    "EggMoves": [],
+    "TutorMoves": []
+  },
+  "SPECIES_NECROZMA_DAWN_WINGS": {
+    "LevelMoves": [
+      {
+        "Level": 1,
+        "Move": "MOVE_MOONGEIST_BEAM"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_CONFUSION"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_METAL_CLAW"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_MORNING_SUN"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_MOONLIGHT"
+      },
+      {
+        "Level": 1,
+        "Move": "MOVE_CHARGE_BEAM"
+      },
+      {
+        "Level": 8,
+        "Move": "MOVE_STEALTH_ROCK"
+      },
+      {
+        "Level": 16,
+        "Move": "MOVE_SLASH"
+      },
+      {
+        "Level": 24,
+        "Move": "MOVE_NIGHT_SLASH"
+      },
+      {
+        "Level": 32,
+        "Move": "MOVE_PSYCHO_CUT"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_STORED_POWER"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_ROCK_BLAST"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_IRON_DEFENSE"
+      },
+      {
+        "Level": 64,
+        "Move": "MOVE_POWER_GEM"
+      },
+      {
+        "Level": 68,
+        "Move": "MOVE_MOONGEIST_BEAM"
+      },
+      {
+        "Level": 72,
+        "Move": "MOVE_PHOTON_GEYSER"
+      },
+      {
+        "Level": 80,
+        "Move": "MOVE_GRAVITY"
+      },
+      {
+        "Level": 88,
+        "Move": "MOVE_PRISMATIC_LASER"
+      }
+    ],
+    "MachineMoves": [],
+    "EggMoves": [],
+    "TutorMoves": []
+  },
   "SPECIES_MARSHADOW": {
     "LevelMoves": [
       {

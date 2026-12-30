@@ -41,7 +41,7 @@ const struct ItemUseFuncDat sNewItemFieldUseFuncs[] = {
     { ItemMenuUseFunc_RotomCatalog, NULL, NULL },
     { ItemMenuUseFunc_PocketCenter, ItemFieldUseFunc_PocketCenter, NULL },
     { ItemMenuUseFunc_PocketCenter, ItemFieldUseFunc_PocketCenter, NULL }, // the Azure Flute has its own script
-    { ItemMenuUseFunc_FormItem, ItemFieldUseFunc_MewtwoArmor, NULL }, // custom: Mewtwo Armor, Adamant Crystal, Lustrous Globe
+    { ItemMenuUseFunc_FormItem, ItemFieldUseFunc_MewtwoArmor, NULL }, // custom: Mewtwo Armor, Adamant Crystal, Lustrous Globe, N-Solarizer, N-Lunarizer
 };
 
 extern const struct ItemUseFuncDat sItemFieldUseFuncs[NUM_VANILLA_FIELD_USE_FUNCS];

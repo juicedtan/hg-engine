@@ -249,7 +249,9 @@ ldr r1, [r1]
 cmp r1, #1
 bhi _use_signal
 // default handling
-mov r1, #188 // "{STRVAR_1 0, 0, 0} changed Forme!\r"
+mov r0, r5
+bl PartyMenu_GetFormChangeMessage // custom: 188 "{STRVAR_1 0, 0, 0} changed Forme!\r", or one of the Mewtwo Armor's
+mov r1, r0
 
 _use_signal:
 mov r0, #31

@@ -72,6 +72,8 @@ static const struct {
     { ITEM_MEWTWO_ARMOR, SPECIES_MEWTWO, 3 },
     { ITEM_ADAMANT_CRYSTAL, SPECIES_DIALGA, 1 },
     { ITEM_LUSTROUS_GLOBE, SPECIES_PALKIA, 1 },
+    { ITEM_N_SOLARIZER_FUSE, SPECIES_NECROZMA, 1 },
+    { ITEM_N_LUNARIZER_FUSE, SPECIES_NECROZMA, 2 },
 };
 
 int __attribute__((section(".init"))) PartyMenu_HandleUseItemOnMon_Internal(struct PartyMenu *partyMenu)

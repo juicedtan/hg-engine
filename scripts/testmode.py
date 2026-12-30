@@ -69,6 +69,10 @@ testmode_has_center:
     giveitem_no_check ITEM_DRAGON_SCALE, 1
     giveitem_no_check ITEM_MEWTWO_ARMOR, 1
     giveitem_no_check ITEM_ADAMANT_CRYSTAL, 1
+    giveitem_no_check ITEM_LUSTROUS_GLOBE, 1
+    giveitem_no_check ITEM_N_SOLARIZER_FUSE, 1
+    giveitem_no_check ITEM_N_LUNARIZER_FUSE, 1
+    giveitem_no_check ITEM_ULTRANECROZIUM_Z_ITEM, 1
     hasitem ITEM_AZURE_FLUTE, 1, VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 0
     goto_if_ne testmode_has_flute

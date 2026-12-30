@@ -22,6 +22,9 @@ def cut(path):
     out.putpalette(a.getpalette()[:48])
     for x, y, w, h, u, v in PIECES:
         out.paste(full.crop((x, y, x + w, y + h)), (u, v))
+    # the game unlocks a sprite with its first 4 pixels, those have to be empty: they go to a free spot in the second cell
+    out.paste(out.crop((0, 0, 4, 1)), (144, 40))
+    out.paste(0, (0, 0, 4, 1))
     for i, c in enumerate(MARK):
         out.putpixel((152 + i, 79), c)
     return out
