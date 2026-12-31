@@ -8,7 +8,7 @@ After "on", run: make -j4          After "off", run: make clean && make -j4"""
 import os, re, struct, subprocess, sys
 
 # the items of the current test. Every new test replaces them, so Elm never hands out old ones
-NOW = ['ITEM_FALINKSITE', 'ITEM_SCOVILLAINITE', 'ITEM_TART_APPLE']
+NOW = ['ITEM_YANMEGITE']
 
 ROM, ENC = 'rom.nds', 'data/Encounters.c'
 ELM = 'data/scr_seq/scr_seq_00843_testmode_elm.s'  # script 843 is Elm's lab, entry 0 is talking to Elm

@@ -796,6 +796,12 @@ const struct MegaStruct sMegaTable[] = {
         .targetForm = 14,
         .baseForm = 13,
     },
+    {
+        .monindex = SPECIES_YANMEGA,
+        .itemindex = ITEM_YANMEGITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
 };
 
 const struct MegaStructMove sMegaMoveTable[] = {

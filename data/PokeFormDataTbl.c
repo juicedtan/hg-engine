@@ -1024,4 +1024,7 @@ const u16 UNUSED PokeFormDataTbl[][32] =
     [SPECIES_EMPOLEON] = {
         NEEDS_REVERSION | SPECIES_MEGA_EMPOLEON,
     },
+    [SPECIES_YANMEGA] = {
+        NEEDS_REVERSION | SPECIES_MEGA_YANMEGA,
+    },
 };

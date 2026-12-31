@@ -17,3 +17,4 @@
 {COLOR 255}Infernites{COLOR 0}
 {COLOR 255}Empoleonites{COLOR 0}
 {COLOR 255}Miniorites{COLOR 0}
+{COLOR 255}Yanmegites{COLOR 0}

@@ -50,7 +50,7 @@ const HiddenItemData sHiddenItemParam[] = {
     { ITEM_TINY_MUSHROOM, 1, 0, 0, 214 }, // Ilex Forest
     { ITEM_LUMINOUS_MOSS, 1, 0, 0, 215 }, // Ilex Forest
     { ITEM_RARE_CANDY, 1, 0, 0, 7 }, // R34 Centre
-    { ITEM_SUPER_POTION, 1, 0, 0, 8 }, // R34 E
+    { ITEM_YANMEGITE, 1, 0, 0, 8 }, // R34 E
     { ITEM_GRASSY_SEED, 1, 0, 0, 9 }, // Goldenrod
     { ITEM_PARALYZE_HEAL, 1, 0, 0, 52 }, // Goldenrod Dept Store Basement W
     { ITEM_SUPER_POTION, 1, 0, 0, 53 }, // Goldenrod Dept Store Basement Centre
