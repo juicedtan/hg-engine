@@ -192,8 +192,53 @@ BOOL __attribute__((section(".init"))) btl_scr_cmd_33_statbuffchange(void *bw, s
             if (battlemon->states[STAT_ATTACK + stattochange] > 12) {
                 battlemon->states[STAT_ATTACK + stattochange] = 12;
             }
+
+            // Opportunist copies it once the move is over, but never what another Opportunist copied
+            if (!(sp->addeffect_type == SIDE_EFFECT_TYPE_ABILITY && GetBattlerAbility(sp, sp->state_client) == ABILITY_OPPORTUNIST)) {
+                for (int foe = !(sp->state_client & 1); foe < CLIENT_MAX; foe += 2) {
+                    if (sp->battlemon[foe].hp && GetBattlerAbility(sp, foe) == ABILITY_OPPORTUNIST) {
+                        int stages = ((sp->opportunistStats[foe] >> (stattochange * 2)) & 3) + statchange;
+                        if (stages > 3) {
+                            stages = 3;
+                        }
+                        sp->opportunistStats[foe] = (sp->opportunistStats[foe] & ~(3 << (stattochange * 2))) | (stages << (stattochange * 2));
+                    }
+                }
+            }
         }
     } else {
+        // Mirror Armor: whoever tried to lower the stat loses it instead
+        if (statchange < 0
+            && sp->attack_client != BATTLER_NONE
+            && ((sp->attack_client ^ sp->state_client) & 1)
+            && (sp->addeffect_type == SIDE_EFFECT_TYPE_DIRECT || sp->addeffect_type == SIDE_EFFECT_TYPE_INDIRECT
+                || sp->addeffect_type == SIDE_EFFECT_TYPE_ABILITY || sp->addeffect_type == SIDE_EFFECT_TYPE_PRINT_WORK_ABILITY)
+            && !CheckSubstitute(sp, sp->state_client)
+            && StatStageAbilityCheck(sp, sp->state_client, ABILITY_MIRROR_ARMOR)) {
+            struct BattlePokemon *foe = &sp->battlemon[sp->attack_client];
+            u32 foeAbility = GetBattlerAbility(sp, sp->attack_client);
+
+            sp->oneSelfFlag[sp->state_client].defiant_flag = 0;
+            sp->mp.tag = TAG_NICKNAME;
+            sp->mp.param[0] = CreateNicknameTag(sp, sp->state_client);
+            sp->mp.id = BATTLE_MSG_STATS_NOT_LOWERED;
+            if (foe->hp && foe->states[STAT_ATTACK + stattochange] > 0
+                && foeAbility != ABILITY_MIRROR_ARMOR && foeAbility != ABILITY_CLEAR_BODY
+                && foeAbility != ABILITY_WHITE_SMOKE && foeAbility != ABILITY_FULL_METAL_BODY) {
+                int newStage = foe->states[STAT_ATTACK + stattochange] + statchange;
+                foe->states[STAT_ATTACK + stattochange] = newStage < 0 ? 0 : newStage;
+                sp->moveConditionsFlags[sp->attack_client].anyStatLoweredThisTurn = TRUE;
+                sp->moveConditionsFlags[sp->attack_client].ejectPackFlag = TRUE;
+                sp->mp.tag = TAG_NICKNAME_STAT;
+                sp->mp.param[0] = CreateNicknameTag(sp, sp->attack_client);
+                sp->mp.param[1] = STAT_ATTACK + stattochange;
+                sp->mp.id = statchange == -1 ? BATTLE_MSG_STAT_FELL : statchange == -2 ? BATTLE_MSG_STAT_HARSHLY_FELL : BATTLE_MSG_STAT_LOWERED_SEVERELY;
+            }
+            sp->ability_client = sp->state_client;
+            IncrementBattleScriptPtr(sp, sp->addeffect_type == SIDE_EFFECT_TYPE_DIRECT ? abilityBlockAddress : abilityBlockAbilityAddress);
+            return FALSE;
+        }
+
         // Cap stat change here so that message below is correct
         if (battlemon->states[STAT_ATTACK + stattochange] + statchange < 0) {
             // debug_printf("\n\nCapped\n\n");

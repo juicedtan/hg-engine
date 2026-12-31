@@ -243,6 +243,12 @@ void __attribute__((section(".init"))) BattleController_BeforeMove(struct Battle
             // To clear flag set during switch-in due to banned item
             ctx->abilityProcessingFlags[battler].pendingSymbiosis = 0;
         }
+        ctx->poisonedBeforeMove = 0;
+        for (int battler = 0; battler < CLIENT_MAX; battler++) {
+            if (ctx->battlemon[battler].condition & (STATUS_POISON | STATUS_BAD_POISON)) {
+                ctx->poisonedBeforeMove |= No2Bit(battler);
+            }
+        }
         ctx->moveInProgress = TRUE;
         // reset new stuff here, because subscript is modified
         // ctx->battlemon[ctx->attack_client].moveeffect.custapBerryFlag = 0;

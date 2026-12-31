@@ -823,6 +823,21 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
                 continue;
             }
 
+            // handle Supreme Overlord: 10% more for every fainted ally, up to 5
+            if (AttackingMon.ability == ABILITY_SUPREME_OVERLORD) {
+                int fainted = 0;
+                int partySize = BattleWorkPokeCountGet(bw, attacker);
+                for (int slot = 0; slot < partySize; slot++) {
+                    struct PartyPokemon *mon = Battle_GetClientPartyMon(bw, attacker, slot);
+                    u32 species = GetMonData(mon, MON_DATA_SPECIES_OR_EGG, NULL);
+                    if (species != SPECIES_NONE && species != SPECIES_EGG && GetMonData(mon, MON_DATA_HP, NULL) == 0) {
+                        fainted++;
+                    }
+                }
+                basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_0 + 410 * (fainted > 5 ? 5 : fainted));
+                continue;
+            }
+
             // handle Punk Rock
             // TODO: confirm location
             if (MoldBreakerAbilityCheck(sp, attacker, attacker, ABILITY_PUNK_ROCK) && IsMoveSoundBased(moveno)) {

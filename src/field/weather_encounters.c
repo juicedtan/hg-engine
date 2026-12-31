@@ -3,6 +3,7 @@
 #include "../../include/config.h"
 #include "../../include/constants/file.h"
 #include "../../include/constants/ability.h"
+#include "../../include/constants/maps.h"
 #include "../../include/constants/species.h"
 #include "../../include/encounter_check.h"
 #include "../../include/level_cap.h"
@@ -44,10 +45,107 @@ static const struct WeatherMons sWeatherMons[ROLL_MAX] = {
 
 BOOL LONG_CALL Pokedex_CheckMonCaughtFlag(void *pokedex, u16 species);
 
+// custom: legendaries, Ultra Beasts and Paradox Pokemon that live in one place, in any weather. a caught one doesn't come back.
+// the Pokemon of the grass and the water are in data/Encounters.c
+#define PLACE_LEGENDARY_PERCENT 2
+#define PLACE_MAPS              9
+#define PLACE_LEGENDARIES       8
+
+struct PlaceLegendaries {
+    u16 maps[PLACE_MAPS];
+    u16 legendaries[PLACE_LEGENDARIES];
+};
+
+static const struct PlaceLegendaries sPlaceLegendaries[] = {
+    { { MAP_D41R0101, MAP_D41R0102, MAP_D41R0103, MAP_D41R0104, MAP_D41R0105, MAP_D41R0106, MAP_D41R0107, MAP_D41R0108 },
+        { SPECIES_JIRACHI, SPECIES_LATIOS, SPECIES_RESHIRAM, SPECIES_ZEKROM, SPECIES_KORAIDON } },
+    { { MAP_D03R0101, MAP_D03R0102, MAP_D03R0103 },
+        { SPECIES_NECROZMA, SPECIES_TYPE_NULL, SPECIES_MAGEARNA, SPECIES_ETERNATUS, SPECIES_MIRAIDON } },
+    { { MAP_D43R0101, MAP_D43R0102, MAP_D43R0103 },
+        { SPECIES_ZACIAN, SPECIES_ZAMAZENTA, SPECIES_GREAT_TUSK, SPECIES_IRON_TREADS, SPECIES_TERAPAGOS } },
+    { { MAP_D17R0102, MAP_D17R0103, MAP_D17R0104, MAP_D17R0105, MAP_D17R0106, MAP_D17R0107, MAP_D17R0108, MAP_D17R0109, MAP_D17R0112 },
+        { SPECIES_UXIE, SPECIES_MESPRIT, SPECIES_AZELF, SPECIES_COSMOG, SPECIES_SOLGALEO, SPECIES_LUNALA, SPECIES_MELOETTA } },
+    { { MAP_D36R0101 },
+        { SPECIES_SHAYMIN, SPECIES_OGERPON, SPECIES_ZARUDE } },
+    { { MAP_D46R0101 },
+        { SPECIES_XERNEAS, SPECIES_TAPU_BULU, SPECIES_KARTANA, SPECIES_PHEROMOSA, SPECIES_CALYREX, SPECIES_IRON_LEAVES, SPECIES_WO_CHIEN, SPECIES_BRUTE_BONNET } },
+    { { MAP_D02R0101, MAP_D02R0102 },
+        { SPECIES_NIHILEGO, SPECIES_STAKATAKA, SPECIES_SCREAM_TAIL, SPECIES_IRON_BOULDER, SPECIES_IRON_VALIANT } },
+    { { MAP_D05R0101, MAP_D05R0102 },
+        { SPECIES_GROUDON, SPECIES_TING_LU, SPECIES_IRON_CROWN, SPECIES_MELTAN } },
+    { { MAP_D11R0101, MAP_D11R0102, MAP_D11R0103, MAP_D11R0104, MAP_D11R0105 },
+        { SPECIES_GLASTRIER, SPECIES_CHIEN_PAO, SPECIES_IRON_BUNDLE, SPECIES_TAPU_FINI, SPECIES_WALKING_WAKE } },
+    { { MAP_D18R0101, MAP_D18R0102 },
+        { SPECIES_MARSHADOW, SPECIES_BLACEPHALON } },
+    { { MAP_D42R0101 },
+        { SPECIES_YVELTAL, SPECIES_SPECTRIER, SPECIES_PECHARUNT } },
+    { { MAP_D38R0101, MAP_D38R0102, MAP_D38R0103, MAP_D38R0104 },
+        { SPECIES_BUZZWOLE, SPECIES_IRON_HANDS, SPECIES_SLITHER_WING, SPECIES_OKIDOGI } },
+    { { MAP_R45 },
+        { SPECIES_REGIDRAGO, SPECIES_ROARING_MOON, SPECIES_GOUGING_FIRE } },
+    { { MAP_R10 },
+        { SPECIES_TAPU_KOKO, SPECIES_XURKITREE, SPECIES_ZERAORA, SPECIES_REGIELEKI, SPECIES_SANDY_SHOCKS, SPECIES_IRON_THORNS, SPECIES_RAGING_BOLT } },
+    { { MAP_R17 },
+        { SPECIES_POIPOLE, SPECIES_GUZZLORD, SPECIES_IRON_MOTH, SPECIES_IRON_JUGULIS, SPECIES_CHI_YU } },
+    { { MAP_R47 },
+        { SPECIES_TAPU_LELE, SPECIES_CELESTEELA, SPECIES_ENAMORUS } },
+    { { MAP_R43 },
+        { SPECIES_MUNKIDORI, SPECIES_FEZANDIPITI, SPECIES_FLUTTER_MANE } },
+};
+
+static u32 GetPlaceLegendary(FieldSystem *fieldSystem)
+{
+    u32 map = fieldSystem->location->mapId;
+    void *pokedex = SaveData_GetDexPtr(fieldSystem->savedata);
+    for (u32 i = 0; i < NELEMS(sPlaceLegendaries); i++) {
+        const struct PlaceLegendaries *place = &sPlaceLegendaries[i];
+        for (u32 j = 0; j < PLACE_MAPS && place->maps[j] != 0; j++) {
+            if (place->maps[j] != map) {
+                continue;
+            }
+            u32 species = SPECIES_NONE, count = 0;
+            for (u32 k = 0; k < PLACE_LEGENDARIES && place->legendaries[k] != SPECIES_NONE; k++) {
+                if (!Pokedex_CheckMonCaughtFlag(pokedex, place->legendaries[k])) {
+                    count++;
+                    if (gf_rand() % count == 0) { // each of the ones that are left has the same chance
+                        species = place->legendaries[k];
+                    }
+                }
+            }
+            return species;
+        }
+    }
+    return SPECIES_NONE;
+}
+
+static u32 GetLegendaryLevel(void)
+{
+    u32 level = GetNextBossLevel();
+    return level > MAX_LEGENDARY_LEVEL ? MAX_LEGENDARY_LEVEL : level;
+}
+
+static void FillWildSlots(struct WildSlot *slots, u32 species, u32 level)
+{
+    for (u32 i = 0; i < 12; i++) {
+        slots[i].species = species;
+        if (level != 0) {
+            slots[i].maxLevel = level;
+            slots[i].minLevel = level;
+        }
+    }
+}
+
 // before the game picks one of the 12 slots of the grass. the slots are a copy for this encounter.
 // the Pokemon keeps the level of whichever slot comes up, a legendary has the level of the next boss
 static void RouteWeather_ChangeWildSlots(FieldSystem *fieldSystem, struct WildSlot *slots)
 {
+    if (gf_rand() % 100 < PLACE_LEGENDARY_PERCENT) {
+        u32 legendary = GetPlaceLegendary(fieldSystem);
+        if (legendary != SPECIES_NONE) {
+            FillWildSlots(slots, legendary, GetLegendaryLevel());
+            return;
+        }
+    }
     u32 roll = RouteWeather_GetCurrentRoll(fieldSystem);
     if (roll == ROLL_MAX) {
         return;
@@ -64,10 +162,7 @@ static void RouteWeather_ChangeWildSlots(FieldSystem *fieldSystem, struct WildSl
         for (u32 i = 0; i < NELEMS(mons->legendaries) && mons->legendaries[i] != SPECIES_NONE; i++) {
             if (!Pokedex_CheckMonCaughtFlag(pokedex, mons->legendaries[i])) {
                 species = mons->legendaries[i];
-                level = GetNextBossLevel();
-                if (level > MAX_LEGENDARY_LEVEL) {
-                    level = MAX_LEGENDARY_LEVEL;
-                }
+                level = GetLegendaryLevel();
                 break;
             }
         }
@@ -82,13 +177,7 @@ static void RouteWeather_ChangeWildSlots(FieldSystem *fieldSystem, struct WildSl
     if (species == SPECIES_NONE) {
         return;
     }
-    for (u32 i = 0; i < 12; i++) {
-        slots[i].species = species;
-        if (level != 0) {
-            slots[i].maxLevel = level;
-            slots[i].minLevel = level;
-        }
-    }
+    FillWildSlots(slots, species, level);
 }
 
 // during a meteor shower every wild Pokemon has a 1 in 128 chance to be shiny, on top of the normal one.

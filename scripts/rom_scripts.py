@@ -6,6 +6,7 @@ import ndspy.narc, ndspy.rom
 SCRIPTS = {37: '7898380056f5f3969d2ebd25da2c77d7',  # Ruins of Alph
            92: 'ab29ade4f178840d892857b65a562b32',  # Ilex Forest
            131: 'b602f7824ce14cdda9776abd410a91ee', # Sinjoh Ruins, Mystri Stage
+           141: '370106f0120daa71a1626644b0f01783', # item balls
            874: 'a3e31f922a325b3fab73f52c7cbeac90'} # Kurt's house
 
 rom, folder = sys.argv[1:3]

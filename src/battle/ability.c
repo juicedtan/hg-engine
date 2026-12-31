@@ -432,7 +432,7 @@ void LONG_CALL UpdateTerrainOverlay(struct BattleStruct *ctx, u8 client, enum Te
  *  @param seq_no the subscript number to load and run
  *  @return TRUE if a script should be run and is in *seq_no; FALSE otherwise
  */
-BOOL LONG_CALL MoveHitAttackerAbilityCheck(void *bw UNUSED, struct BattleStruct *sp, int *seq_no)
+BOOL LONG_CALL MoveHitAttackerAbilityCheck(void *bw, struct BattleStruct *sp, int *seq_no)
 {
     BOOL ret = FALSE;
 
@@ -459,6 +459,39 @@ BOOL LONG_CALL MoveHitAttackerAbilityCheck(void *bw UNUSED, struct BattleStruct 
             sp->state_client = sp->defence_client;
             sp->battlerIdTemp = sp->attack_client;
             seq_no[0] = BATTLE_SUBSCRIPT_POISON;
+            ret = TRUE;
+        }
+        break;
+    case ABILITY_CLINCH: // custom: contact moves keep the target from switching for 2 turns
+        if ((sp->battlemon[sp->defence_client].hp)
+            && sp->clinchEnd[sp->defence_client] <= sp->total_turn
+            && ((sp->waza_status_flag & WAZA_STATUS_FLAG_NO_OUT) == 0)
+            && ((sp->oneSelfFlag[sp->defence_client].physical_damage) || (sp->oneSelfFlag[sp->defence_client].special_damage))
+            && (IsMoveMakingContact(GetBattlerAbility(sp, sp->attack_client), HeldItemHoldEffectGet(sp, sp->attack_client), sp->current_move_index, sp->moveTbl[sp->current_move_index].flag))
+            && !HasType(sp, sp->defence_client, TYPE_GHOST)
+            && (CheckSubstitute(sp, sp->defence_client) == FALSE)) {
+            sp->clinchEnd[sp->defence_client] = sp->total_turn + 3;
+            sp->clinchSource[sp->defence_client] = sp->attack_client;
+            sp->state_client = sp->defence_client;
+            sp->battlerIdTemp = sp->attack_client;
+            seq_no[0] = BATTLE_SUBSCRIPT_CLINCH;
+            ret = TRUE;
+        }
+        break;
+    case ABILITY_TOXIC_CHAIN:
+        if ((sp->battlemon[sp->defence_client].hp)
+            && ((sp->battlemon[sp->defence_client].condition & ~STATUS_POISON) == 0) // poison can become bad poison
+            && ((sp->waza_status_flag & WAZA_STATUS_FLAG_NO_OUT) == 0)
+            && ((sp->server_status_flag & SERVER_STATUS_FLAG_x20) == 0)
+            && ((sp->oneSelfFlag[sp->defence_client].physical_damage) || (sp->oneSelfFlag[sp->defence_client].special_damage))
+            && (HeldItemHoldEffectGet(sp, sp->defence_client) != HOLD_EFFECT_PREVENT_SECONDARY_EFFECTS)
+            && (GetBattlerAbility(sp, sp->defence_client) != ABILITY_SHIELD_DUST)
+            && (CheckSubstitute(sp, sp->defence_client) == FALSE)
+            && (BattleRand(bw) % 10 < 3)) {
+            sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
+            sp->state_client = sp->defence_client;
+            sp->battlerIdTemp = sp->attack_client;
+            seq_no[0] = BATTLE_SUBSCRIPT_BADLY_POISON;
             ret = TRUE;
         }
         break;

@@ -753,6 +753,13 @@ void CalcDamageOverall(void *bw, struct BattleStruct *sp)
             }
         }
 
+        // custom Phalanx: 25% less damage while above half HP
+        if ((sp->rawSpeedNonRNGClientOrder[i] == defender)
+            && sp->battlemon[defender].hp * 2 > (s32)sp->battlemon[defender].maxhp
+            && MoldBreakerAbilityCheck(sp, attacker, defender, ABILITY_PHALANX)) {
+            finalModifier = QMul_RoundUp(finalModifier, UQ412__0_75);
+        }
+
         // 6.9.3 Sniper
         if ((sp->rawSpeedNonRNGClientOrder[i] == attacker)
             && (attackerAbility == ABILITY_SNIPER) && (sp->critical > 1)) {

@@ -99,6 +99,7 @@ void __attribute__((section(".init"))) ServerBeforeActInternal(struct BattleSyst
 
             for (client_no = 0; client_no < CLIENT_MAX; client_no++) {
                 sp->agi_rand[client_no] = BattleRand(bw);
+                sp->battlemon[client_no].moveeffect.quickClawFlag = 0; // custom: only the roll of this turn counts, or Quick Claw and Quick Draw get a second chance from the last one
             }
             sp->sba_seq_no++;
             break;

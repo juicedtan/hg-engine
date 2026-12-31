@@ -190,9 +190,17 @@ int UNUSED SwitchInAbilityCheck(void *bw, struct BattleStruct *sp)
             for (i = 0; i < client_set_max; i++) {
                 client_no = switchInOrder[i];
 
-                // Neutralizing Gas
-                // TODO
+                // Neutralizing Gas. What it does is in GetBattlerAbility
                 {
+                    if (sp->battlemon[client_no].ability_activated_flag == 0
+                        && sp->battlemon[client_no].hp
+                        && GetBattlerAbility(sp, client_no) == ABILITY_NEUTRALIZING_GAS) {
+                        sp->battlemon[client_no].ability_activated_flag = 1;
+                        sp->battlerIdTemp = client_no;
+                        scriptnum = BATTLE_SUBSCRIPT_NEUTRALIZING_GAS;
+                        ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
+                        break;
+                    }
                 }
 
                 // Need to trigger script
@@ -821,10 +829,10 @@ int UNUSED SwitchInAbilityCheck(void *bw, struct BattleStruct *sp)
 
                 // Intrepid Sword
                 {
-                    if ((sp->onceOnlyAbilityFlags[SanitizeClientForTeamAccess(bw, client_no)][sp->sel_mons_no[client_no]].intrepidSwordFlag == FALSE)
+                    if ((sp->battlemon[client_no].ability_activated_flag == FALSE)
                         && (sp->battlemon[client_no].hp)
                         && (GetBattlerAbility(sp, client_no) == ABILITY_INTREPID_SWORD)) {
-                        sp->onceOnlyAbilityFlags[SanitizeClientForTeamAccess(bw, client_no)][sp->sel_mons_no[client_no]].intrepidSwordFlag = TRUE;
+                        sp->battlemon[client_no].ability_activated_flag = TRUE;
                         sp->addeffect_param = MOVE_SUBSCRIPT_PTR_ATTACK_UP_1_STAGE;
                         sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
                         sp->state_client = client_no;
@@ -837,10 +845,10 @@ int UNUSED SwitchInAbilityCheck(void *bw, struct BattleStruct *sp)
 
                 // Dauntless Shield
                 {
-                    if ((sp->onceOnlyAbilityFlags[SanitizeClientForTeamAccess(bw, client_no)][sp->sel_mons_no[client_no]].dauntlessShieldFlag == FALSE)
+                    if ((sp->battlemon[client_no].ability_activated_flag == FALSE)
                         && (sp->battlemon[client_no].hp)
                         && (GetBattlerAbility(sp, client_no) == ABILITY_DAUNTLESS_SHIELD)) {
-                        sp->onceOnlyAbilityFlags[SanitizeClientForTeamAccess(bw, client_no)][sp->sel_mons_no[client_no]].dauntlessShieldFlag = TRUE;
+                        sp->battlemon[client_no].ability_activated_flag = TRUE;
                         sp->addeffect_param = MOVE_SUBSCRIPT_PTR_DEFENSE_UP_1_STAGE;
                         sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
                         sp->state_client = client_no;
@@ -919,6 +927,22 @@ int UNUSED SwitchInAbilityCheck(void *bw, struct BattleStruct *sp)
                             UpdateTerrainOverlay(sp, client_no, ELECTRIC_TERRAIN);
                             scriptnum = BATTLE_SUBSCRIPT_CREATE_TERRAIN_OVERLAY;
                         }
+                        ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
+                        break;
+                    }
+                }
+
+                // Tera Shift: Terapagos goes into its Terastal Form
+                {
+                    if (sp->battlemon[client_no].species == SPECIES_TERAPAGOS
+                        && sp->battlemon[client_no].form_no == 0
+                        && sp->battlemon[client_no].ability == ABILITY_TERA_SHIFT
+                        && !(sp->battlemon[client_no].condition2 & STATUS2_TRANSFORM)
+                        && sp->battlemon[client_no].hp) {
+                        sp->battlerIdTemp = client_no;
+                        BattleFormChange(client_no, 1, bw, sp, TRUE);
+                        sp->battlemon[client_no].form_no = 1;
+                        scriptnum = BATTLE_SUBSCRIPT_FORM_CHANGE;
                         ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
                         break;
                     }
@@ -1263,12 +1287,71 @@ int UNUSED SwitchInAbilityCheck(void *bw, struct BattleStruct *sp)
                     }
                 }
 
-                // Costar
+                // Costar: copies the stat changes of its ally
                 {
+                    int ally = BATTLER_ALLY(client_no);
+                    if ((BattleTypeGet(bw) & (BATTLE_TYPE_DOUBLES | BATTLE_TYPE_MULTI))
+                        && sp->battlemon[client_no].ability_activated_flag == 0
+                        && sp->battlemon[client_no].hp
+                        && sp->battlemon[ally].hp
+                        && GetBattlerAbility(sp, client_no) == ABILITY_COSTAR) {
+                        BOOL copied = FALSE;
+                        sp->battlemon[client_no].ability_activated_flag = 1;
+                        for (int stat = STAT_ATTACK; stat <= STAT_EVASION; stat++) {
+                            if (sp->battlemon[ally].states[stat] != sp->battlemon[client_no].states[stat]) {
+                                sp->battlemon[client_no].states[stat] = sp->battlemon[ally].states[stat];
+                                copied = TRUE;
+                            }
+                        }
+                        if (copied) {
+                            sp->battlerIdTemp = client_no;
+                            sp->state_client = ally;
+                            scriptnum = BATTLE_SUBSCRIPT_COSTAR;
+                            ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
+                            break;
+                        }
+                    }
                 }
 
-                // Commander
+                // Opportunist: one stat at a time
                 {
+                    int stat = 0;
+                    if (sp->battlemon[client_no].hp == 0 || GetBattlerAbility(sp, client_no) != ABILITY_OPPORTUNIST) {
+                        sp->opportunistStats[client_no] = 0;
+                    }
+                    for (; stat < 7; stat++) {
+                        int stages = (sp->opportunistStats[client_no] >> (stat * 2)) & 3;
+                        sp->opportunistStats[client_no] &= ~(3 << (stat * 2));
+                        if (stages && sp->battlemon[client_no].states[STAT_ATTACK + stat] < 12) {
+                            sp->addeffect_param = stat + (stages == 1 ? MOVE_SUBSCRIPT_PTR_ATTACK_UP_1_STAGE : stages == 2 ? MOVE_SUBSCRIPT_PTR_ATTACK_UP_2_STAGES : MOVE_SUBSCRIPT_PTR_ATTACK_UP_3_STAGES);
+                            sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
+                            sp->state_client = client_no;
+                            sp->battlerIdTemp = client_no;
+                            scriptnum = BATTLE_SUBSCRIPT_HANDLE_ABILITY_STAT_CHANGE;
+                            ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
+                            break;
+                        }
+                    }
+                    if (stat < 7) {
+                        break;
+                    }
+                }
+
+                // Commander, custom: raises Sp. Atk (Curly), Sp. Def (Droopy) or Speed (Stretchy) every time it comes in
+                {
+                    if (sp->battlemon[client_no].ability_activated_flag == 0
+                        && sp->battlemon[client_no].hp
+                        && GetBattlerAbility(sp, client_no) == ABILITY_COMMANDER) {
+                        static const u8 boosts[] = { MOVE_SUBSCRIPT_PTR_SP_ATTACK_UP_1_STAGE, MOVE_SUBSCRIPT_PTR_SP_DEFENSE_UP_1_STAGE, MOVE_SUBSCRIPT_PTR_SPEED_UP_1_STAGE };
+                        sp->battlemon[client_no].ability_activated_flag = 1;
+                        sp->addeffect_param = boosts[sp->battlemon[client_no].species == SPECIES_TATSUGIRI ? sp->battlemon[client_no].form_no % 3 : 0];
+                        sp->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
+                        sp->state_client = client_no;
+                        sp->battlerIdTemp = client_no;
+                        scriptnum = BATTLE_SUBSCRIPT_HANDLE_ABILITY_STAT_CHANGE;
+                        ret = SWITCH_IN_CHECK_MOVE_SCRIPT;
+                        break;
+                    }
                 }
 
                 // Protosynthesis and Quark Drive

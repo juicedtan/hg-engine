@@ -325,3 +325,5 @@ Soul Linked
 Wish Maker
 Resolve
 Asteroid Belt
+Clinch
+Phalanx

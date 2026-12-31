@@ -1229,6 +1229,9 @@ void LONG_CALL ClearBattleMonFlags(struct BattleStruct *sp, int client)
     sp->switchInFlags[client].unnerveInactive = 0;
 
     sp->abilityProcessingFlags[client].pendingSymbiosis = 0;
+    sp->opportunistStats[client] = 0;
+    sp->cudChewState[client] = 0;
+    sp->clinchEnd[client] = 0;
 
     sp->hazardQueueTracker = 0;
     sp->ejectPackActivated = FALSE;
@@ -1250,6 +1253,9 @@ void LONG_CALL ClearBattleMonFlags(struct BattleStruct *sp, int client)
         {
             if (sp->battlemon[i].moveeffect.battlerIdBinding == client) {
                 sp->binding_turns[i] = 0;
+            }
+            if (sp->clinchEnd[i] && sp->clinchSource[i] == client) {
+                sp->clinchEnd[i] = 0;
             }
             if (sp->moveConditionsFlags[i].octolockFlags.isActive && sp->moveConditionsFlags[i].octolockFlags.sourceBattler == client) {
                 sp->moveConditionsFlags[i].octolockFlags.isActive = 0;

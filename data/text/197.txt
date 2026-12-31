@@ -1872,3 +1872,7 @@ Bright light is about to burst\nout of the opposing {STRVAR_1 1, 0, 0}!
 {STRVAR_1 1, 0, 0} regained\nits true power through Ultra Burst!
 The wild {STRVAR_1 1, 0, 0} regained\nits true power through Ultra Burst!
 The opposing {STRVAR_1 1, 0, 0} regained\nits true power through Ultra Burst!
+Neutralizing gas filled the area!
+{STRVAR_1 1, 0, 0} is held\nin a clinch!
+The wild {STRVAR_1 1, 0, 0} is held\nin a clinch!
+The opposing {STRVAR_1 1, 0, 0} is held\nin a clinch!

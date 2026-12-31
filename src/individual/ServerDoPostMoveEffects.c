@@ -1748,8 +1748,45 @@ int LONG_CALL Activate_FormChange(void *bsys, struct BattleStruct *ctx)
     if (!IsAttackerOnField(ctx)) {
         return FALSE;
     }
+
+    // Poison Puppeteer: a foe that was just poisoned gets confused as well
+    if (GetBattlerAbility(ctx, ctx->attack_client) == ABILITY_POISON_PUPPETEER && ctx->battlemon[ctx->attack_client].species == SPECIES_PECHARUNT) {
+        for (int foe = !(ctx->attack_client & 1); foe < CLIENT_MAX; foe += 2) {
+            if (ctx->battlemon[foe].hp
+                && (ctx->battlemon[foe].condition & (STATUS_POISON | STATUS_BAD_POISON))
+                && !(ctx->poisonedBeforeMove & No2Bit(foe))
+                && !(ctx->battlemon[foe].condition2 & STATUS2_CONFUSION)) {
+                ctx->poisonedBeforeMove |= No2Bit(foe);
+                ctx->addeffect_type = SIDE_EFFECT_TYPE_ABILITY;
+                ctx->state_client = foe;
+                ctx->battlerIdTemp = ctx->attack_client;
+                LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_CONFUSE);
+                ctx->next_server_seq_no = ctx->server_seq_no;
+                ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+                return TRUE;
+            }
+        }
+    }
+
     // TODO loop over all battlers?
     switch (ctx->battlemon[ctx->attack_client].species) {
+    case SPECIES_CRAMORANT: // Gulp Missile: Surf and Dive catch an Arrokuda, or a Pikachu at half HP or less
+        if ((ctx->current_move_index == MOVE_SURF || ctx->current_move_index == MOVE_DIVE)
+            && ctx->battlemon[ctx->attack_client].hp
+            && ctx->battlemon[ctx->attack_client].form_no == 0
+            && !(ctx->battlemon[ctx->attack_client].condition2 & (STATUS2_TRANSFORM | STATUS2_LOCKED_INTO_MOVE))
+            && (ctx->waza_status_flag & WAZA_STATUS_FLAG_NO_OUT) == 0
+            && GetBattlerAbility(ctx, ctx->attack_client) == ABILITY_GULP_MISSILE) {
+            int form = ctx->battlemon[ctx->attack_client].hp > (s32)ctx->battlemon[ctx->attack_client].maxhp / 2 ? 1 : 2;
+            ctx->battlerIdTemp = ctx->attack_client;
+            BattleFormChange(ctx->attack_client, form, bsys, ctx, FALSE);
+            ctx->battlemon[ctx->attack_client].form_no = form;
+            LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_FORM_CHANGE);
+            ctx->next_server_seq_no = ctx->server_seq_no;
+            ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+            return TRUE;
+        }
+        break;
     // case SPECIES_MELOETTA
     case SPECIES_SHAYMIN: {
         LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_CHECK_SHAYMIN_FORM);
@@ -2145,6 +2182,25 @@ int LONG_CALL Activate_Disguise_IceFace(void *bw, struct BattleStruct *sp)
         || ((sp->waza_status_flag & WAZA_STATUS_FLAG_NO_OUT) != 0)
         || ((sp->server_status_flag & SERVER_STATUS_FLAG_x20) != 0)) {
         return FALSE;
+    }
+    // Gulp Missile: spits out its catch when it is hit
+    if (sp->battlemon[sp->defence_client].species == SPECIES_CRAMORANT
+        && sp->battlemon[sp->defence_client].form_no != 0
+        && sp->battlemon[sp->defence_client].hp
+        && IsAttackerOnField(sp)
+        && sp->battlemon[sp->attack_client].hp
+        && (sp->oneSelfFlag[sp->defence_client].physical_damage || sp->oneSelfFlag[sp->defence_client].special_damage)
+        && GetBattlerAbility(sp, sp->defence_client) == ABILITY_GULP_MISSILE) {
+        sp->addeffect_param = sp->battlemon[sp->defence_client].form_no == 1 ? MOVE_SUBSCRIPT_PTR_DEFENSE_DOWN_1_STAGE : 0; // 0 paralyzes
+        BattleFormChange(sp->defence_client, 0, bw, sp, FALSE);
+        sp->battlemon[sp->defence_client].form_no = 0;
+        sp->hp_calc_work = GetBattlerAbility(sp, sp->attack_client) == ABILITY_MAGIC_GUARD ? 0 : BattleDamageDivide(sp->battlemon[sp->attack_client].maxhp * -1, 4);
+        sp->battlerIdTemp = sp->attack_client;
+        sp->state_client = sp->attack_client;
+        LoadBattleSubSeqScript(sp, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_GULP_MISSILE);
+        sp->next_server_seq_no = sp->server_seq_no;
+        sp->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
+        return TRUE;
     }
     if (MoldBreakerAbilityCheck(sp, sp->attack_client, sp->defence_client, ABILITY_DISGUISE)) {
         if ((sp->battlemon[sp->defence_client].species == SPECIES_MIMIKYU)

@@ -566,6 +566,10 @@
 #define BATTLE_SUBSCRIPT_SPECTRAL_THIEF                         (556)
 #define BATTLE_SUBSCRIPT_SHIELDS_DOWN                           (557) // custom: Minior
 #define BATTLE_SUBSCRIPT_ULTRA_BURST                            (558) // custom: Necrozma
+#define BATTLE_SUBSCRIPT_NEUTRALIZING_GAS                       (559)
+#define BATTLE_SUBSCRIPT_GULP_MISSILE                           (560)
+#define BATTLE_SUBSCRIPT_COSTAR                                 (561)
+#define BATTLE_SUBSCRIPT_CLINCH                                 (562) // custom
 
 #define MAX_BASE_SUBSCRIPT_NUM 538
 

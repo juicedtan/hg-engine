@@ -121182,8 +121182,24 @@
         "Move": "MOVE_WOOD_HAMMER"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_ENDEAVOR"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_GRASSY_GLIDE"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
+        "Level": 57,
+        "Move": "MOVE_EARTHQUAKE"
       }
     ],
     "MachineMoves": [
@@ -121285,6 +121301,10 @@
         "Move": "MOVE_SLAM"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_UPROAR"
       },
@@ -121293,8 +121313,20 @@
         "Move": "MOVE_WOOD_HAMMER"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_GRASSY_GLIDE"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_ENDEAVOR"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
+        "Level": 57,
+        "Move": "MOVE_EARTHQUAKE"
       }
     ],
     "MachineMoves": [
@@ -121410,16 +121442,32 @@
         "Move": "MOVE_SLAM"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_UPROAR"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_GRASSY_GLIDE"
       },
       {
         "Level": 46,
         "Move": "MOVE_WOOD_HAMMER"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
         "Level": 54,
         "Move": "MOVE_ENDEAVOR"
+      },
+      {
+        "Level": 57,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 62,
@@ -121552,8 +121600,32 @@
         "Move": "MOVE_BOUNCE"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_BLAZE_KICK"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_FLARE_BLITZ"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_HIGH_JUMP_KICK"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_GUNK_SHOT"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_ZEN_HEADBUTT"
       }
     ],
     "MachineMoves": [
@@ -121649,16 +121721,40 @@
         "Move": "MOVE_HEADBUTT"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_COUNTER"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_BLAZE_KICK"
       },
       {
         "Level": 42,
         "Move": "MOVE_BOUNCE"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_FLARE_BLITZ"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_HIGH_JUMP_KICK"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_GUNK_SHOT"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_ZEN_HEADBUTT"
       }
     ],
     "MachineMoves": [
@@ -121765,16 +121861,40 @@
         "Move": "MOVE_HEADBUTT"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_U_TURN"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_BLAZE_KICK"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_COUNTER"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_FLARE_BLITZ"
       },
       {
         "Level": 46,
         "Move": "MOVE_BOUNCE"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_HIGH_JUMP_KICK"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_GUNK_SHOT"
+      },
+      {
         "Level": 54,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_ZEN_HEADBUTT"
       },
       {
         "Level": 62,
@@ -121904,8 +122024,24 @@
         "Move": "MOVE_SOAK"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_AIR_SLASH"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_RAIN_DANCE"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_ICE_BEAM"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_SURF"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_DARK_PULSE"
       }
     ],
     "MachineMoves": [
@@ -121991,6 +122127,10 @@
         "Move": "MOVE_U_TURN"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_AIR_SLASH"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_LIQUIDATION"
       },
@@ -121999,8 +122139,20 @@
         "Move": "MOVE_SOAK"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_ICE_BEAM"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_SURF"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_RAIN_DANCE"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_DARK_PULSE"
       }
     ],
     "MachineMoves": [
@@ -122095,12 +122247,28 @@
         "Move": "MOVE_U_TURN"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_AIR_SLASH"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_LIQUIDATION"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_ICE_BEAM"
+      },
+      {
         "Level": 46,
         "Move": "MOVE_SOAK"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_SURF"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_DARK_PULSE"
       },
       {
         "Level": 54,
@@ -122226,6 +122394,10 @@
         "Move": "MOVE_REST"
       },
       {
+        "Level": 26,
+        "Move": "MOVE_SEED_BOMB"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_COUNTER"
       },
@@ -122234,12 +122406,28 @@
         "Move": "MOVE_BULLET_SEED"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_SUPER_FANG"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_BELCH"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_DOUBLE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -122325,6 +122513,10 @@
         "Move": "MOVE_BODY_SLAM"
       },
       {
+        "Level": 26,
+        "Move": "MOVE_SEED_BOMB"
+      },
+      {
         "Level": 27,
         "Move": "MOVE_REST"
       },
@@ -122333,12 +122525,28 @@
         "Move": "MOVE_COUNTER"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_CRUNCH"
+      },
+      {
         "Level": 41,
         "Move": "MOVE_BULLET_SEED"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_SUPER_FANG"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_DOUBLE_EDGE"
       },
       {
         "Level": 55,
@@ -122450,6 +122658,18 @@
       {
         "Level": 36,
         "Move": "MOVE_BRAVE_BIRD"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_IRON_HEAD"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_ROOST"
+      },
+      {
+        "Level": 47,
+        "Move": "MOVE_BODY_PRESS"
       }
     ],
     "MachineMoves": [
@@ -122544,8 +122764,20 @@
         "Move": "MOVE_SWAGGER"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_IRON_HEAD"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_ROOST"
+      },
+      {
         "Level": 46,
         "Move": "MOVE_BRAVE_BIRD"
+      },
+      {
+        "Level": 47,
+        "Move": "MOVE_BODY_PRESS"
       }
     ],
     "MachineMoves": [
@@ -122654,8 +122886,20 @@
         "Move": "MOVE_DRILL_PECK"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_IRON_HEAD"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_SWAGGER"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_ROOST"
+      },
+      {
+        "Level": 47,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 50,
@@ -122738,6 +122982,18 @@
       {
         "Level": 1,
         "Move": "MOVE_STRUGGLE_BUG"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_RECOVER"
       }
     ],
     "MachineMoves": [],
@@ -122778,6 +123034,18 @@
       {
         "Level": 1,
         "Move": "MOVE_STRUGGLE_BUG"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_RECOVER"
       }
     ],
     "MachineMoves": [
@@ -122888,12 +123156,24 @@
         "Move": "MOVE_AFTER_YOU"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_CALM_MIND"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_PSYCHIC_TERRAIN"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_RECOVER"
       }
     ],
     "MachineMoves": [
@@ -122991,12 +123271,28 @@
         "Move": "MOVE_NIGHT_SLASH"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_DARK_PULSE"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_TAIL_SLAP"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_MYSTICAL_FIRE"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_FOUL_PLAY"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_PSYCHIC"
       }
     ],
     "MachineMoves": [
@@ -123079,16 +123375,32 @@
         "Move": "MOVE_SUCKER_PUNCH"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_DARK_PULSE"
+      },
+      {
         "Level": 34,
         "Move": "MOVE_NIGHT_SLASH"
+      },
+      {
+        "Level": 34,
+        "Move": "MOVE_MYSTICAL_FIRE"
       },
       {
         "Level": 40,
         "Move": "MOVE_TAIL_SLAP"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
         "Level": 46,
         "Move": "MOVE_FOUL_PLAY"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_PSYCHIC"
       },
       {
         "Level": 52,
@@ -123185,12 +123497,32 @@
         "Move": "MOVE_HYPER_VOICE"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_AROMATHERAPY"
       },
       {
+        "Level": 32,
+        "Move": "MOVE_LEECH_SEED"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_LEAF_STORM"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_WEATHER_BALL"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_POLLEN_PUFF"
       }
     ],
     "MachineMoves": [
@@ -123273,12 +123605,28 @@
         "Move": "MOVE_SYNTHESIS"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
+        "Level": 32,
+        "Move": "MOVE_LEECH_SEED"
+      },
+      {
         "Level": 34,
         "Move": "MOVE_HYPER_VOICE"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_AROMATHERAPY"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_WEATHER_BALL"
       },
       {
         "Level": 46,
@@ -123287,6 +123635,10 @@
       {
         "Level": 52,
         "Move": "MOVE_COTTON_GUARD"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_POLLEN_PUFF"
       }
     ],
     "MachineMoves": [
@@ -123361,6 +123713,10 @@
         "Move": "MOVE_HEADBUTT"
       },
       {
+        "Level": 24,
+        "Move": "MOVE_BODY_SLAM"
+      },
+      {
         "Level": 25,
         "Move": "MOVE_TAKE_DOWN"
       },
@@ -123369,8 +123725,16 @@
         "Move": "MOVE_GUARD_SWAP"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_ZEN_HEADBUTT"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_REVERSAL"
+      },
+      {
+        "Level": 34,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 36,
@@ -123379,6 +123743,14 @@
       {
         "Level": 40,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_WILD_CHARGE"
+      },
+      {
+        "Level": 47,
+        "Move": "MOVE_SWORDS_DANCE"
       }
     ],
     "MachineMoves": [
@@ -123439,12 +123811,24 @@
         "Move": "MOVE_HEADBUTT"
       },
       {
+        "Level": 24,
+        "Move": "MOVE_BODY_SLAM"
+      },
+      {
         "Level": 27,
         "Move": "MOVE_TAKE_DOWN"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_ZEN_HEADBUTT"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_GUARD_SWAP"
+      },
+      {
+        "Level": 34,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 38,
@@ -123453,6 +123837,14 @@
       {
         "Level": 44,
         "Move": "MOVE_COTTON_GUARD"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_WILD_CHARGE"
+      },
+      {
+        "Level": 47,
+        "Move": "MOVE_SWORDS_DANCE"
       },
       {
         "Level": 50,
@@ -123531,12 +123923,32 @@
         "Move": "MOVE_JAW_LOCK"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_LIQUIDATION"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_STONE_EDGE"
+      },
+      {
         "Level": 49,
         "Move": "MOVE_BODY_SLAM"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_SUPERPOWER"
       }
     ],
     "MachineMoves": [
@@ -123627,16 +124039,36 @@
         "Move": "MOVE_COUNTER"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_JAW_LOCK"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_STONE_EDGE"
       },
       {
         "Level": 48,
         "Move": "MOVE_LIQUIDATION"
       },
       {
+        "Level": 52,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 57,
         "Move": "MOVE_BODY_SLAM"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_SUPERPOWER"
       },
       {
         "Level": 66,
@@ -123750,8 +124182,16 @@
         "Move": "MOVE_CHARM"
       },
       {
+        "Level": 27,
+        "Move": "MOVE_THUNDER_FANG"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 32,
+        "Move": "MOVE_FIRE_FANG"
       },
       {
         "Level": 35,
@@ -123760,6 +124200,14 @@
       {
         "Level": 40,
         "Move": "MOVE_WILD_CHARGE"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_PSYCHIC_FANGS"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_SWORDS_DANCE"
       },
       {
         "Level": 45,
@@ -123835,16 +124283,32 @@
         "Move": "MOVE_SPARK"
       },
       {
+        "Level": 27,
+        "Move": "MOVE_THUNDER_FANG"
+      },
+      {
         "Level": 28,
         "Move": "MOVE_CHARM"
+      },
+      {
+        "Level": 32,
+        "Move": "MOVE_FIRE_FANG"
       },
       {
         "Level": 34,
         "Move": "MOVE_CRUNCH"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_PSYCHIC_FANGS"
+      },
+      {
         "Level": 41,
         "Move": "MOVE_CHARGE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_SWORDS_DANCE"
       },
       {
         "Level": 48,
@@ -123941,12 +124405,32 @@
         "Move": "MOVE_STEALTH_ROCK"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_HEAT_CRASH"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_POWER_GEM"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_ROCK_BLAST"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_FLAMETHROWER"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_BODY_PRESS"
       }
     ],
     "MachineMoves": [
@@ -124030,20 +124514,40 @@
         "Move": "MOVE_INCINERATE"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_STEALTH_ROCK"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_POWER_GEM"
       },
       {
         "Level": 41,
         "Move": "MOVE_HEAT_CRASH"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_FLAMETHROWER"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_ROCK_BLAST"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 55,
         "Move": "MOVE_STONE_EDGE"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_BODY_PRESS"
       }
     ],
     "MachineMoves": [
@@ -124145,16 +124649,36 @@
         "Move": "MOVE_INCINERATE"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 37,
         "Move": "MOVE_STEALTH_ROCK"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_POWER_GEM"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_FLAMETHROWER"
       },
       {
         "Level": 45,
         "Move": "MOVE_HEAT_CRASH"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 54,
         "Move": "MOVE_ROCK_BLAST"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 63,
@@ -124318,12 +124842,24 @@
         "Move": "MOVE_IRON_DEFENSE"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_SEED_BOMB"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_FLY"
       },
       {
         "Level": 44,
         "Move": "MOVE_DRAGON_RUSH"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_OUTRAGE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_SUCKER_PUNCH"
       }
     ],
     "MachineMoves": [
@@ -124445,12 +124981,24 @@
         "Move": "MOVE_IRON_DEFENSE"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_DRAGON_PULSE"
       },
       {
         "Level": 44,
         "Move": "MOVE_ENERGY_BALL"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_DRACO_METEOR"
       }
     ],
     "MachineMoves": [
@@ -124555,8 +125103,16 @@
         "Move": "MOVE_SANDSTORM"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_SLAM"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_ROCK_SLIDE"
       },
       {
         "Level": 45,
@@ -124565,6 +125121,14 @@
       {
         "Level": 50,
         "Move": "MOVE_SAND_TOMB"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_STONE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -124654,16 +125218,32 @@
         "Move": "MOVE_SANDSTORM"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_SLAM"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_ROCK_SLIDE"
       },
       {
         "Level": 49,
         "Move": "MOVE_COIL"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
         "Level": 51,
         "Move": "MOVE_SAND_TOMB"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_STONE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -124761,6 +125341,10 @@
         "Move": "MOVE_DIVE"
       },
       {
+        "Level": 32,
+        "Move": "MOVE_SURF"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_DRILL_PECK"
       },
@@ -124769,8 +125353,20 @@
         "Move": "MOVE_AMNESIA"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_ICE_BEAM"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_HURRICANE"
+      },
+      {
         "Level": 49,
         "Move": "MOVE_THRASH"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_BRAVE_BIRD"
       },
       {
         "Level": 56,
@@ -124874,12 +125470,28 @@
         "Move": "MOVE_CRUNCH"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_PSYCHIC_FANGS"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_LIQUIDATION"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_POISON_JAB"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_WAVE_CRASH"
       }
     ],
     "MachineMoves": [
@@ -124966,16 +125578,32 @@
         "Move": "MOVE_FOCUS_ENERGY"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_PSYCHIC_FANGS"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_POISON_JAB"
       },
       {
         "Level": 48,
         "Move": "MOVE_LIQUIDATION"
       },
       {
+        "Level": 52,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
         "Level": 56,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_WAVE_CRASH"
       }
     ],
     "MachineMoves": [
@@ -125058,6 +125686,22 @@
       {
         "Level": 1,
         "Move": "MOVE_TEARFUL_LOOK"
+      },
+      {
+        "Level": 32,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_SNARL"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_SLUDGE_WAVE"
       }
     ],
     "MachineMoves": [
@@ -125157,6 +125801,10 @@
         "Move": "MOVE_TOXIC"
       },
       {
+        "Level": 32,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_DISCHARGE"
       },
@@ -125165,8 +125813,16 @@
         "Move": "MOVE_POISON_JAB"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_OVERDRIVE"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_SNARL"
       },
       {
         "Level": 48,
@@ -125175,6 +125831,10 @@
       {
         "Level": 52,
         "Move": "MOVE_SHIFT_GEAR"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_SLUDGE_WAVE"
       }
     ],
     "MachineMoves": [
@@ -125290,8 +125950,16 @@
         "Move": "MOVE_FIRE_SPIN"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_LEECH_LIFE"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_KNOCK_OFF"
       },
       {
         "Level": 45,
@@ -125302,8 +125970,16 @@
         "Move": "MOVE_LUNGE"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_POWER_WHIP"
+      },
+      {
         "Level": 55,
         "Move": "MOVE_BURN_UP"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_FLARE_BLITZ"
       }
     ],
     "MachineMoves": [
@@ -125378,16 +126054,32 @@
         "Move": "MOVE_SLAM"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_LEECH_LIFE"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_FIRE_SPIN"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_KNOCK_OFF"
       },
       {
         "Level": 46,
         "Move": "MOVE_CRUNCH"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_POWER_WHIP"
+      },
+      {
         "Level": 53,
         "Move": "MOVE_FIRE_LASH"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_FLARE_BLITZ"
       },
       {
         "Level": 60,
@@ -125474,6 +126166,10 @@
         "Move": "MOVE_BULK_UP"
       },
       {
+        "Level": 26,
+        "Move": "MOVE_AQUA_JET"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_SUBMISSION"
       },
@@ -125482,12 +126178,32 @@
         "Move": "MOVE_TAUNT"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_LIQUIDATION"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_REVERSAL"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_SUCKER_PUNCH"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_SUPERPOWER"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_ICE_PUNCH"
       }
     ],
     "MachineMoves": [
@@ -125576,6 +126292,10 @@
         "Move": "MOVE_BULK_UP"
       },
       {
+        "Level": 26,
+        "Move": "MOVE_AQUA_JET"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_SUBMISSION"
       },
@@ -125584,16 +126304,36 @@
         "Move": "MOVE_TAUNT"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_LIQUIDATION"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_REVERSAL"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_SUCKER_PUNCH"
       },
       {
         "Level": 45,
         "Move": "MOVE_SUPERPOWER"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_TOPSY_TURVY"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_ICE_PUNCH"
       }
     ],
     "MachineMoves": [
@@ -125677,16 +126417,32 @@
         "Move": "MOVE_SWEET_SCENT"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_HEX"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_ENERGY_BALL"
       },
       {
         "Level": 42,
         "Move": "MOVE_NASTY_PLOT"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_PSYCHIC"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_STORED_POWER"
       },
       {
         "Level": 54,
@@ -125782,16 +126538,32 @@
         "Move": "MOVE_SWEET_SCENT"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_HEX"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_ENERGY_BALL"
       },
       {
         "Level": 42,
         "Move": "MOVE_NASTY_PLOT"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_PSYCHIC"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_STORED_POWER"
       },
       {
         "Level": 54,
@@ -125897,12 +126669,28 @@
         "Move": "MOVE_CALM_MIND"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_MYSTICAL_FIRE"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_PSYCHIC"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_PSYSHOCK"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_HEALING_WISH"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_MOONBLAST"
       }
     ],
     "MachineMoves": [
@@ -125997,16 +126785,32 @@
         "Move": "MOVE_DAZZLING_GLEAM"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_MYSTICAL_FIRE"
+      },
+      {
         "Level": 37,
         "Move": "MOVE_CALM_MIND"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_PSYSHOCK"
       },
       {
         "Level": 44,
         "Move": "MOVE_PSYCHIC"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
         "Level": 51,
         "Move": "MOVE_HEALING_WISH"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_MOONBLAST"
       }
     ],
     "MachineMoves": [
@@ -126106,12 +126910,28 @@
         "Move": "MOVE_DAZZLING_GLEAM"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_MYSTICAL_FIRE"
+      },
+      {
         "Level": 37,
         "Move": "MOVE_CALM_MIND"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_PSYSHOCK"
+      },
+      {
         "Level": 46,
         "Move": "MOVE_PSYCHIC"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_MOONBLAST"
       },
       {
         "Level": 55,
@@ -126232,6 +127052,10 @@
         "Move": "MOVE_TORMENT"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 33,
         "Move": "MOVE_DARK_PULSE"
       },
@@ -126244,8 +127068,16 @@
         "Move": "MOVE_PLAY_ROUGH"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_CRUNCH"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_FOUL_PLAY"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_ICE_PUNCH"
       }
     ],
     "MachineMoves": [
@@ -126343,6 +127175,10 @@
         "Move": "MOVE_TORMENT"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_DARK_PULSE"
       },
@@ -126351,12 +127187,20 @@
         "Move": "MOVE_NASTY_PLOT"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_CRUNCH"
+      },
+      {
         "Level": 46,
         "Move": "MOVE_PLAY_ROUGH"
       },
       {
         "Level": 52,
         "Move": "MOVE_FOUL_PLAY"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_ICE_PUNCH"
       }
     ],
     "MachineMoves": [
@@ -126464,6 +127308,10 @@
         "Move": "MOVE_TORMENT"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_DARK_PULSE"
       },
@@ -126472,8 +127320,16 @@
         "Move": "MOVE_NASTY_PLOT"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_CRUNCH"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_ICE_PUNCH"
       },
       {
         "Level": 56,
@@ -126641,12 +127497,28 @@
         "Move": "MOVE_COUNTER"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_KNOCK_OFF"
+      },
+      {
         "Level": 49,
         "Move": "MOVE_TAUNT"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_FACADE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
         "Level": 56,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_GUNK_SHOT"
       }
     ],
     "MachineMoves": [
@@ -126775,20 +127647,40 @@
         "Move": "MOVE_FURY_SWIPES"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_SCREECH"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_CRUNCH"
       },
       {
         "Level": 42,
         "Move": "MOVE_SLASH"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_METAL_SOUND"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
         "Level": 54,
         "Move": "MOVE_THRASH"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_GUNK_SHOT"
       }
     ],
     "MachineMoves": [
@@ -126918,16 +127810,32 @@
         "Move": "MOVE_STRENGTH_SAP"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_POWER_GEM"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_GIGA_DRAIN"
       },
       {
         "Level": 45,
         "Move": "MOVE_NIGHT_SHADE"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_GRUDGE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_HYDRO_PUMP"
       },
       {
         "Level": 55,
@@ -127250,12 +128158,28 @@
         "Move": "MOVE_FREEZE_DRY"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_ICE_BEAM"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_PSYCHIC"
       },
       {
         "Level": 52,
         "Move": "MOVE_TEETER_DANCE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_FOCUS_BLAST"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_NASTY_PLOT"
       }
     ],
     "MachineMoves": [
@@ -127396,6 +128320,10 @@
         "Move": "MOVE_SLAM"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_CURSE"
       },
@@ -127404,8 +128332,16 @@
         "Move": "MOVE_SHADOW_BALL"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_STONE_EDGE"
       },
       {
         "Level": 56,
@@ -127414,6 +128350,10 @@
       {
         "Level": 56,
         "Move": "MOVE_GUARD_SPLIT"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_POLTERGEIST"
       },
       {
         "Level": 62,
@@ -127513,6 +128453,10 @@
         "Move": "MOVE_ATTRACT"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_CALM_MIND"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_ACID_ARMOR"
       },
@@ -127525,12 +128469,24 @@
         "Move": "MOVE_RECOVER"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_MYSTICAL_FIRE"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_MISTY_TERRAIN"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_PSYCHIC"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_ENTRAINMENT"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_MOONBLAST"
       }
     ],
     "MachineMoves": [
@@ -127593,6 +128549,10 @@
         "Move": "MOVE_ATTRACT"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_CALM_MIND"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_ACID_ARMOR"
       },
@@ -127605,12 +128565,24 @@
         "Move": "MOVE_RECOVER"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_MYSTICAL_FIRE"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_MISTY_TERRAIN"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_PSYCHIC"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_ENTRAINMENT"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_MOONBLAST"
       }
     ],
     "MachineMoves": [
@@ -127698,6 +128670,10 @@
         "Move": "MOVE_ENDURE"
       },
       {
+        "Level": 25,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_REVERSAL"
       },
@@ -127710,12 +128686,28 @@
         "Move": "MOVE_NO_RETREAT"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_IRON_HEAD"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_IRON_DEFENSE"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_ZEN_HEADBUTT"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_SWORDS_DANCE"
       },
       {
         "Level": 55,
@@ -127819,16 +128811,32 @@
         "Move": "MOVE_RECOVER"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_THUNDER_PUNCH"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_CURSE"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_ZEN_HEADBUTT"
       },
       {
         "Level": 40,
         "Move": "MOVE_ELECTRIC_TERRAIN"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_LIQUIDATION"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_POISON_JAB"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_WILD_CHARGE"
       },
       {
         "Level": 50,
@@ -127909,6 +128917,22 @@
       {
         "Level": 1,
         "Move": "MOVE_POWDER_SNOW"
+      },
+      {
+        "Level": 28,
+        "Move": "MOVE_AIR_SLASH"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_ICE_BEAM"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_HURRICANE"
       }
     ],
     "MachineMoves": [
@@ -127991,12 +129015,20 @@
         "Move": "MOVE_SNOWSCAPE"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_AIR_SLASH"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_BUG_BUZZ"
       },
       {
         "Level": 36,
         "Move": "MOVE_AURORA_VEIL"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_GIGA_DRAIN"
       },
       {
         "Level": 40,
@@ -128007,8 +129039,16 @@
         "Move": "MOVE_TAILWIND"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_ICE_BEAM"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_WIDE_GUARD"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_HURRICANE"
       },
       {
         "Level": 52,
@@ -128105,6 +129145,10 @@
         "Move": "MOVE_STEALTH_ROCK"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_ROCK_SLIDE"
       },
@@ -128117,8 +129161,16 @@
         "Move": "MOVE_WIDE_GUARD"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 54,
         "Move": "MOVE_HEAVY_SLAM"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_SUPERPOWER"
       },
       {
         "Level": 60,
@@ -128215,20 +129267,44 @@
         "Move": "MOVE_HEADBUTT"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_ICE_PUNCH"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_AMNESIA"
+      },
+      {
+        "Level": 32,
+        "Move": "MOVE_AQUA_JET"
       },
       {
         "Level": 36,
         "Move": "MOVE_FREEZE_DRY"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_LIQUIDATION"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_SNOWSCAPE"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_ICICLE_CRASH"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_BELLY_DRUM"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_AURORA_VEIL"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_ZEN_HEADBUTT"
       },
       {
         "Level": 54,
@@ -128326,8 +129402,16 @@
         "Move": "MOVE_AFTER_YOU"
       },
       {
+        "Level": 25,
+        "Move": "MOVE_PSYSHOCK"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_HEALING_WISH"
+      },
+      {
+        "Level": 30,
+        "Move": "MOVE_DAZZLING_GLEAM"
       },
       {
         "Level": 35,
@@ -128338,8 +129422,20 @@
         "Move": "MOVE_CALM_MIND"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_HYPER_VOICE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_MYSTICAL_FIRE"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_POWER_SPLIT"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_SHADOW_BALL"
       },
       {
         "Level": 50,
@@ -128441,6 +129537,10 @@
         "Move": "MOVE_BITE"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_THUNDER_FANG"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_SPARK"
       },
@@ -128449,12 +129549,24 @@
         "Move": "MOVE_TORMENT"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_SEED_BOMB"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_AGILITY"
       },
       {
         "Level": 45,
         "Move": "MOVE_BULLET_SEED"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_ICE_FANG"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_PSYCHIC_FANGS"
       },
       {
         "Level": 50,
@@ -128585,12 +129697,28 @@
         "Move": "MOVE_IRON_HEAD"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_PLAY_ROUGH"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_POWER_WHIP"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_STONE_EDGE"
       },
       {
         "Level": 55,
@@ -128701,12 +129829,28 @@
         "Move": "MOVE_STRENGTH"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_IRON_HEAD"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_POWER_WHIP"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 51,
         "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_STONE_EDGE"
       },
       {
         "Level": 58,
@@ -128822,20 +129966,36 @@
         "Move": "MOVE_DRAGON_TAIL"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_THUNDER_PUNCH"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_STOMP"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_BOLT_BEAK"
       },
       {
         "Level": 49,
         "Move": "MOVE_SLAM"
       },
       {
+        "Level": 52,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 56,
         "Move": "MOVE_DISCHARGE"
       },
       {
-        "Level": 63,
-        "Move": "MOVE_BOLT_BEAK"
+        "Level": 56,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_OUTRAGE"
       },
       {
         "Level": 70,
@@ -128929,20 +130089,32 @@
         "Move": "MOVE_AVALANCHE"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_THUNDER_PUNCH"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_FREEZE_DRY"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_BOLT_BEAK"
       },
       {
         "Level": 49,
         "Move": "MOVE_SLAM"
       },
       {
+        "Level": 52,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 56,
         "Move": "MOVE_DISCHARGE"
       },
       {
-        "Level": 63,
-        "Move": "MOVE_BOLT_BEAK"
+        "Level": 60,
+        "Move": "MOVE_BODY_SLAM"
       },
       {
         "Level": 70,
@@ -129033,16 +130205,32 @@
         "Move": "MOVE_DRAGON_BREATH"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_LIQUIDATION"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_STOMP"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_PSYCHIC_FANGS"
       },
       {
         "Level": 49,
         "Move": "MOVE_SUPER_FANG"
       },
       {
+        "Level": 52,
+        "Move": "MOVE_ICE_FANG"
+      },
+      {
         "Level": 56,
         "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_OUTRAGE"
       },
       {
         "Level": 63,
@@ -129135,16 +130323,32 @@
         "Move": "MOVE_AURORA_VEIL"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_LIQUIDATION"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_FREEZE_DRY"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_PSYCHIC_FANGS"
       },
       {
         "Level": 49,
         "Move": "MOVE_SUPER_FANG"
       },
       {
+        "Level": 52,
+        "Move": "MOVE_ICE_FANG"
+      },
+      {
         "Level": 56,
         "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_ROCK_SLIDE"
       },
       {
         "Level": 63,
@@ -129236,12 +130440,24 @@
         "Move": "MOVE_IRON_DEFENSE"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_FOCUS_ENERGY"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_DRAGON_PULSE"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_DRAGON_CLAW"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 54,
@@ -129250,6 +130466,10 @@
       {
         "Level": 60,
         "Move": "MOVE_METAL_BURST"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_DRACO_METEOR"
       },
       {
         "Level": 66,
@@ -129336,6 +130556,18 @@
       {
         "Level": 1,
         "Move": "MOVE_INFESTATION"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_SHADOW_CLAW"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_DRAGON_DARTS"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_FLAMETHROWER"
       }
     ],
     "MachineMoves": [
@@ -129413,8 +130645,16 @@
         "Move": "MOVE_DOUBLE_HIT"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_SHADOW_CLAW"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_U_TURN"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_DRAGON_DARTS"
       },
       {
         "Level": 42,
@@ -129427,6 +130667,10 @@
       {
         "Level": 54,
         "Move": "MOVE_TAKE_DOWN"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_FLAMETHROWER"
       },
       {
         "Level": 61,
@@ -129553,6 +130797,10 @@
         "Move": "MOVE_DOUBLE_HIT"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_SHADOW_CLAW"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_U_TURN"
       },
@@ -129567,6 +130815,10 @@
       {
         "Level": 54,
         "Move": "MOVE_TAKE_DOWN"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_FLAMETHROWER"
       },
       {
         "Level": 63,
@@ -129696,8 +130948,20 @@
         "Move": "MOVE_NOBLE_ROAR"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_PSYCHIC_FANGS"
+      },
+      {
         "Level": 55,
         "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_WILD_CHARGE"
       },
       {
         "Level": 66,
@@ -129808,12 +131072,24 @@
         "Move": "MOVE_IRON_HEAD"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_METAL_BURST"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_PSYCHIC_FANGS"
+      },
+      {
         "Level": 55,
         "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_STONE_EDGE"
       },
       {
         "Level": 66,
@@ -129927,8 +131203,16 @@
         "Move": "MOVE_DRAGON_DANCE"
       },
       {
+        "Level": 24,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_CROSS_POISON"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_SLUDGE_WAVE"
       },
       {
         "Level": 40,
@@ -130056,6 +131340,14 @@
         "Move": "MOVE_DETECT"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_THROAT_CHOP"
+      },
+      {
+        "Level": 28,
+        "Move": "MOVE_AQUA_JET"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_BULK_UP"
       },
@@ -130064,12 +131356,24 @@
         "Move": "MOVE_IRON_HEAD"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_POISON_JAB"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_LIQUIDATION"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_DYNAMIC_PUNCH"
       },
       {
         "Level": 44,
         "Move": "MOVE_COUNTER"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_ZEN_HEADBUTT"
       },
       {
         "Level": 48,
@@ -130175,6 +131479,10 @@
         "Move": "MOVE_DETECT"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_THROAT_CHOP"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_BULK_UP"
       },
@@ -130183,12 +131491,20 @@
         "Move": "MOVE_IRON_HEAD"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_POISON_JAB"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_DYNAMIC_PUNCH"
       },
       {
         "Level": 44,
         "Move": "MOVE_COUNTER"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_ZEN_HEADBUTT"
       },
       {
         "Level": 48,
@@ -130309,6 +131625,10 @@
         "Move": "MOVE_GRASS_KNOT"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_LEAF_BLADE"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_BITE"
       },
@@ -130321,12 +131641,20 @@
         "Move": "MOVE_SWAGGER"
       },
       {
+        "Level": 54,
+        "Move": "MOVE_DARKEST_LARIAT"
+      },
+      {
         "Level": 60,
         "Move": "MOVE_ENERGY_BALL"
       },
       {
         "Level": 66,
         "Move": "MOVE_SYNTHESIS"
+      },
+      {
+        "Level": 66,
+        "Move": "MOVE_CLOSE_COMBAT"
       },
       {
         "Level": 72,
@@ -130563,12 +131891,20 @@
         "Move": "MOVE_DRAGON_DANCE"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_OUTRAGE"
+      },
+      {
         "Level": 54,
         "Move": "MOVE_THRASH"
       },
       {
         "Level": 60,
         "Move": "MOVE_FOCUS_ENERGY"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 66,
@@ -130667,12 +132003,20 @@
         "Move": "MOVE_IRON_DEFENSE"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
         "Level": 54,
         "Move": "MOVE_THRASH"
       },
       {
         "Level": 60,
         "Move": "MOVE_TAUNT"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_CLOSE_COMBAT"
       },
       {
         "Level": 66,
@@ -130768,6 +132112,10 @@
         "Move": "MOVE_HAZE"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_WILL_O_WISP"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_SHADOW_BALL"
       },
@@ -130778,6 +132126,10 @@
       {
         "Level": 48,
         "Move": "MOVE_AGILITY"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_DARK_PULSE"
       },
       {
         "Level": 54,
@@ -131025,8 +132377,16 @@
         "Move": "MOVE_SCREECH"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_SLASH"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_CRUNCH"
       },
       {
         "Level": 40,
@@ -131035,6 +132395,18 @@
       {
         "Level": 44,
         "Move": "MOVE_THRASH"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_GUNK_SHOT"
       }
     ],
     "MachineMoves": [
@@ -131312,8 +132684,20 @@
         "Move": "MOVE_RAIN_DANCE"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_HEAL_PULSE"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_FLAMETHROWER"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_NASTY_PLOT"
       }
     ],
     "MachineMoves": [
@@ -131468,8 +132852,20 @@
         "Move": "MOVE_RAIN_DANCE"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_HEAL_PULSE"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_FLAMETHROWER"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_NASTY_PLOT"
       }
     ],
     "MachineMoves": [
@@ -131873,12 +133269,28 @@
         "Move": "MOVE_FREEZE_DRY"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_ICE_BEAM"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_PSYCHIC"
       },
       {
         "Level": 52,
         "Move": "MOVE_TEETER_DANCE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_FOCUS_BLAST"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_NASTY_PLOT"
       }
     ],
     "MachineMoves": [
@@ -132001,12 +133413,24 @@
         "Move": "MOVE_RECOVER"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_AIR_SLASH"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_FREEZING_GLARE"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_CALM_MIND"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_DREAM_EATER"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_SHADOW_BALL"
       },
       {
         "Level": 55,
@@ -132124,6 +133548,10 @@
         "Move": "MOVE_QUICK_GUARD"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_THUNDEROUS_KICK"
       },
@@ -132132,12 +133560,20 @@
         "Move": "MOVE_BULK_UP"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_THROAT_CHOP"
+      },
+      {
         "Level": 55,
         "Move": "MOVE_COUNTER"
       },
       {
         "Level": 60,
         "Move": "MOVE_DETECT"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_BRAVE_BIRD"
       },
       {
         "Level": 65,
@@ -132252,12 +133688,24 @@
         "Move": "MOVE_AFTER_YOU"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_DARK_PULSE"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_FIERY_WRATH"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_HEAT_WAVE"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_NASTY_PLOT"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_HYPER_VOICE"
       },
       {
         "Level": 55,
@@ -132412,8 +133860,16 @@
         "Move": "MOVE_RAIN_DANCE"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_HEAL_PULSE"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_FLAMETHROWER"
       }
     ],
     "MachineMoves": [
@@ -132562,16 +134018,32 @@
         "Move": "MOVE_STRENGTH_SAP"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_POWER_GEM"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_GIGA_DRAIN"
       },
       {
         "Level": 45,
         "Move": "MOVE_NIGHT_SHADE"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_GRUDGE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_HYDRO_PUMP"
       },
       {
         "Level": 55,
@@ -132696,8 +134168,28 @@
         "Move": "MOVE_TAUNT"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_OBSTRUCT"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_KNOCK_OFF"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_FACADE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_GUNK_SHOT"
       }
     ],
     "MachineMoves": [
@@ -132821,6 +134313,10 @@
         "Move": "MOVE_SCARY_FACE"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_OBSTRUCT"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_COUNTER"
       },
@@ -132829,8 +134325,24 @@
         "Move": "MOVE_TAUNT"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_KNOCK_OFF"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_FACADE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_GUNK_SHOT"
       }
     ],
     "MachineMoves": [
@@ -132936,16 +134448,36 @@
         "Move": "MOVE_BELLY_DRUM"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_BLIZZARD"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_FIRE_PUNCH"
       },
       {
         "Level": 44,
         "Move": "MOVE_THRASH"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_SUPERPOWER"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_FLARE_BLITZ"
       }
     ],
     "MachineMoves": [
@@ -133056,20 +134588,40 @@
         "Move": "MOVE_UPROAR"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_BELLY_DRUM"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_FIRE_PUNCH"
       },
       {
         "Level": 44,
         "Move": "MOVE_BLIZZARD"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_THRASH"
       },
       {
+        "Level": 52,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 56,
         "Move": "MOVE_SUPERPOWER"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_FLARE_BLITZ"
       }
     ],
     "MachineMoves": [
@@ -133184,12 +134736,20 @@
         "Move": "MOVE_CURSE"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_SHADOW_BALL"
       },
       {
         "Level": 44,
         "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 48,
@@ -133202,6 +134762,14 @@
       {
         "Level": 52,
         "Move": "MOVE_DESTINY_BOND"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_STONE_EDGE"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_POLTERGEIST"
       }
     ],
     "MachineMoves": [
@@ -133406,6 +134974,10 @@
         "Move": "MOVE_TOXIC"
       },
       {
+        "Level": 32,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_DISCHARGE"
       },
@@ -133414,8 +134986,16 @@
         "Move": "MOVE_POISON_JAB"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_OVERDRIVE"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_SNARL"
       },
       {
         "Level": 48,
@@ -133424,6 +135004,10 @@
       {
         "Level": 52,
         "Move": "MOVE_MAGNETIC_FLUX"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_SLUDGE_WAVE"
       }
     ],
     "MachineMoves": [
@@ -133552,12 +135136,20 @@
         "Move": "MOVE_IRON_HEAD"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_LIQUIDATION"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_DYNAMIC_PUNCH"
       },
       {
         "Level": 44,
         "Move": "MOVE_COUNTER"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_ZEN_HEADBUTT"
       },
       {
         "Level": 48,
@@ -134099,8 +135691,16 @@
         "Move": "MOVE_FOLLOW_ME"
       },
       {
+        "Level": 25,
+        "Move": "MOVE_PSYSHOCK"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_HEALING_WISH"
+      },
+      {
+        "Level": 30,
+        "Move": "MOVE_DAZZLING_GLEAM"
       },
       {
         "Level": 35,
@@ -134111,8 +135711,20 @@
         "Move": "MOVE_CALM_MIND"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_HYPER_VOICE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_MYSTICAL_FIRE"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_GUARD_SPLIT"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_SHADOW_BALL"
       },
       {
         "Level": 50,
@@ -134357,6 +135969,10 @@
         "Move": "MOVE_FOCUS_ENERGY"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_AERIAL_ACE"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_AGILITY"
       },
@@ -134371,6 +135987,18 @@
       {
         "Level": 44,
         "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_NIGHT_SLASH"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_STONE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -134975,6 +136603,10 @@
         "Move": "MOVE_EXTRASENSORY"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_UPROAR"
       },
@@ -134983,8 +136615,16 @@
         "Move": "MOVE_SUPERPOWER"
       },
       {
+        "Level": 58,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 60,
         "Move": "MOVE_HEALING_WISH"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_CALM_MIND"
       },
       {
         "Level": 65,
@@ -135097,6 +136737,14 @@
       {
         "Level": 36,
         "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_TRIPLE_AXEL"
       }
     ],
     "MachineMoves": [
@@ -135199,8 +136847,16 @@
         "Move": "MOVE_PLAY_ROUGH"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 46,
         "Move": "MOVE_LEAF_STORM"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_TRIPLE_AXEL"
       }
     ],
     "MachineMoves": [
@@ -135312,12 +136968,20 @@
         "Move": "MOVE_ENERGY_BALL"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 47,
         "Move": "MOVE_PLAY_ROUGH"
       },
       {
         "Level": 52,
         "Move": "MOVE_KNOCK_OFF"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_TRIPLE_AXEL"
       },
       {
         "Level": 58,
@@ -135451,6 +137115,14 @@
       {
         "Level": 36,
         "Move": "MOVE_FIRE_BLAST"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_SLACK_OFF"
       }
     ],
     "MachineMoves": [
@@ -135554,8 +137226,16 @@
         "Move": "MOVE_WILL_O_WISP"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
         "Level": 47,
         "Move": "MOVE_FIRE_BLAST"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_SLACK_OFF"
       }
     ],
     "MachineMoves": [
@@ -135662,12 +137342,20 @@
         "Move": "MOVE_HYPER_VOICE"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
         "Level": 47,
         "Move": "MOVE_WILL_O_WISP"
       },
       {
         "Level": 47,
         "Move": "MOVE_HEX"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_SLACK_OFF"
       },
       {
         "Level": 58,
@@ -135790,6 +137478,18 @@
       {
         "Level": 35,
         "Move": "MOVE_LIQUIDATION"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_ICE_SPINNER"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_TRIPLE_AXEL"
       }
     ],
     "MachineMoves": [
@@ -135879,6 +137579,10 @@
         "Move": "MOVE_FOCUS_ENERGY"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_ACROBATICS"
       },
@@ -135889,6 +137593,14 @@
       {
         "Level": 48,
         "Move": "MOVE_FEATHER_DANCE"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_ICE_SPINNER"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_TRIPLE_AXEL"
       }
     ],
     "MachineMoves": [
@@ -135987,6 +137699,10 @@
         "Move": "MOVE_FOCUS_ENERGY"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_MEGA_KICK"
       },
@@ -135999,8 +137715,16 @@
         "Move": "MOVE_LIQUIDATION"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_ICE_SPINNER"
+      },
+      {
         "Level": 52,
         "Move": "MOVE_FEATHER_DANCE"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_TRIPLE_AXEL"
       },
       {
         "Level": 58,
@@ -136105,6 +137829,10 @@
         "Move": "MOVE_DIG"
       },
       {
+        "Level": 20,
+        "Move": "MOVE_BODY_SLAM"
+      },
+      {
         "Level": 21,
         "Move": "MOVE_HEADBUTT"
       },
@@ -136127,6 +137855,18 @@
       {
         "Level": 35,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_EARTHQUAKE"
       }
     ],
     "MachineMoves": [
@@ -136202,6 +137942,10 @@
         "Move": "MOVE_DIG"
       },
       {
+        "Level": 20,
+        "Move": "MOVE_BODY_SLAM"
+      },
+      {
         "Level": 23,
         "Move": "MOVE_HEADBUTT"
       },
@@ -136218,6 +137962,10 @@
         "Move": "MOVE_WORK_UP"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_UPROAR"
       },
@@ -136226,8 +137974,16 @@
         "Move": "MOVE_DOUBLE_EDGE"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_EARTH_POWER"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 54,
@@ -136319,6 +138075,10 @@
         "Move": "MOVE_COUNTER"
       },
       {
+        "Level": 22,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 25,
         "Move": "MOVE_HEADBUTT"
       },
@@ -136327,12 +138087,24 @@
         "Move": "MOVE_STICKY_WEB"
       },
       {
+        "Level": 32,
+        "Move": "MOVE_SUCKER_PUNCH"
+      },
+      {
         "Level": 33,
         "Move": "MOVE_GASTRO_ACID"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_LEECH_LIFE"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_CIRCLE_THROW"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_POISON_JAB"
       },
       {
         "Level": 40,
@@ -136341,6 +138113,14 @@
       {
         "Level": 44,
         "Move": "MOVE_SKITTER_SMACK"
+      },
+      {
+        "Level": 47,
+        "Move": "MOVE_KNOCK_OFF"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_FIRST_IMPRESSION"
       }
     ],
     "MachineMoves": [
@@ -136419,6 +138199,10 @@
         "Move": "MOVE_BLOCK"
       },
       {
+        "Level": 22,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 24,
         "Move": "MOVE_COUNTER"
       },
@@ -136427,12 +138211,24 @@
         "Move": "MOVE_HEADBUTT"
       },
       {
+        "Level": 32,
+        "Move": "MOVE_SUCKER_PUNCH"
+      },
+      {
         "Level": 33,
         "Move": "MOVE_STICKY_WEB"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_LEECH_LIFE"
+      },
+      {
         "Level": 37,
         "Move": "MOVE_GASTRO_ACID"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_POISON_JAB"
       },
       {
         "Level": 41,
@@ -136443,8 +138239,16 @@
         "Move": "MOVE_THROAT_CHOP"
       },
       {
+        "Level": 47,
+        "Move": "MOVE_KNOCK_OFF"
+      },
+      {
         "Level": 49,
         "Move": "MOVE_SKITTER_SMACK"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_FIRST_IMPRESSION"
       }
     ],
     "MachineMoves": [
@@ -136544,8 +138348,16 @@
         "Move": "MOVE_FEINT"
       },
       {
+        "Level": 26,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_AGILITY"
+      },
+      {
+        "Level": 34,
+        "Move": "MOVE_SWORDS_DANCE"
       },
       {
         "Level": 38,
@@ -136554,6 +138366,14 @@
       {
         "Level": 41,
         "Move": "MOVE_FIRST_IMPRESSION"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_LEECH_LIFE"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_KNOCK_OFF"
       }
     ],
     "MachineMoves": [
@@ -136636,12 +138456,20 @@
         "Move": "MOVE_BUG_BITE"
       },
       {
+        "Level": 26,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 28,
         "Move": "MOVE_FEINT"
       },
       {
         "Level": 32,
         "Move": "MOVE_AGILITY"
+      },
+      {
+        "Level": 34,
+        "Move": "MOVE_SWORDS_DANCE"
       },
       {
         "Level": 36,
@@ -136652,12 +138480,20 @@
         "Move": "MOVE_SUCKER_PUNCH"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_LEECH_LIFE"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_FIRST_IMPRESSION"
       },
       {
         "Level": 48,
         "Move": "MOVE_BOUNCE"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_KNOCK_OFF"
       },
       {
         "Level": 53,
@@ -136753,12 +138589,20 @@
         "Move": "MOVE_THUNDER_WAVE"
       },
       {
+        "Level": 27,
+        "Move": "MOVE_THUNDER_PUNCH"
+      },
+      {
         "Level": 31,
         "Move": "MOVE_ENTRAINMENT"
       },
       {
         "Level": 35,
         "Move": "MOVE_SLAM"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_DRAIN_PUNCH"
       },
       {
         "Level": 38,
@@ -136769,8 +138613,20 @@
         "Move": "MOVE_AGILITY"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_ICE_PUNCH"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_WILD_CHARGE"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_BULK_UP"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_CRUNCH"
       }
     ],
     "MachineMoves": [
@@ -136865,12 +138721,24 @@
         "Move": "MOVE_THUNDER_WAVE"
       },
       {
+        "Level": 27,
+        "Move": "MOVE_THUNDER_PUNCH"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_SLAM"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_ENTRAINMENT"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_ICE_PUNCH"
       },
       {
         "Level": 42,
@@ -136881,8 +138749,16 @@
         "Move": "MOVE_AGILITY"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_BULK_UP"
+      },
+      {
         "Level": 52,
         "Move": "MOVE_WILD_CHARGE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_CRUNCH"
       }
     ],
     "MachineMoves": [
@@ -136988,6 +138864,10 @@
         "Move": "MOVE_ARM_THRUST"
       },
       {
+        "Level": 27,
+        "Move": "MOVE_THUNDER_PUNCH"
+      },
+      {
         "Level": 29,
         "Move": "MOVE_THUNDER_WAVE"
       },
@@ -136996,16 +138876,32 @@
         "Move": "MOVE_SLAM"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_ENTRAINMENT"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_ICE_PUNCH"
       },
       {
         "Level": 44,
         "Move": "MOVE_CLOSE_COMBAT"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_BULK_UP"
+      },
+      {
         "Level": 49,
         "Move": "MOVE_DISCHARGE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_CRUNCH"
       },
       {
         "Level": 54,
@@ -137131,12 +139027,20 @@
         "Move": "MOVE_CHARM"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 37,
         "Move": "MOVE_BEAT_UP"
       },
       {
         "Level": 41,
         "Move": "MOVE_COPYCAT"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_LOW_KICK"
       },
       {
         "Level": 46,
@@ -137243,12 +139147,20 @@
         "Move": "MOVE_HYPER_VOICE"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 37,
         "Move": "MOVE_CHARM"
       },
       {
         "Level": 41,
         "Move": "MOVE_BEAT_UP"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_LOW_KICK"
       },
       {
         "Level": 46,
@@ -137350,12 +139262,20 @@
         "Move": "MOVE_WORK_UP"
       },
       {
+        "Level": 22,
+        "Move": "MOVE_FIRE_FANG"
+      },
+      {
         "Level": 26,
         "Move": "MOVE_BATON_PASS"
       },
       {
         "Level": 30,
         "Move": "MOVE_ROAR"
+      },
+      {
+        "Level": 30,
+        "Move": "MOVE_PSYCHIC_FANGS"
       },
       {
         "Level": 33,
@@ -137366,12 +139286,24 @@
         "Move": "MOVE_CHARM"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_CRUNCH"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_WILD_CHARGE"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_LAST_RESORT"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_WISH"
       }
     ],
     "MachineMoves": [
@@ -137458,12 +139390,24 @@
         "Move": "MOVE_WORK_UP"
       },
       {
+        "Level": 22,
+        "Move": "MOVE_FIRE_FANG"
+      },
+      {
         "Level": 29,
         "Move": "MOVE_BATON_PASS"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_PSYCHIC_FANGS"
+      },
+      {
         "Level": 33,
         "Move": "MOVE_ROAR"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 38,
@@ -137474,8 +139418,16 @@
         "Move": "MOVE_CHARM"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_WILD_CHARGE"
+      },
+      {
         "Level": 47,
         "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_WISH"
       },
       {
         "Level": 53,
@@ -137585,6 +139537,18 @@
       {
         "Level": 38,
         "Move": "MOVE_TERRAIN_PULSE"
+      },
+      {
+        "Level": 39,
+        "Move": "MOVE_HYPER_VOICE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_STRENGTH_SAP"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_EARTH_POWER"
       }
     ],
     "MachineMoves": [
@@ -137672,8 +139636,20 @@
         "Move": "MOVE_LEECH_SEED"
       },
       {
+        "Level": 39,
+        "Move": "MOVE_HYPER_VOICE"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_TERRAIN_PULSE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_STRENGTH_SAP"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_EARTH_POWER"
       }
     ],
     "MachineMoves": [
@@ -137769,8 +139745,20 @@
         "Move": "MOVE_LEECH_SEED"
       },
       {
+        "Level": 39,
+        "Move": "MOVE_HYPER_VOICE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_STRENGTH_SAP"
+      },
+      {
         "Level": 46,
         "Move": "MOVE_TERRAIN_PULSE"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_EARTH_POWER"
       },
       {
         "Level": 52,
@@ -137863,6 +139851,10 @@
         "Move": "MOVE_TAUNT"
       },
       {
+        "Level": 22,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 24,
         "Move": "MOVE_UPROAR"
       },
@@ -137883,12 +139875,24 @@
         "Move": "MOVE_SWAGGER"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_BRAVE_BIRD"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_PARTING_SHOT"
+      },
+      {
         "Level": 47,
         "Move": "MOVE_ROOST"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_HEAT_WAVE"
       },
       {
         "Level": 52,
@@ -137991,8 +139995,16 @@
         "Move": "MOVE_HEAVY_SLAM"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_SALT_CURE"
       },
       {
         "Level": 45,
@@ -138089,6 +140101,10 @@
       {
         "Level": 38,
         "Move": "MOVE_STEALTH_ROCK"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 41,
@@ -138207,12 +140223,20 @@
         "Move": "MOVE_ROCK_SLIDE"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_STEALTH_ROCK"
       },
       {
         "Level": 44,
         "Move": "MOVE_HEAVY_SLAM"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_IRON_DEFENSE"
       },
       {
         "Level": 49,
@@ -138324,6 +140348,34 @@
       {
         "Level": 32,
         "Move": "MOVE_LAVA_PLUME"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_NIGHT_SLASH"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_AURA_SPHERE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_PSYCHIC"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_POLTERGEIST"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_ENERGY_BALL"
       }
     ],
     "MachineMoves": [
@@ -138414,16 +140466,32 @@
         "Move": "MOVE_CALM_MIND"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_AURA_SPHERE"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_ALLY_SWITCH"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_PSYCHIC"
       },
       {
         "Level": 48,
         "Move": "MOVE_FLAMETHROWER"
       },
       {
+        "Level": 52,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
         "Level": 56,
         "Move": "MOVE_EXPANDING_FORCE"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_ENERGY_BALL"
       },
       {
         "Level": 62,
@@ -138538,12 +140606,24 @@
         "Move": "MOVE_SWORDS_DANCE"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_NIGHT_SLASH"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_ALLY_SWITCH"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_BITTER_BLADE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_POLTERGEIST"
       },
       {
         "Level": 56,
@@ -138656,12 +140736,24 @@
         "Move": "MOVE_WEATHER_BALL"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_ELECTRIC_TERRAIN"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_SURF"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_SUCKER_PUNCH"
+      },
+      {
+        "Level": 47,
+        "Move": "MOVE_HYPER_VOICE"
       },
       {
         "Level": 50,
@@ -138754,12 +140846,24 @@
         "Move": "MOVE_WEATHER_BALL"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_ELECTRIC_TERRAIN"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_SURF"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_SUCKER_PUNCH"
+      },
+      {
+        "Level": 47,
+        "Move": "MOVE_HYPER_VOICE"
       },
       {
         "Level": 50,
@@ -138848,6 +140952,10 @@
         "Move": "MOVE_DUAL_WINGBEAT"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_AIR_SLASH"
+      },
+      {
         "Level": 32,
         "Move": "MOVE_AGILITY"
       },
@@ -138856,8 +140964,16 @@
         "Move": "MOVE_VOLT_SWITCH"
       },
       {
+        "Level": 37,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
         "Level": 43,
         "Move": "MOVE_DISCHARGE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_THUNDER"
       }
     ],
     "MachineMoves": [
@@ -138950,8 +141066,16 @@
         "Move": "MOVE_DUAL_WINGBEAT"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_AIR_SLASH"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_AGILITY"
+      },
+      {
+        "Level": 37,
+        "Move": "MOVE_THUNDERBOLT"
       },
       {
         "Level": 43,
@@ -138960,6 +141084,10 @@
       {
         "Level": 48,
         "Move": "MOVE_DISCHARGE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_THUNDER"
       },
       {
         "Level": 55,
@@ -139060,6 +141188,14 @@
         "Move": "MOVE_PAYBACK"
       },
       {
+        "Level": 26,
+        "Move": "MOVE_FIRE_FANG"
+      },
+      {
+        "Level": 30,
+        "Move": "MOVE_PSYCHIC_FANGS"
+      },
+      {
         "Level": 31,
         "Move": "MOVE_CRUNCH"
       },
@@ -139072,12 +141208,20 @@
         "Move": "MOVE_REVERSAL"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
         "Level": 43,
         "Move": "MOVE_JAW_LOCK"
       },
       {
         "Level": 49,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_WILD_CHARGE"
       }
     ],
     "MachineMoves": [
@@ -139169,6 +141313,14 @@
         "Move": "MOVE_PAYBACK"
       },
       {
+        "Level": 26,
+        "Move": "MOVE_FIRE_FANG"
+      },
+      {
+        "Level": 30,
+        "Move": "MOVE_PSYCHIC_FANGS"
+      },
+      {
         "Level": 34,
         "Move": "MOVE_CRUNCH"
       },
@@ -139177,12 +141329,20 @@
         "Move": "MOVE_SWAGGER"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
         "Level": 43,
         "Move": "MOVE_REVERSAL"
       },
       {
         "Level": 48,
         "Move": "MOVE_JAW_LOCK"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_WILD_CHARGE"
       },
       {
         "Level": 55,
@@ -139298,12 +141458,28 @@
         "Move": "MOVE_SUBSTITUTE"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_LOW_KICK"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_KNOCK_OFF"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_SUCKER_PUNCH"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_GUNK_SHOT"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_DOUBLE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -139406,6 +141582,10 @@
         "Move": "MOVE_POISON_JAB"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_LOW_KICK"
+      },
+      {
         "Level": 37,
         "Move": "MOVE_TAUNT"
       },
@@ -139414,8 +141594,20 @@
         "Move": "MOVE_SUBSTITUTE"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_SUCKER_PUNCH"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_KNOCK_OFF"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_DOUBLE_EDGE"
       },
       {
         "Level": 51,
@@ -139521,24 +141713,48 @@
         "Move": "MOVE_MEGA_DRAIN"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_SEED_BOMB"
+      },
+      {
         "Level": 29,
         "Move": "MOVE_DISABLE"
+      },
+      {
+        "Level": 32,
+        "Move": "MOVE_SHADOW_CLAW"
       },
       {
         "Level": 35,
         "Move": "MOVE_PHANTOM_FORCE"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_LEECH_SEED"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_STRENGTH_SAP"
       },
       {
         "Level": 45,
         "Move": "MOVE_CURSE"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_POLTERGEIST"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_PAIN_SPLIT"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_LAST_RESPECTS"
       },
       {
         "Level": 55,
@@ -139625,24 +141841,48 @@
         "Move": "MOVE_MEGA_DRAIN"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_SEED_BOMB"
+      },
+      {
         "Level": 29,
         "Move": "MOVE_DISABLE"
+      },
+      {
+        "Level": 32,
+        "Move": "MOVE_SHADOW_CLAW"
       },
       {
         "Level": 35,
         "Move": "MOVE_PHANTOM_FORCE"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_LEECH_SEED"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_STRENGTH_SAP"
       },
       {
         "Level": 45,
         "Move": "MOVE_CURSE"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_POLTERGEIST"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_PAIN_SPLIT"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_LAST_RESPECTS"
       },
       {
         "Level": 55,
@@ -139748,6 +141988,10 @@
         "Move": "MOVE_SPORE"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_GROWTH"
       },
@@ -139756,8 +142000,16 @@
         "Move": "MOVE_GIGA_DRAIN"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_EARTH_POWER"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_LEAF_STORM"
       },
       {
         "Level": 52,
@@ -139874,6 +142126,10 @@
         "Move": "MOVE_SEED_BOMB"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_SPORE"
       },
@@ -139882,8 +142138,16 @@
         "Move": "MOVE_GROWTH"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_LEAF_STORM"
       },
       {
         "Level": 54,
@@ -139991,6 +142255,10 @@
         "Move": "MOVE_SWORDS_DANCE"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_CRABHAMMER"
+      },
+      {
         "Level": 37,
         "Move": "MOVE_FLAIL"
       },
@@ -139999,12 +142267,24 @@
         "Move": "MOVE_ROCK_SLIDE"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_KNOCK_OFF"
+      },
+      {
         "Level": 47,
         "Move": "MOVE_HIGH_HORSEPOWER"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 51,
         "Move": "MOVE_IRON_DEFENSE"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_STONE_EDGE"
       },
       {
         "Level": 56,
@@ -140106,6 +142386,14 @@
         "Move": "MOVE_ZEN_HEADBUTT"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_NASTY_PLOT"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_CRUNCH"
       },
@@ -140114,8 +142402,16 @@
         "Move": "MOVE_SEED_BOMB"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_SOLAR_BEAM"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_FIRE_BLAST"
       }
     ],
     "MachineMoves": [
@@ -140208,8 +142504,16 @@
         "Move": "MOVE_ZEN_HEADBUTT"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
         "Level": 33,
         "Move": "MOVE_WORRY_SEED"
+      },
+      {
+        "Level": 36,
+        "Move": "MOVE_NASTY_PLOT"
       },
       {
         "Level": 38,
@@ -140220,12 +142524,20 @@
         "Move": "MOVE_SEED_BOMB"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_SOLAR_BEAM"
       },
       {
         "Level": 48,
         "Move": "MOVE_OVERHEAT"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_FIRE_BLAST"
       }
     ],
     "MachineMoves": [
@@ -140319,6 +142631,18 @@
       {
         "Level": 35,
         "Move": "MOVE_LUNGE"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_POWER_GEM"
       }
     ],
     "MachineMoves": [
@@ -140420,8 +142744,20 @@
         "Move": "MOVE_SPEED_SWAP"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_BUG_BUZZ"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_POWER_GEM"
       },
       {
         "Level": 50,
@@ -140536,8 +142872,20 @@
         "Move": "MOVE_AGILITY"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_CALM_MIND"
+      },
+      {
         "Level": 34,
         "Move": "MOVE_UPROAR"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_ROOST"
       }
     ],
     "MachineMoves": [
@@ -140636,12 +142984,24 @@
         "Move": "MOVE_AGILITY"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_CALM_MIND"
+      },
+      {
         "Level": 34,
         "Move": "MOVE_UPROAR"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_SHADOW_BALL"
+      },
+      {
         "Level": 43,
         "Move": "MOVE_DAZZLING_GLEAM"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_ROOST"
       },
       {
         "Level": 49,
@@ -140765,6 +143125,10 @@
         "Move": "MOVE_PLAY_ROUGH"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_IRON_HEAD"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_FAKE_OUT"
       },
@@ -140773,12 +143137,24 @@
         "Move": "MOVE_FLATTER"
       },
       {
+        "Level": 43,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 47,
         "Move": "MOVE_SKITTER_SMACK"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_ICE_HAMMER"
+      },
+      {
         "Level": 52,
         "Move": "MOVE_KNOCK_OFF"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_STONE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -140874,6 +143250,10 @@
         "Move": "MOVE_PLAY_ROUGH"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_IRON_HEAD"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_FAKE_OUT"
       },
@@ -140882,12 +143262,24 @@
         "Move": "MOVE_FLATTER"
       },
       {
+        "Level": 43,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 47,
         "Move": "MOVE_SKITTER_SMACK"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_ICE_HAMMER"
+      },
+      {
         "Level": 52,
         "Move": "MOVE_KNOCK_OFF"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_STONE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -140988,6 +143380,10 @@
         "Move": "MOVE_PLAY_ROUGH"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_IRON_HEAD"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_FAKE_OUT"
       },
@@ -140996,12 +143392,24 @@
         "Move": "MOVE_FLATTER"
       },
       {
+        "Level": 43,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 47,
         "Move": "MOVE_SKITTER_SMACK"
       },
       {
+        "Level": 50,
+        "Move": "MOVE_ICE_HAMMER"
+      },
+      {
         "Level": 52,
         "Move": "MOVE_KNOCK_OFF"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_STONE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -141100,6 +143508,14 @@
       {
         "Level": 40,
         "Move": "MOVE_LIQUIDATION"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_STONE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -141191,8 +143607,16 @@
         "Move": "MOVE_THROAT_CHOP"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 54,
         "Move": "MOVE_LIQUIDATION"
+      },
+      {
+        "Level": 58,
+        "Move": "MOVE_STONE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -141283,8 +143707,16 @@
         "Move": "MOVE_ROCK_TOMB"
       },
       {
+        "Level": 33,
+        "Move": "MOVE_DRILL_PECK"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_PAYBACK"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_SUCKER_PUNCH"
       },
       {
         "Level": 42,
@@ -141299,8 +143731,16 @@
         "Move": "MOVE_KNOCK_OFF"
       },
       {
+        "Level": 56,
+        "Move": "MOVE_BRAVE_BIRD"
+      },
+      {
         "Level": 60,
         "Move": "MOVE_PARTING_SHOT"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_STONE_EDGE"
       }
     ],
     "MachineMoves": [
@@ -141402,6 +143842,10 @@
         "Move": "MOVE_ENCORE"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_AQUA_TAIL"
       },
@@ -141410,8 +143854,16 @@
         "Move": "MOVE_MIST"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_ICE_PUNCH"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_HYDRO_PUMP"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_BULK_UP"
       }
     ],
     "MachineMoves": [
@@ -141507,6 +143959,10 @@
         "Move": "MOVE_ENCORE"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_AQUA_TAIL"
       },
@@ -141515,8 +143971,16 @@
         "Move": "MOVE_MIST"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_ICE_PUNCH"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_HYDRO_PUMP"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_BULK_UP"
       },
       {
         "Level": 55,
@@ -141640,12 +144104,20 @@
         "Move": "MOVE_POISON_JAB"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
         "Level": 41,
         "Move": "MOVE_UPROAR"
       },
       {
         "Level": 46,
         "Move": "MOVE_SPIN_OUT"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 50,
@@ -141756,8 +144228,16 @@
         "Move": "MOVE_POISON_JAB"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
         "Level": 46,
         "Move": "MOVE_UPROAR"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 52,
@@ -141862,6 +144342,10 @@
         "Move": "MOVE_SHED_TAIL"
       },
       {
+        "Level": 32,
+        "Move": "MOVE_KNOCK_OFF"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_DRAGON_CLAW"
       },
@@ -141870,12 +144354,24 @@
         "Move": "MOVE_SHIFT_GEAR"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_CRUNCH"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_DRAGON_PULSE"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_AQUA_TAIL"
+      },
+      {
         "Level": 51,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_OUTRAGE"
       },
       {
         "Level": 57,
@@ -141980,8 +144476,20 @@
         "Move": "MOVE_SANDSTORM"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 38,
         "Move": "MOVE_IRON_DEFENSE"
+      },
+      {
+        "Level": 38,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_COIL"
       },
       {
         "Level": 43,
@@ -141990,6 +144498,10 @@
       {
         "Level": 47,
         "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_HEAVY_SLAM"
       },
       {
         "Level": 52,
@@ -142089,6 +144601,10 @@
         "Move": "MOVE_ROCK_SLIDE"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 37,
         "Move": "MOVE_POWER_GEM"
       },
@@ -142097,8 +144613,16 @@
         "Move": "MOVE_ACID_ARMOR"
       },
       {
+        "Level": 44,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
         "Level": 46,
         "Move": "MOVE_SLUDGE_WAVE"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_ENERGY_BALL"
       }
     ],
     "MachineMoves": [
@@ -142203,12 +144727,24 @@
         "Move": "MOVE_ROCK_SLIDE"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_POWER_GEM"
       },
       {
         "Level": 44,
         "Move": "MOVE_ACID_ARMOR"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_ENERGY_BALL"
       },
       {
         "Level": 50,
@@ -142311,8 +144847,16 @@
         "Move": "MOVE_PLAY_ROUGH"
       },
       {
+        "Level": 32,
+        "Move": "MOVE_SHADOW_CLAW"
+      },
+      {
         "Level": 37,
         "Move": "MOVE_HELPING_HAND"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_PSYCHIC_FANGS"
       },
       {
         "Level": 41,
@@ -142323,8 +144867,16 @@
         "Move": "MOVE_CHARM"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_POLTERGEIST"
+      },
+      {
         "Level": 52,
         "Move": "MOVE_DOUBLE_EDGE"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_BODY_PRESS"
       }
     ],
     "MachineMoves": [
@@ -142426,8 +144978,16 @@
         "Move": "MOVE_CRUNCH"
       },
       {
+        "Level": 32,
+        "Move": "MOVE_SHADOW_CLAW"
+      },
+      {
         "Level": 36,
         "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_PSYCHIC_FANGS"
       },
       {
         "Level": 41,
@@ -142438,8 +144998,16 @@
         "Move": "MOVE_PHANTOM_FORCE"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_POLTERGEIST"
+      },
+      {
         "Level": 51,
         "Move": "MOVE_CHARM"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 58,
@@ -142537,8 +145105,16 @@
         "Move": "MOVE_FEINT"
       },
       {
+        "Level": 24,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 27,
         "Move": "MOVE_PAYBACK"
+      },
+      {
+        "Level": 30,
+        "Move": "MOVE_DUAL_WINGBEAT"
       },
       {
         "Level": 31,
@@ -142549,12 +145125,24 @@
         "Move": "MOVE_AIR_SLASH"
       },
       {
+        "Level": 38,
+        "Move": "MOVE_LIQUIDATION"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_MEGA_KICK"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_WIDE_GUARD"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_CLOSE_COMBAT"
       },
       {
         "Level": 48,
@@ -142645,6 +145233,10 @@
         "Move": "MOVE_TAKE_DOWN"
       },
       {
+        "Level": 22,
+        "Move": "MOVE_ICE_PUNCH"
+      },
+      {
         "Level": 25,
         "Move": "MOVE_FLAIL"
       },
@@ -142665,8 +145257,20 @@
         "Move": "MOVE_AMNESIA"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_ICICLE_CRASH"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_BELLY_DRUM"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_ICE_SPINNER"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 49,
@@ -142675,6 +145279,10 @@
       {
         "Level": 53,
         "Move": "MOVE_BLIZZARD"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_LIQUIDATION"
       }
     ],
     "MachineMoves": [
@@ -142755,6 +145363,10 @@
         "Move": "MOVE_TAKE_DOWN"
       },
       {
+        "Level": 22,
+        "Move": "MOVE_ICE_PUNCH"
+      },
+      {
         "Level": 25,
         "Move": "MOVE_FLAIL"
       },
@@ -142775,8 +145387,20 @@
         "Move": "MOVE_AMNESIA"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_ICICLE_CRASH"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_BELLY_DRUM"
+      },
+      {
         "Level": 44,
         "Move": "MOVE_ICE_SPINNER"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 49,
@@ -142785,6 +145409,10 @@
       {
         "Level": 53,
         "Move": "MOVE_BLIZZARD"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_LIQUIDATION"
       }
     ],
     "MachineMoves": [
@@ -142872,6 +145500,10 @@
         "Move": "MOVE_FILLET_AWAY"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_ICE_FANG"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_NIGHT_SLASH"
       },
@@ -142882,6 +145514,10 @@
       {
         "Level": 45,
         "Move": "MOVE_LIQUIDATION"
+      },
+      {
+        "Level": 48,
+        "Move": "MOVE_DRILL_RUN"
       },
       {
         "Level": 50,
@@ -142979,6 +145615,10 @@
         "Move": "MOVE_SOAK"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_CRUNCH"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_BODY_SLAM"
       },
@@ -142991,12 +145631,20 @@
         "Move": "MOVE_RAIN_DANCE"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_ORDER_UP"
       },
       {
         "Level": 55,
         "Move": "MOVE_HEAVY_SLAM"
+      },
+      {
+        "Level": 55,
+        "Move": "MOVE_AVALANCHE"
       },
       {
         "Level": 60,
@@ -143080,12 +145728,24 @@
         "Move": "MOVE_TAUNT"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_SURF"
+      },
+      {
         "Level": 34,
         "Move": "MOVE_MEMENTO"
       },
       {
+        "Level": 34,
+        "Move": "MOVE_ICE_BEAM"
+      },
+      {
         "Level": 39,
         "Move": "MOVE_MUDDY_WATER"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_RAPID_SPIN"
       },
       {
         "Level": 43,
@@ -143098,6 +145758,10 @@
       {
         "Level": 52,
         "Move": "MOVE_DRAGON_PULSE"
+      },
+      {
+        "Level": 57,
+        "Move": "MOVE_DRACO_METEOR"
       }
     ],
     "MachineMoves": [
@@ -143423,8 +146087,20 @@
         "Move": "MOVE_TOXIC"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_RECOVER"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_GUNK_SHOT"
       }
     ],
     "MachineMoves": [
@@ -143884,6 +146560,10 @@
         "Move": "MOVE_CLOSE_COMBAT"
       },
       {
+        "Level": 63,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
         "Level": 70,
         "Move": "MOVE_ENDEAVOR"
       },
@@ -144132,8 +146812,16 @@
         "Move": "MOVE_CLEAR_SMOG"
       },
       {
+        "Level": 28,
+        "Move": "MOVE_SEED_BOMB"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_PAYBACK"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_CRUNCH"
       },
       {
         "Level": 42,
@@ -144152,8 +146840,16 @@
         "Move": "MOVE_SPORE"
       },
       {
+        "Level": 63,
+        "Move": "MOVE_POWER_WHIP"
+      },
+      {
         "Level": 70,
         "Move": "MOVE_INGRAIN"
+      },
+      {
+        "Level": 70,
+        "Move": "MOVE_CLOSE_COMBAT"
       },
       {
         "Level": 77,
@@ -144376,8 +147072,16 @@
         "Move": "MOVE_BULK_UP"
       },
       {
+        "Level": 56,
+        "Move": "MOVE_WILD_CHARGE"
+      },
+      {
         "Level": 63,
         "Move": "MOVE_DUAL_WINGBEAT"
+      },
+      {
+        "Level": 63,
+        "Move": "MOVE_CLOSE_COMBAT"
       },
       {
         "Level": 70,
@@ -144386,6 +147090,10 @@
       {
         "Level": 77,
         "Move": "MOVE_WHIRLWIND"
+      },
+      {
+        "Level": 77,
+        "Move": "MOVE_FLARE_BLITZ"
       },
       {
         "Level": 84,
@@ -144489,12 +147197,20 @@
         "Move": "MOVE_SCREECH"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_HEAVY_SLAM"
       },
       {
         "Level": 49,
         "Move": "MOVE_METAL_SOUND"
+      },
+      {
+        "Level": 49,
+        "Move": "MOVE_POWER_GEM"
       },
       {
         "Level": 56,
@@ -144839,6 +147555,10 @@
         "Move": "MOVE_CHARGE"
       },
       {
+        "Level": 49,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 56,
         "Move": "MOVE_WILD_CHARGE"
       },
@@ -144849,6 +147569,10 @@
       {
         "Level": 70,
         "Move": "MOVE_DETECT"
+      },
+      {
+        "Level": 70,
+        "Move": "MOVE_ICE_PUNCH"
       },
       {
         "Level": 77,
@@ -145081,6 +147805,10 @@
         "Move": "MOVE_SCREECH"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_FLAMETHROWER"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_DISCHARGE"
       },
@@ -145095,6 +147823,10 @@
       {
         "Level": 63,
         "Move": "MOVE_METAL_SOUND"
+      },
+      {
+        "Level": 63,
+        "Move": "MOVE_ENERGY_BALL"
       },
       {
         "Level": 70,
@@ -145204,12 +147936,20 @@
         "Move": "MOVE_CHARGE"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_THUNDER_PUNCH"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_ROCK_SLIDE"
       },
       {
         "Level": 49,
         "Move": "MOVE_SANDSTORM"
+      },
+      {
+        "Level": 49,
+        "Move": "MOVE_DRAGON_DANCE"
       },
       {
         "Level": 56,
@@ -145365,8 +148105,16 @@
         "Move": "MOVE_CRUNCH"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_ICICLE_CRASH"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_DRAGON_DANCE"
       }
     ],
     "MachineMoves": [
@@ -145448,8 +148196,16 @@
         "Move": "MOVE_ICE_BEAM"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 50,
         "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_DRAGON_DANCE"
       },
       {
         "Level": 55,
@@ -145555,8 +148311,16 @@
         "Move": "MOVE_TAKE_DOWN"
       },
       {
+        "Level": 45,
+        "Move": "MOVE_EARTHQUAKE"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_ICE_BEAM"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_DRAGON_DANCE"
       },
       {
         "Level": 55,
@@ -145631,6 +148395,14 @@
       {
         "Level": 1,
         "Move": "MOVE_TACKLE"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_FLASH_CANNON"
+      },
+      {
+        "Level": 63,
+        "Move": "MOVE_THUNDERBOLT"
       }
     ],
     "MachineMoves": [
@@ -145689,6 +148461,10 @@
         "Move": "MOVE_RECOVER"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_FLASH_CANNON"
+      },
+      {
         "Level": 49,
         "Move": "MOVE_POWER_GEM"
       },
@@ -145699,6 +148475,10 @@
       {
         "Level": 63,
         "Move": "MOVE_NASTY_PLOT"
+      },
+      {
+        "Level": 63,
+        "Move": "MOVE_THUNDERBOLT"
       },
       {
         "Level": 70,
@@ -145793,8 +148573,16 @@
         "Move": "MOVE_GROWTH"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_INGRAIN"
+      },
+      {
+        "Level": 35,
+        "Move": "MOVE_ENERGY_BALL"
       },
       {
         "Level": 40,
@@ -145819,6 +148607,10 @@
       {
         "Level": 65,
         "Move": "MOVE_GRASSY_TERRAIN"
+      },
+      {
+        "Level": 65,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 70,
@@ -145917,6 +148709,10 @@
         "Move": "MOVE_SNOWSCAPE"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_CRUNCH"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_NIGHT_SLASH"
       },
@@ -145931,6 +148727,10 @@
       {
         "Level": 50,
         "Move": "MOVE_RUINATION"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_ICE_SPINNER"
       },
       {
         "Level": 55,
@@ -146050,12 +148850,20 @@
         "Move": "MOVE_THROAT_CHOP"
       },
       {
+        "Level": 55,
+        "Move": "MOVE_BODY_PRESS"
+      },
+      {
         "Level": 60,
         "Move": "MOVE_ROCK_SLIDE"
       },
       {
         "Level": 65,
         "Move": "MOVE_MEMENTO"
+      },
+      {
+        "Level": 65,
+        "Move": "MOVE_HEAVY_SLAM"
       },
       {
         "Level": 70,
@@ -146148,6 +148956,10 @@
         "Move": "MOVE_CONFUSE_RAY"
       },
       {
+        "Level": 30,
+        "Move": "MOVE_FLAMETHROWER"
+      },
+      {
         "Level": 35,
         "Move": "MOVE_NASTY_PLOT"
       },
@@ -146170,6 +148982,10 @@
       {
         "Level": 60,
         "Move": "MOVE_SWAGGER"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_PSYCHIC"
       },
       {
         "Level": 65,
@@ -146273,6 +149089,10 @@
       {
         "Level": 56,
         "Move": "MOVE_DRAGON_DANCE"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 63,
@@ -146685,8 +149505,16 @@
         "Move": "MOVE_AGILITY"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_DRAGON_PULSE"
+      },
+      {
+        "Level": 49,
+        "Move": "MOVE_POWER_GEM"
       },
       {
         "Level": 56,
@@ -147064,12 +149892,24 @@
         "Move": "MOVE_RECOVER"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_ENERGY_BALL"
       },
       {
         "Level": 44,
         "Move": "MOVE_SUBSTITUTE"
+      },
+      {
+        "Level": 46,
+        "Move": "MOVE_NASTY_PLOT"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_DRACO_METEOR"
       }
     ],
     "MachineMoves": [
@@ -147153,12 +149993,20 @@
         "Move": "MOVE_RAGE_POWDER"
       },
       {
-        "Level": 42,
+        "Level": 36,
         "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_ENERGY_BALL"
       },
       {
         "Level": 48,
         "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_CALM_MIND"
       },
       {
         "Level": 54,
@@ -147247,12 +150095,24 @@
         "Move": "MOVE_RAGE_POWDER"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_GIGA_DRAIN"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_STRENGTH_SAP"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_ENERGY_BALL"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_SHADOW_BALL"
+      },
+      {
+        "Level": 52,
+        "Move": "MOVE_CALM_MIND"
       },
       {
         "Level": 54,
@@ -147330,6 +150190,10 @@
         "Move": "MOVE_COUNTER"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_DRAIN_PUNCH"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_POISON_JAB"
       },
@@ -147338,8 +150202,16 @@
         "Move": "MOVE_BRUTAL_SWING"
       },
       {
+        "Level": 52,
+        "Move": "MOVE_HIGH_HORSEPOWER"
+      },
+      {
         "Level": 56,
         "Move": "MOVE_CRUNCH"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_GUNK_SHOT"
       },
       {
         "Level": 64,
@@ -147448,8 +150320,16 @@
         "Move": "MOVE_POISON_JAB"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_PSYCHIC"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_SHADOW_BALL"
       },
       {
         "Level": 48,
@@ -147458,6 +150338,10 @@
       {
         "Level": 56,
         "Move": "MOVE_NASTY_PLOT"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_FOCUS_BLAST"
       },
       {
         "Level": 64,
@@ -147558,8 +150442,20 @@
         "Move": "MOVE_CROSS_POISON"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_U_TURN"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_TAIL_SLAP"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_ACROBATICS"
       },
       {
         "Level": 48,
@@ -147572,6 +150468,10 @@
       {
         "Level": 56,
         "Move": "MOVE_FLATTER"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_SWORDS_DANCE"
       },
       {
         "Level": 64,
@@ -147680,16 +150580,32 @@
         "Move": "MOVE_THROAT_CHOP"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_SWORDS_DANCE"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_SYNTHESIS"
+      },
+      {
+        "Level": 42,
+        "Move": "MOVE_HORN_LEECH"
       },
       {
         "Level": 48,
         "Move": "MOVE_SPIKY_SHIELD"
       },
       {
+        "Level": 48,
+        "Move": "MOVE_PLAY_ROUGH"
+      },
+      {
         "Level": 54,
         "Move": "MOVE_POWER_WHIP"
+      },
+      {
+        "Level": 57,
+        "Move": "MOVE_KNOCK_OFF"
       },
       {
         "Level": 60,
@@ -147794,12 +150710,24 @@
         "Move": "MOVE_IRON_DEFENSE"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_THUNDERBOLT"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_FOCUS_ENERGY"
       },
       {
+        "Level": 42,
+        "Move": "MOVE_DRAGON_PULSE"
+      },
+      {
         "Level": 48,
         "Move": "MOVE_DRAGON_CLAW"
+      },
+      {
+        "Level": 50,
+        "Move": "MOVE_BODY_PRESS"
       },
       {
         "Level": 54,
@@ -147808,6 +150736,10 @@
       {
         "Level": 60,
         "Move": "MOVE_METAL_BURST"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_DRACO_METEOR"
       },
       {
         "Level": 66,
@@ -147928,6 +150860,10 @@
         "Move": "MOVE_RECOVER"
       },
       {
+        "Level": 36,
+        "Move": "MOVE_EARTH_POWER"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_ENERGY_BALL"
       },
@@ -147936,8 +150872,16 @@
         "Move": "MOVE_SUBSTITUTE"
       },
       {
+        "Level": 46,
+        "Move": "MOVE_NASTY_PLOT"
+      },
+      {
         "Level": 54,
         "Move": "MOVE_POWER_WHIP"
+      },
+      {
+        "Level": 60,
+        "Move": "MOVE_DRACO_METEOR"
       }
     ],
     "MachineMoves": [
@@ -148041,6 +150985,10 @@
       {
         "Level": 49,
         "Move": "MOVE_BURNING_BULWARK"
+      },
+      {
+        "Level": 49,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 56,
@@ -148285,6 +151233,10 @@
         "Move": "MOVE_COUNTER"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_ZEN_HEADBUTT"
+      },
+      {
         "Level": 42,
         "Move": "MOVE_ROCK_TOMB"
       },
@@ -148301,12 +151253,20 @@
         "Move": "MOVE_SWORDS_DANCE"
       },
       {
+        "Level": 63,
+        "Move": "MOVE_CLOSE_COMBAT"
+      },
+      {
         "Level": 70,
         "Move": "MOVE_MEGAHORN"
       },
       {
         "Level": 77,
         "Move": "MOVE_QUICK_GUARD"
+      },
+      {
+        "Level": 77,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 84,
@@ -148411,6 +151371,10 @@
         "Move": "MOVE_TACHYON_CUTTER"
       },
       {
+        "Level": 56,
+        "Move": "MOVE_PSYCHIC"
+      },
+      {
         "Level": 63,
         "Move": "MOVE_FUTURE_SIGHT"
       },
@@ -148421,6 +151385,10 @@
       {
         "Level": 77,
         "Move": "MOVE_QUICK_GUARD"
+      },
+      {
+        "Level": 77,
+        "Move": "MOVE_FOCUS_BLAST"
       },
       {
         "Level": 84,
@@ -148504,16 +151472,32 @@
         "Move": "MOVE_PROTECT"
       },
       {
+        "Level": 35,
+        "Move": "MOVE_HYPER_VOICE"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_EARTH_POWER"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_CALM_MIND"
       },
       {
         "Level": 50,
         "Move": "MOVE_HEAVY_SLAM"
       },
       {
+        "Level": 55,
+        "Move": "MOVE_FLAMETHROWER"
+      },
+      {
         "Level": 60,
         "Move": "MOVE_TERA_STARSTORM"
+      },
+      {
+        "Level": 65,
+        "Move": "MOVE_THUNDERBOLT"
       },
       {
         "Level": 70,
@@ -148620,6 +151604,10 @@
         "Move": "MOVE_PARTING_SHOT"
       },
       {
+        "Level": 32,
+        "Move": "MOVE_SLUDGE_BOMB"
+      },
+      {
         "Level": 40,
         "Move": "MOVE_SHADOW_BALL"
       },
@@ -148630,6 +151618,10 @@
       {
         "Level": 56,
         "Move": "MOVE_TOXIC"
+      },
+      {
+        "Level": 56,
+        "Move": "MOVE_WILL_O_WISP"
       },
       {
         "Level": 64,
@@ -150644,6 +153636,18 @@
       {
         "Level": 40,
         "Move": "MOVE_EARTHQUAKE"
+      },
+      {
+        "Level": 40,
+        "Move": "MOVE_ROCK_SLIDE"
+      },
+      {
+        "Level": 44,
+        "Move": "MOVE_RECOVER"
+      },
+      {
+        "Level": 54,
+        "Move": "MOVE_GUNK_SHOT"
       }
     ],
     "MachineMoves": [
@@ -150742,6 +153746,14 @@
         "Move": "MOVE_SCARY_FACE"
       },
       {
+        "Level": 25,
+        "Move": "MOVE_BULK_UP"
+      },
+      {
+        "Level": 28,
+        "Move": "MOVE_BRICK_BREAK"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_ZEN_HEADBUTT"
       },
@@ -150754,8 +153766,16 @@
         "Move": "MOVE_REST"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_IRON_HEAD"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_SWAGGER"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 50,
@@ -150850,6 +153870,10 @@
         "Move": "MOVE_SCARY_FACE"
       },
       {
+        "Level": 25,
+        "Move": "MOVE_BULK_UP"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_ZEN_HEADBUTT"
       },
@@ -150862,8 +153886,16 @@
         "Move": "MOVE_REST"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_IRON_HEAD"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_SWAGGER"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 50,
@@ -150964,6 +153996,10 @@
         "Move": "MOVE_SCARY_FACE"
       },
       {
+        "Level": 25,
+        "Move": "MOVE_BULK_UP"
+      },
+      {
         "Level": 30,
         "Move": "MOVE_ZEN_HEADBUTT"
       },
@@ -150976,8 +154012,16 @@
         "Move": "MOVE_REST"
       },
       {
+        "Level": 40,
+        "Move": "MOVE_LIQUIDATION"
+      },
+      {
         "Level": 45,
         "Move": "MOVE_SWAGGER"
+      },
+      {
+        "Level": 45,
+        "Move": "MOVE_EARTHQUAKE"
       },
       {
         "Level": 50,

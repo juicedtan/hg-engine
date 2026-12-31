@@ -277,7 +277,7 @@ Ups Attack if intimidated.\nStops forced switching.
 Powers up\nRock-type moves.
 Becomes charged if hit\nby a wind-based move.
 Becomes Hero Form upon\nswitching out.
-Enters the mouth of\nan ally Dondozo.
+Raises a stat when it\nenters battle.
 Becomes charged when\nhit by an attack.
 Boosts its best stat\nin harsh sunlight.
 Boosts its best stat\nin Electric Terrain.
@@ -325,3 +325,5 @@ Boosts Dragon and\nPsychic moves. Floats.
 Wishes every 3 turns.\nSwitching cures status.
 Raises Sp. Atk each time\nit knocks out a foe.
 Contact hurts attackers.\nBoosts Rock moves.
+Contact moves stop foes\nswitching for 2 turns.
+Takes less damage above\nhalf its HP.

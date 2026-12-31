@@ -330,4 +330,6 @@ const AbilityFlags UNUSED sAbilityFlags[] = {
     [ABILITY_WISH_MAKER] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_RESOLVE] = { .disabledByNeutralizingGas = TRUE },
     [ABILITY_ASTEROID_BELT] = { .disabledByNeutralizingGas = TRUE },
+    [ABILITY_CLINCH] = { .disabledByNeutralizingGas = TRUE },
+    [ABILITY_PHALANX] = { .disabledByNeutralizingGas = TRUE },
 };

@@ -329,6 +329,25 @@ u16 GetMonEvolutionInternal(struct Party *party, struct PartyPokemon *pokemon, u
                     *method_ret = EVO_AMOUNT_OF_CRITICAL_HITS;
                 }
                 break;
+            // custom: Milcery evolves from level 25 on. the hour and the Pokemon itself pick the cream, nobody has to spin
+            case EVO_SPIN_CLOCKWISE_LESS_THAN_5_SECONDS_DAY ... EVO_SPIN_MORE_THAN_10_SECONDS_EVENING: {
+                struct RTCTime time;
+                u32 cream;
+                GF_RTC_CopyTime(&time);
+
+                if (time.hour == 17) {
+                    cream = 8; // Rainbow Swirl
+                } else if (IsNighttime() == 1) {
+                    cream = 2 + pid_hi % 4; // Matcha, Mint, Lemon, Salted
+                } else {
+                    static const u8 dayCreams[] = { 0, 1, 6, 7 }; // Vanilla, Ruby, Ruby Swirl, Caramel Swirl
+                    cream = dayCreams[pid_hi % 4];
+                }
+                if (level >= 25 && evoTable[i].method == EVO_SPIN_CLOCKWISE_LESS_THAN_5_SECONDS_DAY + cream) {
+                    target = evoTable[i].target & 0x7FF;
+                    *method_ret = EVO_LEVEL;
+                }
+            } break;
             case EVO_HURT_IN_BATTLE_AMOUNT: {
                 u32 hp = GetMonData(pokemon, MON_DATA_HP, NULL), maxhp = GetMonData(pokemon, MON_DATA_MAXHP, NULL);
 

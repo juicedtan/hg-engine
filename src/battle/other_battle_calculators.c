@@ -1780,6 +1780,11 @@ void LONG_CALL CalcPriorityAndQuickClawCustapBerry(void *bsys, struct BattleStru
             }
         }
 
+        // Quick Draw: 30%, attacks only
+        if (GetBattlerAbility(ctx, client) == ABILITY_QUICK_DRAW && GetMoveSplit(ctx, move) != SPLIT_STATUS && ctx->agi_rand[client] % 10 < 3) {
+            ctx->battlemon[client].moveeffect.quickClawFlag = 1;
+        }
+
         if (hold_effect == HOLD_EFFECT_PINCH_PRIORITY) {
             if (GetBattlerAbility(ctx, client) == ABILITY_GLUTTONY) {
                 hold_atk /= 2;
@@ -2113,6 +2118,15 @@ int LONG_CALL GetTypeEffectiveness(struct BattleSystem *bw, struct BattleStruct 
     int typeMul = (type1Effectiveness * type1Effectiveness_Dual) * (type2Effectiveness * type2Effectiveness_Dual) * (type3Effectiveness * type3Effectiveness_Dual);
     // Unfortunately this can't be directly converted into the double or triple flags, so we're stuck with this switch statement.
 
+    // Tera Shell: at full HP nothing hits harder than a resisted attack
+    if (typeMul >= EFFECTIVENESS_MULT_NORMAL
+        && sp->battlemon[defence_client].hp == (s32)sp->battlemon[defence_client].maxhp
+        && MoldBreakerAbilityCheck(sp, attack_client, defence_client, ABILITY_TERA_SHELL)) {
+        *flag &= ~MOVE_STATUS_SUPER_EFFECTIVE;
+        *flag |= MOVE_STATUS_NOT_VERY_EFFECTIVE;
+        return TYPE_MUL_NOT_EFFECTIVE;
+    }
+
     switch (typeMul) {
     case EFFECTIVENESS_MULT_TRIPLE_SUPER_EFFECTIVE:
         return TYPE_MUL_TRIPLE_SUPER_EFFECTIVE; // 40
@@ -2212,7 +2226,7 @@ BOOL LONG_CALL CantEscape(void *bw, struct BattleStruct *sp, int battlerId, Batt
         return TRUE;
     }
 
-    if ((sp->battlemon[battlerId].condition2 & (STATUS2_MEAN_LOOK)) || (sp->battlemon[battlerId].effect_of_moves & MOVE_EFFECT_FLAG_INGRAIN) || sp->binding_turns[battlerId] != 0 || sp->moveConditionsFlags[battlerId].octolockFlags.isActive) {
+    if ((sp->battlemon[battlerId].condition2 & (STATUS2_MEAN_LOOK)) || (sp->battlemon[battlerId].effect_of_moves & MOVE_EFFECT_FLAG_INGRAIN) || sp->binding_turns[battlerId] != 0 || sp->moveConditionsFlags[battlerId].octolockFlags.isActive || sp->clinchEnd[battlerId] > sp->total_turn) {
         if (msg == NULL) {
             return TRUE;
         }
@@ -2241,7 +2255,7 @@ BOOL BattlerCantSwitch(void *bw, struct BattleStruct *sp, int battlerId)
         return FALSE;
     }
 
-    if ((sp->battlemon[battlerId].condition2 & (STATUS2_MEAN_LOOK)) || (sp->battlemon[battlerId].effect_of_moves & MOVE_EFFECT_FLAG_INGRAIN) || sp->binding_turns[battlerId] != 0 || sp->moveConditionsFlags[battlerId].octolockFlags.isActive) {
+    if ((sp->battlemon[battlerId].condition2 & (STATUS2_MEAN_LOOK)) || (sp->battlemon[battlerId].effect_of_moves & MOVE_EFFECT_FLAG_INGRAIN) || sp->binding_turns[battlerId] != 0 || sp->moveConditionsFlags[battlerId].octolockFlags.isActive || sp->clinchEnd[battlerId] > sp->total_turn) {
         ret = TRUE;
     }
 
@@ -4162,6 +4176,17 @@ u32 LONG_CALL GetBattlerAbility(struct BattleStruct *ctx, int battlerId)
         return ABILITY_BEAST_BOOST;
     } else if ((ctx->battlemon[battlerId].condition2 & STATUS2_TRANSFORM) && AbilityNoTransform(ctx->battlemon[battlerId].ability)) {
         return ABILITY_NONE;
+    }
+
+    // Neutralizing Gas
+    if (ability != ABILITY_NONE && ability != ABILITY_NEUTRALIZING_GAS) {
+        for (int i = 0; i < CLIENT_MAX; i++) {
+            if (ctx->battlemon[i].ability == ABILITY_NEUTRALIZING_GAS && ctx->battlemon[i].hp
+                && !(ctx->battlemon[i].effect_of_moves & MOVE_EFFECT_FLAG_ABILITY_SUPPRESSED)) {
+                AbilityFlags flags = GetAbilityFlags(ability);
+                return (flags.disabledByNeutralizingGas && !flags.failsSuppress) ? ABILITY_NONE : ability;
+            }
+        }
     }
     return ability;
 }

@@ -1808,6 +1808,21 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                         }
                         break;
                     }
+                    case ABILITY_CUD_CHEW: // gets its Berry back once, at the end of the turn after it was eaten
+                        if (sp->battlemon[battlerId].hp && sp->battlemon[battlerId].item == ITEM_NONE && IS_ITEM_BERRY(sp->recycle_item[battlerId])) {
+                            if (sp->cudChewState[battlerId] == 1) {
+                                sp->item_work = sp->recycle_item[battlerId];
+                                sp->recycle_item[battlerId] = 0;
+                                sp->battlemon[battlerId].item = sp->item_work;
+                                sp->battlerIdTemp = battlerId;
+                                seq_no = BATTLE_SUBSCRIPT_HANDLE_HARVEST;
+                                ret = TRUE;
+                            }
+                            if (sp->cudChewState[battlerId] < 2) {
+                                sp->cudChewState[battlerId]++;
+                            }
+                        }
+                        break;
                     case ABILITY_MOODY: { // this is going to be interesting
                         if (sp->battlemon[battlerId].hp) {
                             // Use % 7 instead of %5 and pass FALSE to AreAnyStatsNotAtValue to include accuracy/evasion like earlier gens.

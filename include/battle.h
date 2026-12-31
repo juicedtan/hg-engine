@@ -1145,6 +1145,13 @@ struct BattleStruct {
     int recoilDamage;
     u8 pickpocketBattler;
     u8 moveUserPartySlot[CLIENT_MAX];
+
+    // custom: abilities from Gens 8 and 9
+    u16 opportunistStats[CLIENT_MAX]; // 2 bits per stat: how many stages are still to be copied
+    u8 cudChewState[CLIENT_MAX]; // 0 no Berry yet, 1 ate one, 2 had it back
+    u8 poisonedBeforeMove; // one bit per battler, for Poison Puppeteer
+    u8 clinchSource[CLIENT_MAX];
+    int clinchEnd[CLIENT_MAX]; // last turn that a battler is held by Clinch, plus 1. 0 when it is not
 };
 
 enum {
