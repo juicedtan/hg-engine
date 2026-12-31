@@ -1439,6 +1439,10 @@ static int ScoreAttack(AIView *v, int slot)
         damage = Min(damage, foe->moveeffect.substituteHp);
     }
 
+    if (move == MOVE_SHELL_TRAP && !v->foeSleep && ctx->waza_no_old[v->foe] && GetMoveSplit(ctx, ctx->waza_no_old[v->foe]) != SPLIT_STATUS) {
+        damage *= 2; // the foe will most likely hit first
+    }
+
     int low = damage * 85 / AI_ROLL;
     int score = Min(100, damage * 100 / foe->hp);
     BOOL ko = low >= foe->hp;
@@ -1461,13 +1465,11 @@ static int ScoreAttack(AIView *v, int slot)
     if (effect == MOVE_EFFECT_HIT_LAST_WHIFF_IF_HIT && !v->foeSleep && !CheckSubstitute(ctx, v->me)) {
         return score / 5;
     }
-    if (move == MOVE_SHELL_TRAP) { // only works after a physical hit
-        int lastFoeMove = ctx->waza_no_old[v->foe];
-        if (v->foeSleep || !lastFoeMove || GetMoveSplit(ctx, lastFoeMove) != SPLIT_PHYSICAL) {
+    if (move == MOVE_SHELL_TRAP) { // it always moves last
+        if (v->dying) {
             return score / 5;
         }
-        score = score * 7 / 10;
-        ko = maybeKo = FALSE;
+        score = score * 9 / 10;
     }
     if (effect == MOVE_EFFECT_HIT_FIRST_IF_TARGET_ATTACKING) {
         int lastFoeMove = ctx->waza_no_old[v->foe];

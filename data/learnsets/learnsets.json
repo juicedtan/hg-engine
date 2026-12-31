@@ -33197,6 +33197,7 @@
       { "Level": 36, "Move": "MOVE_AMNESIA" },
       { "Level": 40, "Move": "MOVE_ASHFALL" },
       { "Level": 43, "Move": "MOVE_BODY_SLAM" },
+      { "Level": 45, "Move": "MOVE_SHELL_TRAP" },
       { "Level": 47, "Move": "MOVE_RECOVER" },
       { "Level": 54, "Move": "MOVE_FLAMETHROWER" },
       { "Level": 58, "Move": "MOVE_ERUPTION" }
@@ -49021,6 +49022,7 @@
       { "Level": 40, "Move": "MOVE_FLAMETHROWER" },
       { "Level": 42, "Move": "MOVE_STONE_CANNON" },
       { "Level": 44, "Move": "MOVE_CURSE" },
+      { "Level": 46, "Move": "MOVE_SHELL_TRAP" },
       { "Level": 48, "Move": "MOVE_HEAT_WAVE" },
       { "Level": 52, "Move": "MOVE_AMNESIA" },
       { "Level": 56, "Move": "MOVE_INFERNO" },

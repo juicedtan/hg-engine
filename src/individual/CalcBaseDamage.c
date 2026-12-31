@@ -290,6 +290,11 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
             movepower *= 2;
         }
         break;
+    case MOVE_SHELL_TRAP: // custom: always goes off, twice as strong if anyone hit the user this turn
+        if (sp->oneTurnFlag[attacker].physical_damager_bit || sp->oneTurnFlag[attacker].special_damager_bit) {
+            movepower *= 2;
+        }
+        break;
     case MOVE_PURSUIT:
         if (sp->pursuitContext.isActive) {
             movepower *= 2;

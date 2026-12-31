@@ -19099,7 +19099,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
         .data = {
             .effect = MOVE_EFFECT_HIT,
             .split = SPLIT_SPECIAL,
-            .power = 150,
+            .power = 95,
             .type = TYPE_FIRE,
             .accuracy = 100,
             .pp = ((CHAMPIONS_PP_CHANGES) ? (10) : (5)),
@@ -19114,7 +19114,7 @@ const MoveSourceEntry sMoveSource[NUM_OF_MOVES + 1] = {
             .appeal = 0,
             .contestType = CONTEST_COOL,
         },
-        .description = "The user sets a shell\\ntrap. If hit by a\\nphysical move, the\\ntrap will explode and\\ninflict damage.",
+        .description = "The user sets a shell\\ntrap, which goes off\\nat the end. Its power\\ndoubles if the user\\nwas hit this turn.",
     },
 
     [MOVE_FLEUR_CANNON] = {

@@ -337,7 +337,7 @@ void __attribute__((section(".init"))) ServerBeforeActInternal(struct BattleSyst
 
                 // 鳥嘴加農炮
                 // 陷阱甲殼
-                // custom: Beak Blast burns whoever touches the user before it moves, Shell Trap waits for a physical hit
+                // custom: Beak Blast burns whoever touches the user before it moves, Shell Trap doubles its power if the user is hit first
                 u32 move = GetBattlerSelectedMove(sp, client_no);
                 if ((move == MOVE_BEAK_BLAST || move == MOVE_SHELL_TRAP) && ((sp->battlemon[client_no].condition & 7) == 0) && (ST_CheckIfInTruant(sp, client_no) == FALSE) && (sp->oneTurnFlag[client_no].struggle_flag == 0)) {
                     SCIO_BlankMessage(bw);

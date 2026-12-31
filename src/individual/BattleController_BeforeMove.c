@@ -1374,18 +1374,9 @@ void BattleController_CheckTruant(struct BattleSystem *bsys, struct BattleStruct
 
 BOOL BattleController_CheckFocusPunch(struct BattleSystem *bsys UNUSED, struct BattleStruct *ctx)
 {
-    // custom: the beak cools down once it is used, and the trap only goes off after a physical hit
-    BOOL trapIsSet = ctx->oneTurnFlag[ctx->attack_client].pendingShellTrapFlag;
+    // custom: the beak cools down once it is used
     ctx->oneTurnFlag[ctx->attack_client].pendingBeakBlastFlag = FALSE;
     ctx->oneTurnFlag[ctx->attack_client].pendingShellTrapFlag = FALSE;
-    if (ctx->current_move_index == MOVE_SHELL_TRAP && !(trapIsSet && ctx->oneTurnFlag[ctx->attack_client].physical_damager_bit)) {
-        LoadBattleSubSeqScript(ctx, ARC_BATTLE_SUB_SEQ, BATTLE_SUBSCRIPT_SHELL_TRAP_FAIL);
-        ctx->next_server_seq_no = CONTROLLER_COMMAND_25;
-        ctx->server_seq_no = CONTROLLER_COMMAND_RUN_SCRIPT;
-        ctx->waza_status_flag |= MOVE_STATUS_NO_MORE_WORK;
-        ctx->wb_seq_no = BEFORE_MOVE_START;
-        return TRUE;
-    }
 
     if (
         ((ctx->oneTurnFlag[ctx->attack_client].physical_damager_bit) || (ctx->oneTurnFlag[ctx->attack_client].special_damager_bit))
