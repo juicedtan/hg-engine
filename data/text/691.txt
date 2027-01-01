@@ -22,8 +22,8 @@ Juice: Yo {STRVAR_1 3, 0, 0}! That was you at\nthe Radio Tower? Unreal!\rListen,
 Juice: Yo {STRVAR_1 3, 0, 0}! That was you at\nthe Radio Tower? Unreal!\rListen, Kurt in Azalea Town has been\nasking for you.\rSomething about a Ball that shakes.
 Juice: {STRVAR_1 3, 0, 0}! You beat RED?!\nI need to sit down...\rOh, and the scientist at the Ruins of\nAlph has a present for you.\rHe says it’s really, really old.
 Juice: {STRVAR_1 3, 0, 0}! You beat RED?!\nI need to sit down...\rOh, and the scientist at the Ruins of\nAlph has a present for you.\rHe says it’s really, really old.
-Juice: Call me when you want to train!
-Juice: Call me when you want to train!
+Juice: Ayo {STRVAR_1 3, 0, 0}! I can tell you’ve\nbeen getting a lot stronger.\rCrazy things have been happening.\rMeet me over by the Safari Zone Gate\nso I can give you something to make\fyou even stronger!
+Juice: Ayo {STRVAR_1 3, 0, 0}! I can tell you’ve\nbeen getting a lot stronger.\rCrazy things have been happening.\rMeet me over by the Safari Zone Gate\nso I can give you something to make\fyou even stronger!
 Juice: Call me when you want to train!
 Juice: Call me when you want to train!
 Juice: Call me when you want to train!

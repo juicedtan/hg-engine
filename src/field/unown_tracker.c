@@ -223,6 +223,7 @@ static void UnownFusion_Fuse(FieldSystem *fieldSystem)
     }
 }
 
+u32 Juice_WalkUp(FieldSystem *fieldSystem); // src/field/mega_ring.c
 BOOL LONG_CALL Script_RunNewCmd(SCRIPTCONTEXT *ctx); // src/script_new_cmds.c, has the list of all commands
 
 // the game calls this one, and it passes on everything that has nothing to do with Unown
@@ -230,6 +231,11 @@ BOOL Script_RunNewCmdField(SCRIPTCONTEXT *ctx)
 {
     u8 sw = ctx->script_ptr[0];
 
+    if (sw == 18) { // SCRIPT_NEW_CMD_JUICE_WALK_UP
+        ctx->script_ptr++;
+        SetScriptVar(ScriptReadHalfword(ctx), Juice_WalkUp(ctx->fsys));
+        return FALSE;
+    }
     if (sw < 9 || sw > 11) {
         return Script_RunNewCmd(ctx);
     }

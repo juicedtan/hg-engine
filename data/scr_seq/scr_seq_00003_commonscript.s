@@ -104,6 +104,7 @@ scrdef scr_seq_0003_074_pocket_center
 scrdef scr_seq_0003_075_training
 scrdef scr_seq_0003_076_weather_call
 scrdef scr_seq_0003_077_azure_flute
+scrdef scr_seq_0003_078_mega_ring
 scrdef_end
 
 scr_seq_0003_002:
@@ -1486,6 +1487,140 @@ scr_seq_0003_047:
     call _136C
     end
 
+// custom: Juice shows Mega Evolution at the Safari Zone Gate and gives you the Mega Ring (src/route_weather.c)
+scr_seq_0003_078_mega_ring:
+    scrcmd_609
+    lockall
+    RunNewCommand 18, VAR_SPECIAL_x8004
+    compare VAR_SPECIAL_x8004, 0
+    goto_if_eq _mega_ring_drop
+    fade_out_bgm 0, 10
+    stop_bgm 0
+    call _juice_music
+    apply_movement 250, _mega_ring_walk
+    apply_movement 249, _mega_ring_walk
+    wait_movement
+    compare VAR_SPECIAL_x8004, 1
+    goto_if_eq _mega_ring_above
+    apply_movement 250, _mega_ring_side
+    apply_movement 255, _juice_step_right
+    wait_movement
+    goto _mega_ring_talk
+_mega_ring_above:
+    apply_movement 255, _juice_step_up
+    wait_movement
+    goto _mega_ring_talk
+
+_mega_ring_drop:
+    RunNewCommand 6, VAR_SPECIAL_RESULT
+    switch VAR_SPECIAL_RESULT
+    case 1, _mega_ring_face_up
+    case 2, _mega_ring_face_down
+    case 3, _mega_ring_face_left
+    case 4, _mega_ring_face_right
+    releaseall // no room for him here, the next step tries again
+    end
+_mega_ring_face_up:
+    apply_movement 255, _juice_step_up
+    goto _mega_ring_fall
+_mega_ring_face_down:
+    apply_movement 255, _juice_step_down
+    goto _mega_ring_fall
+_mega_ring_face_left:
+    apply_movement 255, _juice_step_left
+    goto _mega_ring_fall
+_mega_ring_face_right:
+    apply_movement 255, _juice_step_right
+_mega_ring_fall:
+    make_object_visible 250 // the name is backwards, this one hides
+    RunNewCommand 17, VAR_SPECIAL_x8007
+    compare VAR_SPECIAL_x8007, 0
+    goto_if_eq _mega_ring_fall_juice
+    make_object_visible 249
+_mega_ring_fall_juice:
+    fade_out_bgm 0, 10
+    stop_bgm 0
+    play_se SEQ_SE_GS_RAKKA01
+    apply_movement 250, _juice_step_drop
+    scrcmd_374 250
+    compare VAR_SPECIAL_x8007, 0
+    goto_if_eq _mega_ring_land
+    apply_movement 249, _juice_step_drop
+    scrcmd_374 249
+_mega_ring_land:
+    wait_movement
+    screen_shake 0, 1, 1, 8
+    play_se SEQ_SE_DP_SUTYA2
+    call _juice_music
+
+_mega_ring_talk:
+    buffer_players_name 0
+    npc_msg 253
+    check_badge 4, VAR_SPECIAL_RESULT // the lines about Chuck only make sense before his Badge
+    compare VAR_SPECIAL_RESULT, 1
+    goto_if_eq _mega_ring_challenge
+    npc_msg 254
+_mega_ring_challenge:
+    npc_msg 255
+    wait_button
+    closemsg
+    trainer_battle 741, 0, 0, 0
+    check_battle_won VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _mega_ring_lost
+    call _juice_music
+    addmoney 20000
+    buffer_players_name 0
+    play_se SEQ_SE_DP_REGI
+    msgbox_extern 40, 256
+    wait_button
+    msgbox_extern 40, 257
+    wait_button
+    setvar VAR_SPECIAL_x8004, ITEM_MEGA_RING
+    setvar VAR_SPECIAL_x8005, 1
+    callstd std_give_item_verbose
+    setflag FLAG_GOT_MEGA_RING
+    setflag FLAG_MEGA_EVOLUTION_ENABLED
+    msgbox_extern 40, 258
+    check_badge 4, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 1
+    goto_if_eq _mega_ring_bye
+    msgbox_extern 40, 259
+_mega_ring_bye:
+    msgbox_extern 40, 260
+    wait_button
+    closemsg
+    play_se SEQ_SE_DP_TELE
+    apply_movement 250, _juice_step_fly
+    RunNewCommand 17, VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _mega_ring_gone
+    apply_movement 249, _juice_step_fly
+_mega_ring_gone:
+    wait_movement
+    RunNewCommand 8, VAR_SPECIAL_RESULT
+    fade_out_bgm 0, 10
+    stop_bgm 0
+    reset_bgm
+    releaseall
+    end
+
+_mega_ring_lost: // he is still here when you come back
+    white_out
+    releaseall
+    end
+
+    .balign 4, 0
+_mega_ring_walk:
+    step 13, 6
+    step_end
+    .balign 4, 0
+_mega_ring_side:
+    step 13, 1
+    step 2, 1
+    step_end
+    .balign 4, 0
+
 // custom: Juice calls about rare weather (src/route_weather.c)
 // custom: the Azure Flute, from src/item.c
 scr_seq_0003_077_azure_flute:
@@ -1532,10 +1667,10 @@ scr_seq_0003_077_azure_flute:
     setvar VAR_SPECIAL_x8006, 97
 _flute_battle:
     scrcmd_686 SPECIES_ARCEUS, VAR_SPECIAL_x8006 // a wild battle with a fateful encounter
-    RunNewCommand 8, VAR_SPECIAL_x8007
     check_battle_won VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 0
     goto_if_eq _flute_lost
+    RunNewCommand 8, VAR_SPECIAL_x8007
     get_static_encounter_outcome VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 4
     goto_if_ne _flute_gone

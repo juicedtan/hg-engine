@@ -251,3 +251,12 @@ Arceus covered you in its light!\rYour Pokémon are healthy again.\rThe dragon w
 It lowered its head to you.\rYou passed its test of strength!\rIts circle is quiet now.
 Cynthia: ARCEUS has to stand at the\nfront of your team.\rThe {COLOR 1}Mystri Stage{COLOR 0} also needs one\nfree place in your party, for what\fmight be born here.
 There has to be one free place\nin your party...
+Juice: Heyo! Glad you could make it,\n{STRVAR_1 3, 0, 0}.\rLook at you go.\r
+You’re about to get your 5th Badge.\nBut let me tell you something.\rChuck is no pushover.\r
+Things are going to get even harder\nfrom here on out, and you’ll have to\ftruly prove yourself.\rLet me help you break through\nyour limits.\rTime to show you what\n{COLOR 1}Mega Evolution{COLOR 0} is all about!\rGet ready!!!
+{STRVAR_1 3, 0, 0} got $20,000 from\nJuice for winning!
+Juice: I knew you were capable of\nsurpassing your limits.\rWell then, now that you’ve gotten a\ntaste of Mega Evolution, I bet you’re\fwondering how you use it.\rThat’s why I called you!\rI wanted to give you this to help you\naccomplish just that.
+Juice: This is the {COLOR 1}Mega Ring{COLOR 0}!\rI believe you might have encountered\nsome Mega Stones laying around.\rAll you gotta do is let your Pokémon\nhold them and watch them break their\flimits in battle.\rBut not every Pokémon is capable of\nit, but I’m sure you know that.\rAnyway, that’s all for now!\r
+Make sure you prepare yourself for\nChuck.\rHis Hawlucha is capable of\nMega Evolving.\rThe rest of the Leaders from here on\nout will, too.\r
+Later!
+Sorry! The Safari Zone isn’t open yet.\rCome back a little later!

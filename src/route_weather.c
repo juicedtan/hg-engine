@@ -320,6 +320,13 @@ BOOL RouteWeather_StepEvent(FieldSystem *fieldSystem)
     return TRUE;
 }
 
+// for calls that are not about the weather (src/field/mega_ring.c), roll = ROLL_MAX or higher
+void RouteWeather_SetCall(u32 roll)
+{
+    sCallMap = 47; // not in the message
+    sCallRoll = roll;
+}
+
 // src/juice_phone.c asks what he has to say. the message has the name of the map in it
 u16 RouteWeather_GetCallMessage(u16 *callerMap)
 {

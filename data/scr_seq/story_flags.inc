@@ -10,4 +10,6 @@
 .equ FLAG_BEAT_PALKIA,     2623
 .equ FLAG_BEAT_GIRATINA,   2624
 .equ FLAG_DRAGON_TRIAL,    2625 // only during the battle: it can not be caught (src/battle/other_battle_calculators.c)
+// 2626: Juice called about the Safari Zone Gate (src/route_weather.c)
+.equ FLAG_GOT_MEGA_RING,   2627
 // 2620 and 2621: Juice called about the GS Ball and the flute (src/route_weather.c)

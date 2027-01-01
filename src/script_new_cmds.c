@@ -35,6 +35,8 @@
 
 #define SCRIPT_NEW_CMD_LARVITAR_HERE   17 // var = 1 if his Larvitar found room next to him
 
+#define SCRIPT_NEW_CMD_JUICE_WALK_UP   18 // src/field/mega_ring.c, Safari Zone Gate: var = 0 if the player is not on the way in, 1 or 2 for where he stops
+
 #define SCRIPT_NEW_CMD_MAX 256
 
 u32 Juice_Appear(FieldSystem *fieldSystem, u32 sprite);

@@ -541,7 +541,7 @@ arm9 form_evo_hook_2 0207641C 0
 arm9 evo_prompt_hook 02075E14 1
 
 #ifdef IMPLEMENT_REUSABLE_REPELS
-0002 PlayerStepEvent_RepelCounterDecrement 0224BAE4 2
+0002 PlayerStepEvent_Field 0224BAE4 2
 0015 BagApp_GetRepelStepCountAddr 021F993C 3
 #endif
 

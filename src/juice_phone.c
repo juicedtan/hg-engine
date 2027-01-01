@@ -156,7 +156,7 @@ static BOOL Juice_IsBadTile(FieldSystem *fieldSystem, int x, int y)
 }
 
 // new objects start at height 0, they have to be on the same floor as the player
-static LocalMapObject *Juice_CreateObject(FieldSystem *fieldSystem, int x, int y, u32 direction, u32 sprite, u32 id)
+LocalMapObject *Juice_CreateObject(FieldSystem *fieldSystem, int x, int y, u32 direction, u32 sprite, u32 id)
 {
     LocalMapObject *object = CreateSpecialFieldObject(fieldSystem->mapObjectMan, x, y, direction, sprite, 0, fieldSystem->location->mapId);
     if (object != NULL) {

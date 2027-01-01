@@ -58,10 +58,10 @@ shrine:
     setvar VAR_SPECIAL_x8006, 97
 _shrine_battle:
     scrcmd_686 SPECIES_CELEBI, VAR_SPECIAL_x8006 // a wild battle with a fateful encounter
-    RunNewCommand 8, VAR_SPECIAL_x8007
     check_battle_won VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 0
     goto_if_eq _shrine_lost
+    RunNewCommand 8, VAR_SPECIAL_x8007
     get_static_encounter_outcome VAR_SPECIAL_RESULT
     compare VAR_SPECIAL_RESULT, 4
     goto_if_ne _shrine_gone
