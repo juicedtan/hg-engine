@@ -275,3 +275,6 @@ The shrine feels warm.\rWhat if Celebi walked at the front\nof your team?
 Juice: Take a look!
 Juice: Alright! Let me fix up your\nteam first. I want you at your best!
 Juice: Hey! Not so fast!\rYou have to beat me before you can\ngo in there.
+It’s asleep...\rA warm light is coming off of it.
+It opened its eyes!
+Jirachi looked up at the stars and\ndisappeared.\rMaybe it will be back tomorrow night.

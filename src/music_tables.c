@@ -155,6 +155,7 @@ struct MonBattleMusic PokemonBattleMusic[] = {
     { .species = SPECIES_GIRATINA, .combo = ANIM_MUSIC_COMBO_GIRATINA },
     { .species = SPECIES_ARCEUS, .combo = ANIM_MUSIC_COMBO_PLATINUM_ARCEUS },
     { .species = SPECIES_CELEBI, .combo = ANIM_MUSIC_COMBO_SUICUNE },
+    { .species = SPECIES_JIRACHI, .combo = ANIM_MUSIC_COMBO_PLATINUM_LAKE_TRIO },
 };
 
 struct TrainerMusic {

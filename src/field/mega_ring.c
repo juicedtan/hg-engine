@@ -4,6 +4,7 @@
 #include "../../include/map_events_internal.h"
 #include "../../include/pokemon.h"
 #include "../../include/route_weather.h"
+#include "../../include/rtc.h"
 #include "../../include/save.h"
 #include "../../include/script.h"
 
@@ -23,6 +24,8 @@ u8 LONG_CALL SavePokegear_IsNumberRegistered(void *pokegear, u8 contact);
 void LONG_CALL SavePokegear_RegisterPhoneNumber(void *pokegear, u8 contact);
 void LONG_CALL RouteWeather_SetCall(u32 roll); // src/route_weather.c
 LocalMapObject *LONG_CALL Juice_CreateObject(FieldSystem *fieldSystem, int x, int y, u32 direction, u32 sprite, u32 id); // src/juice_phone.c
+BOOL LONG_CALL RouteWeather_IsRoute(u32 mapId); // src/route_weather.c
+BOOL LONG_CALL Pokedex_CheckMonCaughtFlag(void *pokedex, u16 species);
 BOOL LONG_CALL PlayerStepEvent_RepelCounterDecrement(SaveData *saveData, FieldSystem *fieldSystem); // src/repel.c
 
 // Juice calls on the first step in Cianwood City, and waits at the Safari Zone Gate with the Mega Ring
@@ -73,6 +76,55 @@ static BOOL LeagueJuice_StepEvent(FieldSystem *fieldSystem, void *flags)
     return TRUE;
 }
 
+// Jirachi sleeps in Mt. Moon Square at night, once Deoxys is caught. Juice calls about it when the player is the Champion.
+// not while the Clefairy dance there (Mondays), and not again on a day when it got away
+#define MAP_MT_MOON_SQUARE      513
+#define FLAG_CALL_JIRACHI       2629
+#define FLAG_JIRACHI_GONE       2768 // FLAG_DAILY_JIRACHI_GONE
+#define SCRIPT_JIRACHI          2081
+#define ROLL_CALL_JIRACHI       (ROLL_MAX + 3)
+#define JIRACHI_OBJECT_ID       248
+#define CLEFAIRY_OBJECT_ID      1
+#define JIRACHI_X               9
+#define JIRACHI_Y               14 // on the grass, between the pond and the gap in the fence
+
+static BOOL Jirachi_StepEvent(FieldSystem *fieldSystem, void *flags)
+{
+    u32 map = fieldSystem->location->mapId;
+    BOOL here = map == MAP_MT_MOON_SQUARE;
+    if (!here && CheckScriptFlagPassSave(flags, FLAG_CALL_JIRACHI)) {
+        return FALSE;
+    }
+    void *pokedex = SaveData_GetDexPtr(fieldSystem->savedata);
+    if (!Pokedex_CheckMonCaughtFlag(pokedex, SPECIES_DEOXYS) || Pokedex_CheckMonCaughtFlag(pokedex, SPECIES_JIRACHI)) {
+        return FALSE;
+    }
+    if (!here) {
+        if (!CheckScriptFlagPassSave(flags, FLAG_GAME_CLEAR) || !RouteWeather_IsRoute(map)
+            || fieldSystem->playerAvatar->state == PLAYER_STATE_SURFING
+            || SavePokegear_IsNumberRegistered(SaveData_Pokegear_Get(fieldSystem->savedata), PHONE_CONTACT_JUICE) == PHONE_NOT_REGISTERED) {
+            return FALSE;
+        }
+        SetScriptFlagPassSave(flags, FLAG_CALL_JIRACHI);
+        RouteWeather_SetCall(ROLL_CALL_JIRACHI);
+        EventSet_Script(fieldSystem, SCRIPT_WEATHER_CALL, NULL);
+        return TRUE;
+    }
+    struct RTCTime time;
+    GF_RTC_CopyTime(&time);
+    if ((time.hour >= 4 && time.hour < 20) || CheckScriptFlagPassSave(flags, FLAG_JIRACHI_GONE)
+        || GetMapObjectByID(fieldSystem->mapObjectMan, JIRACHI_OBJECT_ID) != NULL
+        || GetMapObjectByID(fieldSystem->mapObjectMan, CLEFAIRY_OBJECT_ID) != NULL
+        || GetPlayerXCoord(fieldSystem->playerAvatar) < JIRACHI_X + 9) { // it is never seen popping up
+        return FALSE;
+    }
+    LocalMapObject *jirachi = Juice_CreateObject(fieldSystem, JIRACHI_X, JIRACHI_Y, 1, FollowingPokemon_GetSpriteID(SPECIES_JIRACHI, 0, 0), JIRACHI_OBJECT_ID);
+    if (jirachi != NULL) {
+        MapObject_SetScript(jirachi, SCRIPT_JIRACHI);
+    }
+    return FALSE;
+}
+
 static BOOL MegaRing_StepEvent(FieldSystem *fieldSystem, void *flags)
 {
     u32 map = fieldSystem->location->mapId;
@@ -106,7 +158,8 @@ BOOL PlayerStepEvent_Field(SaveData *saveData, FieldSystem *fieldSystem)
 {
     return PlayerStepEvent_RepelCounterDecrement(saveData, fieldSystem)
         || MegaRing_StepEvent(fieldSystem, SavArray_Flags_get(fieldSystem->savedata))
-        || LeagueJuice_StepEvent(fieldSystem, SavArray_Flags_get(fieldSystem->savedata));
+        || LeagueJuice_StepEvent(fieldSystem, SavArray_Flags_get(fieldSystem->savedata))
+        || Jirachi_StepEvent(fieldSystem, SavArray_Flags_get(fieldSystem->savedata));
 }
 
 // Safari Zone Gate, just past the arch at the way in from Route 48: he comes walking from 7 tiles further up, in the first column that is

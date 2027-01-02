@@ -327,6 +327,11 @@ void RouteWeather_SetCall(u32 roll)
     sCallRoll = roll;
 }
 
+BOOL RouteWeather_IsRoute(u32 mapId)
+{
+    return RouteWeather_FindRoute(mapId) >= 0;
+}
+
 // src/juice_phone.c asks what he has to say. the message has the name of the map in it
 u16 RouteWeather_GetCallMessage(u16 *callerMap)
 {

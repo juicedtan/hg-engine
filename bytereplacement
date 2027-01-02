@@ -419,7 +419,7 @@ arm9 080517D4 35
 arm9 08051886 21
 
 # PokemonBattleMusic table range
-arm9 080518CA 2C
+arm9 080518CA 2D
 
 # sTrainerEncounterMusicParam table range
 arm9 080550D4 2C

@@ -14,3 +14,5 @@
 .equ FLAG_GOT_MEGA_RING,   2627
 // 2620 and 2621: Juice called about the GS Ball and the flute (src/route_weather.c)
 .equ FLAG_BEAT_JUICE_LEAGUE, 2628 // he waits in front of the Pokemon League until then
+// 2629: Juice called about Jirachi (src/field/mega_ring.c)
+.equ FLAG_DAILY_JIRACHI_GONE, 2768 // the game clears it at midnight

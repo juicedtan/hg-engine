@@ -107,6 +107,7 @@ scrdef scr_seq_0003_077_azure_flute
 scrdef scr_seq_0003_078_mega_ring
 scrdef scr_seq_0003_079_league_juice
 scrdef scr_seq_0003_080_league_closed
+scrdef scr_seq_0003_081_jirachi
 scrdef_end
 
 scr_seq_0003_002:
@@ -1741,6 +1742,43 @@ _league_juice_no:
     goto _mega_ring_fly
 
 // inside the League without having beaten him, for example after flying to the door
+// custom: Jirachi in Mt. Moon Square (src/field/mega_ring.c puts it there), person 248
+scr_seq_0003_081_jirachi:
+    play_se SEQ_SE_DP_SELECT
+    lockall
+    msgbox_extern 40, 277
+    wait_button
+    faceplayer
+    play_cry SPECIES_JIRACHI, 0
+    msgbox_extern 40, 278
+    wait_cry
+    wait_button
+    closemsg
+    RunNewCommand 1, VAR_SPECIAL_x8006 // level of the next boss
+    compare VAR_SPECIAL_x8006, 97
+    goto_if_le _jirachi_battle
+    setvar VAR_SPECIAL_x8006, 97
+_jirachi_battle:
+    scrcmd_686 SPECIES_JIRACHI, VAR_SPECIAL_x8006 // a wild battle with a fateful encounter
+    check_battle_won VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _jirachi_lost
+    hide_person 248
+    get_static_encounter_outcome VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 4
+    goto_if_eq _jirachi_end
+    setflag FLAG_DAILY_JIRACHI_GONE
+    msgbox_extern 40, 279
+    wait_button
+    closemsg
+_jirachi_end:
+    releaseall
+    end
+_jirachi_lost:
+    white_out
+    releaseall
+    end
+
 scr_seq_0003_080_league_closed:
     scrcmd_609
     lockall
