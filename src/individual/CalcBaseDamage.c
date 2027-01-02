@@ -207,6 +207,10 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
             break;
         }
         break;
+    case MOVE_HARD_PRESS:
+        movepower = 100 * (u32)DefendingMon.hp / DefendingMon.maxhp;
+        movepower = movepower < 1 ? 1 : movepower;
+        break;
     case MOVE_CRUSH_GRIP:
     case MOVE_WRING_OUT:
         // TODO: Check correctness
@@ -391,8 +395,8 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
         }
 
         break;
-    case MOVE_ECHOED_VOICE:
-        // TODO
+    case MOVE_ECHOED_VOICE: // 40, 80, 120, 160, 200
+        movepower = 40 * (1 + (sp->echoedVoice & 0x7F));
         break;
     case MOVE_HIDDEN_POWER:
         movepower = 60;
@@ -572,6 +576,10 @@ int UNUSED CalcBaseDamageInternal(struct BattleSystem *bw, struct BattleStruct *
     if ((attackerWeather & (FIELD_CONDITION_FOG | FIELD_CONDITION_HAIL_ALL | FIELD_CONDITION_SANDSTORM_ALL | FIELD_CONDITION_RAIN_ALL | FIELD_CONDITION_SNOW_ALL | FIELD_CONDITION_ASH_ALL))
         && (moveno == MOVE_SOLAR_BEAM || moveno == MOVE_SOLAR_BLADE)) {
         basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__0_5);
+    }
+
+    if ((attackerWeather & FIELD_CONDITION_ASH_ALL) && (moveno == MOVE_SMOG || moveno == MOVE_CLEAR_SMOG)) { // custom: volcanic ash
+        basePowerModifier = QMul_RoundUp(basePowerModifier, UQ412__1_5);
     }
 
     // handle Terrain overlays

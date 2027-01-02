@@ -369,7 +369,7 @@ def write_eggmove_data(species_dict, moves_dict, species_learnsets, max_num_egg_
         out.write("};\n")
 
 
-def write_tutor_data(species_dict, moves_dict, species_learnsets, tutor_moves, output_path):
+def write_tutor_data(species_dict, moves_dict, species_learnsets, tutor_moves, machine_moves, output_path):
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     move_to_index = {
         move_name: idx
@@ -395,6 +395,9 @@ def write_tutor_data(species_dict, moves_dict, species_learnsets, tutor_moves, o
             parts = [0] * words_per_row
             if species_name:
                 tutor_list = grab_learnset_field(species_learnsets, species_name, "TutorMoves")
+                # custom: whoever can use the TM of a tutor move can learn it from the tutor, since those TMs are nowhere in the game
+                by_machine = grab_learnset_field(species_learnsets, species_name, "MachineMoves")
+                tutor_list = list(tutor_list) + [m for m in by_machine if m != "MOVE_HEADBUTT" and (m in machine_moves or m == "MOVE_ECHOED_VOICE")]
                 for move in tutor_list:
                     idx = move_to_index.get(move)
                     if idx is None:
@@ -514,7 +517,7 @@ if __name__ == "__main__":
             write_eggmove_data(species_dict, moves_dict, species_learnsets, max_num_egg_moves, args.eggout)
 
         if args.tutorout:
-            write_tutor_data(species_dict, moves_dict, species_learnsets, tutor_moves, args.tutorout)
+            write_tutor_data(species_dict, moves_dict, species_learnsets, tutor_moves, machine_moves, args.tutorout)
         
         if args.dump:
             os.makedirs(os.path.dirname(args.dump), exist_ok=True)

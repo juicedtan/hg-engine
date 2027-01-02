@@ -576,3 +576,10 @@ arm9 020708B0 06 E0
 0001 02209974 02 00 04 00 F0 00 00 00
 # weather 2: the streaks of the old rain, no haze
 0001 022098E8 05 00 FF FF F0 00 00 00
+
+# custom: the Battle Frontier tutors teach more than the original 52 moves (src/field/move_tutor.c)
+# the price of a move: look through up to 255 moves
+0001 02202C12 FF 29
+# the list of moves: room for 152 of them on the stack, was 52
+0001 02202E6A B4 B0
+0001 02203042 34 B0

@@ -13,3 +13,4 @@
 // 2626: Juice called about the Safari Zone Gate (src/route_weather.c)
 .equ FLAG_GOT_MEGA_RING,   2627
 // 2620 and 2621: Juice called about the GS Ball and the flute (src/route_weather.c)
+.equ FLAG_BEAT_JUICE_LEAGUE, 2628 // he waits in front of the Pokemon League until then

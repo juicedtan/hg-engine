@@ -149,6 +149,7 @@ BOOL btl_scr_cmd_12D_TryClearUnnerve(void *bsys, struct BattleStruct *ctx);
 BOOL btl_scr_cmd_12E_TryActivateSymbiosis(void *bsys, struct BattleStruct *ctx);
 BOOL btl_scr_cmd_12F_RestoreBoosterEnergyBattler(void *bsys, struct BattleStruct *ctx);
 BOOL btl_scr_cmd_130_TrySetSyrupBomb(void *bsys, struct BattleStruct *ctx);
+BOOL btl_scr_cmd_131_MoveCode(void *bsys, struct BattleStruct *ctx);
 BOOL BtlCmd_GoToMoveScript(struct BattleSystem *bsys, struct BattleStruct *ctx);
 BOOL BtlCmd_WeatherHPRecovery(void *bw, struct BattleStruct *sp);
 BOOL BtlCmd_CalcWeatherBallParams(void *bw, struct BattleStruct *sp);
@@ -500,6 +501,7 @@ const u8 *BattleScrCmdNames[] = {
     "TryActivateSymbiosis",
     "RestoreBoosterEnergyBattler",
     "TrySetSyrupBomb",
+    "MoveCode",
     // "YourCustomCommand",
 };
 
@@ -507,7 +509,7 @@ u32 cmdAddress = 0;
 #pragma GCC diagnostic pop
 #endif // DEBUG_BATTLE_SCRIPT_COMMANDS
 
-#define BASE_ENGINE_BTL_SCR_CMDS_MAX 0x130
+#define BASE_ENGINE_BTL_SCR_CMDS_MAX 0x131
 
 // clang-format off
 const btl_scr_cmd_func NewBattleScriptCmdTable[] = {
@@ -591,6 +593,7 @@ const btl_scr_cmd_func NewBattleScriptCmdTable[] = {
     [0x12E - START_OF_NEW_BTL_SCR_CMDS] = btl_scr_cmd_12E_TryActivateSymbiosis,
     [0x12F - START_OF_NEW_BTL_SCR_CMDS] = btl_scr_cmd_12F_RestoreBoosterEnergyBattler,
     [0x130 - START_OF_NEW_BTL_SCR_CMDS] = btl_scr_cmd_130_TrySetSyrupBomb,
+    [0x131 - START_OF_NEW_BTL_SCR_CMDS] = btl_scr_cmd_131_MoveCode,
     // [BASE_ENGINE_BTL_SCR_CMDS_MAX - START_OF_NEW_BTL_SCR_CMDS + 1] = btl_scr_cmd_custom_01_your_custom_command,
 };
 
@@ -1164,6 +1167,7 @@ BOOL btl_scr_cmd_24_jumptocurmoveeffectscript(void *bw UNUSED, struct BattleStru
         case MOVE_EFFECT_WILDBOLT_STORM:
         case MOVE_EFFECT_SYRUP_BOMB:
         case MOVE_EFFECT_SALT_CURE:
+        case MOVE_EFFECT_EERIE_SPELL:
             effect = MOVE_EFFECT_HIT;
             sheer_force_active = TRUE;
             break;
@@ -1201,6 +1205,7 @@ BOOL btl_scr_cmd_24_jumptocurmoveeffectscript(void *bw UNUSED, struct BattleStru
             sheer_force_active = TRUE;
             break;
 
+        case MOVE_EFFECT_TRIPLE_ARROWS:
         case MOVE_EFFECT_HIGH_CRITICAL_FLINCH_HIT: // custom: sky attack
         case MOVE_EFFECT_HIGH_CRITICAL_BURN_HIT: // blaze kick
         case MOVE_EFFECT_HIGH_CRITICAL_POISON_HIT: // cross poison
@@ -1260,6 +1265,11 @@ BOOL btl_scr_cmd_24_jumptocurmoveeffectscript(void *bw UNUSED, struct BattleStru
     }
 
     if (sp->current_move_index == MOVE_ALLURING_VOICE && effect == MOVE_EFFECT_CONFUSE_HIT
+        && (sp->defence_client >= 4 || !sp->moveConditionsFlags[sp->defence_client].anyStatRaisedThisTurn)) { // custom
+        effect = MOVE_EFFECT_HIT;
+    }
+
+    if (sp->current_move_index == MOVE_BURNING_JEALOUSY && effect == MOVE_EFFECT_BURN_HIT
         && (sp->defence_client >= 4 || !sp->moveConditionsFlags[sp->defence_client].anyStatRaisedThisTurn)) { // custom
         effect = MOVE_EFFECT_HIT;
     }
@@ -3493,7 +3503,7 @@ BOOL BtlCmd_CalcWeatherBallParams(void *bw, struct BattleStruct *sp)
             sp->move_type = TYPE_ICE;
         }
         if (weather & FIELD_CONDITION_ASH_ALL) { // custom: volcanic ash
-            sp->move_type = TYPE_FIRE;
+            sp->move_type = TYPE_POISON;
         }
     } else {
         sp->damage_power = sp->moveTbl[sp->current_move_index].power;
@@ -3508,7 +3518,7 @@ static BOOL TryVolcanicAshBurn(struct BattleSystem *bsys, struct BattleStruct *c
     if (ctx->battlemon[battlerId].hp == 0
         || ctx->battlemon[battlerId].condition != 0
         || (ctx->battlemon[battlerId].effect_of_moves & 0x40080) // underground or underwater
-        || HasType(ctx, battlerId, TYPE_FIRE) || HasType(ctx, battlerId, TYPE_GROUND) || HasType(ctx, battlerId, TYPE_ROCK)
+        || HasType(ctx, battlerId, TYPE_FIRE) || HasType(ctx, battlerId, TYPE_GROUND) || HasType(ctx, battlerId, TYPE_ROCK) || HasType(ctx, battlerId, TYPE_POISON)
         || hold_effect == HOLD_EFFECT_SPORE_POWDER_IMMUNITY
         || (ctx->side_condition[IsClientEnemy(bsys, battlerId)] & SIDE_STATUS_SAFEGUARD)
         || (ctx->terrainOverlay.numberOfTurnsLeft > 0 && ctx->terrainOverlay.type == MISTY_TERRAIN && IsClientGrounded(ctx, battlerId))) {
@@ -4932,15 +4942,13 @@ BOOL btl_scr_cmd_116_popup(void *bw, struct BattleStruct *sp)
     return FALSE;
 }
 
-BOOL btl_scr_cmd_114_stuffCheeks(void *bsys, struct BattleStruct *ctx)
+// custom: split off so that Teatime can use it too. Returns the subscript of the Berry, 0 if it does nothing now
+u32 EatBerryNow(void *bsys, struct BattleStruct *ctx, int battler)
 {
-    IncrementBattleScriptPtr(ctx, 1);
-    u32 failAddress = read_battle_script_param(ctx);
-
     u32 script = 0;
     // stuff cheeks already made sure there is a berry
-    u32 itemHeldEffect = HeldItemHoldEffectGet(ctx, ctx->attack_client);
-    u32 boost = HeldItemAtkGet(ctx, ctx->attack_client, ATK_CHECK_NORMAL);
+    u32 itemHeldEffect = HeldItemHoldEffectGet(ctx, battler);
+    u32 boost = HeldItemAtkGet(ctx, battler, ATK_CHECK_NORMAL);
     // TODO: ripen
 
     switch (itemHeldEffect) {
@@ -4949,31 +4957,31 @@ BOOL btl_scr_cmd_114_stuffCheeks(void *bsys, struct BattleStruct *ctx)
         script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
         break;
     case HOLD_EFFECT_HP_PCT_RESTORE: // sitrus berry
-        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[ctx->attack_client].maxhp * boost, 100);
+        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battler].maxhp * boost, 100);
         script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
         break;
     case HOLD_EFFECT_PRZ_RESTORE: // cheri berry
-        if (ctx->battlemon[ctx->attack_client].condition & STATUS_PARALYSIS) {
+        if (ctx->battlemon[battler].condition & STATUS_PARALYSIS) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_PRZ_RESTORE;
         }
         break;
     case HOLD_EFFECT_SLP_RESTORE: // chesto berry
-        if (ctx->battlemon[ctx->attack_client].condition & STATUS_SLEEP) {
+        if (ctx->battlemon[battler].condition & STATUS_SLEEP) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_SLP_RESTORE;
         }
         break;
     case HOLD_EFFECT_PSN_RESTORE: // pecha berry
-        if (ctx->battlemon[ctx->attack_client].condition & STATUS_POISON_ALL) {
+        if (ctx->battlemon[battler].condition & STATUS_POISON_ALL) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_PSN_RESTORE;
         }
         break;
     case HOLD_EFFECT_BRN_RESTORE: // rawst berry
-        if (ctx->battlemon[ctx->attack_client].condition & STATUS_BURN) {
+        if (ctx->battlemon[battler].condition & STATUS_BURN) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_BRN_RESTORE;
         }
         break;
     case HOLD_EFFECT_FRZ_RESTORE: // aspear berry
-        if (ctx->battlemon[ctx->attack_client].condition & STATUS_FREEZE) {
+        if (ctx->battlemon[battler].condition & STATUS_FREEZE) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_FRZ_RESTORE;
         }
         break;
@@ -4981,125 +4989,125 @@ BOOL btl_scr_cmd_114_stuffCheeks(void *bsys, struct BattleStruct *ctx)
     {
         int index;
         for (index = 0; index < CLIENT_MAX; index++) {
-            if (ctx->battlemon[ctx->attack_client].move[index] && !ctx->battlemon[ctx->attack_client].pp[index]) {
+            if (ctx->battlemon[battler].move[index] && !ctx->battlemon[battler].pp[index]) {
                 break;
             }
         }
         if (index != CLIENT_MAX) {
-            BattleMon_AddVar(&ctx->battlemon[ctx->attack_client], BMON_DATA_CUR_PP_1 + index, boost);
-            CopyBattleMonToPartyMon(bsys, ctx, ctx->attack_client);
-            ctx->waza_work = ctx->battlemon[ctx->attack_client].move[index];
+            BattleMon_AddVar(&ctx->battlemon[battler], BMON_DATA_CUR_PP_1 + index, boost);
+            CopyBattleMonToPartyMon(bsys, ctx, battler);
+            ctx->waza_work = ctx->battlemon[battler].move[index];
             script = BATTLE_SUBSCRIPT_HELD_ITEM_PP_RESTORE;
         }
         break;
     }
     case HOLD_EFFECT_CONFUSE_RESTORE: // persim berry
-        if (ctx->battlemon[ctx->attack_client].condition2 & STATUS2_CONFUSION) {
+        if (ctx->battlemon[battler].condition2 & STATUS2_CONFUSION) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_CNF_RESTORE;
         }
         break;
     case HOLD_EFFECT_STATUS_RESTORE: // lum berry
-        if ((ctx->battlemon[ctx->attack_client].condition & STATUS_ALL) || (ctx->battlemon[ctx->attack_client].condition2 & STATUS2_CONFUSION)) {
-            if (ctx->battlemon[ctx->attack_client].condition & STATUS_PARALYSIS) {
+        if ((ctx->battlemon[battler].condition & STATUS_ALL) || (ctx->battlemon[battler].condition2 & STATUS2_CONFUSION)) {
+            if (ctx->battlemon[battler].condition & STATUS_PARALYSIS) {
                 script = BATTLE_SUBSCRIPT_HELD_ITEM_PRZ_RESTORE;
             }
-            if (ctx->battlemon[ctx->attack_client].condition & STATUS_SLEEP) {
+            if (ctx->battlemon[battler].condition & STATUS_SLEEP) {
                 script = BATTLE_SUBSCRIPT_HELD_ITEM_SLP_RESTORE;
             }
-            if (ctx->battlemon[ctx->attack_client].condition & STATUS_POISON_ALL) {
+            if (ctx->battlemon[battler].condition & STATUS_POISON_ALL) {
                 script = BATTLE_SUBSCRIPT_HELD_ITEM_PSN_RESTORE;
             }
-            if (ctx->battlemon[ctx->attack_client].condition & STATUS_BURN) {
+            if (ctx->battlemon[battler].condition & STATUS_BURN) {
                 script = BATTLE_SUBSCRIPT_HELD_ITEM_BRN_RESTORE;
             }
-            if (ctx->battlemon[ctx->attack_client].condition & STATUS_FREEZE) {
+            if (ctx->battlemon[battler].condition & STATUS_FREEZE) {
                 script = BATTLE_SUBSCRIPT_HELD_ITEM_FRZ_RESTORE;
             }
-            if (ctx->battlemon[ctx->attack_client].condition2 & STATUS2_CONFUSION) {
+            if (ctx->battlemon[battler].condition2 & STATUS2_CONFUSION) {
                 script = BATTLE_SUBSCRIPT_HELD_ITEM_CNF_RESTORE;
             }
-            if ((ctx->battlemon[ctx->attack_client].condition & STATUS_ALL) && (ctx->battlemon[ctx->attack_client].condition2 & STATUS2_CONFUSION)) {
+            if ((ctx->battlemon[battler].condition & STATUS_ALL) && (ctx->battlemon[battler].condition2 & STATUS2_CONFUSION)) {
                 script = BATTLE_SUBSCRIPT_HELD_ITEM_MULTI_RESTORE;
             }
         }
         break;
     case HOLD_EFFECT_HP_RESTORE_SPICY: // figy berry
-        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[ctx->attack_client].maxhp, boost);
+        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battler].maxhp, boost);
         ctx->msg_work = 0;
-        if (GetFlavorPreferenceFromPID(ctx->battlemon[ctx->attack_client].personal_rnd, FLAVOR_SPICY) == -1) {
+        if (GetFlavorPreferenceFromPID(ctx->battlemon[battler].personal_rnd, FLAVOR_SPICY) == -1) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
         } else {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
         }
         break;
     case HOLD_EFFECT_HP_RESTORE_DRY: // wiki berry
-        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[ctx->attack_client].maxhp, boost);
+        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battler].maxhp, boost);
         ctx->msg_work = 1;
-        if (GetFlavorPreferenceFromPID(ctx->battlemon[ctx->attack_client].personal_rnd, FLAVOR_DRY) == -1) {
+        if (GetFlavorPreferenceFromPID(ctx->battlemon[battler].personal_rnd, FLAVOR_DRY) == -1) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
         } else {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
         }
         break;
     case HOLD_EFFECT_HP_RESTORE_SWEET: // mago berry
-        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[ctx->attack_client].maxhp, boost);
+        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battler].maxhp, boost);
         ctx->msg_work = 2;
-        if (GetFlavorPreferenceFromPID(ctx->battlemon[ctx->attack_client].personal_rnd, FLAVOR_SWEET) == -1) {
+        if (GetFlavorPreferenceFromPID(ctx->battlemon[battler].personal_rnd, FLAVOR_SWEET) == -1) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
         } else {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
         }
         break;
     case HOLD_EFFECT_HP_RESTORE_BITTER: // aguav berry
-        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[ctx->attack_client].maxhp, boost);
+        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battler].maxhp, boost);
         ctx->msg_work = 3;
-        if (GetFlavorPreferenceFromPID(ctx->battlemon[ctx->attack_client].personal_rnd, FLAVOR_BITTER) == -1) {
+        if (GetFlavorPreferenceFromPID(ctx->battlemon[battler].personal_rnd, FLAVOR_BITTER) == -1) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
         } else {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
         }
         break;
     case HOLD_EFFECT_HP_RESTORE_SOUR: // iapapa berry
-        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[ctx->attack_client].maxhp, boost);
+        ctx->hp_calc_work = BattleDamageDivide(ctx->battlemon[battler].maxhp, boost);
         ctx->msg_work = 4;
-        if (GetFlavorPreferenceFromPID(ctx->battlemon[ctx->attack_client].personal_rnd, FLAVOR_SOUR) == -1) {
+        if (GetFlavorPreferenceFromPID(ctx->battlemon[battler].personal_rnd, FLAVOR_SOUR) == -1) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_DISLIKE_FLAVOR;
         } else {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_HP_RESTORE;
         }
         break;
     case HOLD_EFFECT_PINCH_ATK_UP: // liechi berry
-        if (ctx->battlemon[ctx->attack_client].states[1] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
+        if (ctx->battlemon[battler].states[1] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
             ctx->msg_work = 1;
             script = BATTLE_SUBSCRIPT_HELD_ITEM_RAISE_STAT;
         }
         break;
     case HOLD_EFFECT_PINCH_DEF_UP: // ganlon berry
-        if (ctx->battlemon[ctx->attack_client].states[2] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
+        if (ctx->battlemon[battler].states[2] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
             ctx->msg_work = 2;
             script = BATTLE_SUBSCRIPT_HELD_ITEM_RAISE_STAT;
         }
         break;
     case HOLD_EFFECT_PINCH_SPEED_UP: // salac berry
-        if (ctx->battlemon[ctx->attack_client].states[3] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
+        if (ctx->battlemon[battler].states[3] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
             ctx->msg_work = 3;
             script = BATTLE_SUBSCRIPT_HELD_ITEM_RAISE_STAT;
         }
         break;
     case HOLD_EFFECT_PINCH_SPATK_UP: // petaya berry
-        if (ctx->battlemon[ctx->attack_client].states[4] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
+        if (ctx->battlemon[battler].states[4] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
             ctx->msg_work = 4;
             script = BATTLE_SUBSCRIPT_HELD_ITEM_RAISE_STAT;
         }
         break;
     case HOLD_EFFECT_PINCH_SPDEF_UP: // apicot berry
-        if (ctx->battlemon[ctx->attack_client].states[5] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
+        if (ctx->battlemon[battler].states[5] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
             ctx->msg_work = 5;
             script = BATTLE_SUBSCRIPT_HELD_ITEM_RAISE_STAT;
         }
         break;
     case HOLD_EFFECT_PINCH_CRITRATE_UP: // lansat berry
-        if (!(ctx->battlemon[ctx->attack_client].condition2 & STATUS2_FOCUS_ENERGY)) {
+        if (!(ctx->battlemon[battler].condition2 & STATUS2_FOCUS_ENERGY)) {
             script = BATTLE_SUBSCRIPT_HELD_ITEM_SHARPLY_RAISE_STAT;
         }
         break;
@@ -5107,14 +5115,14 @@ BOOL btl_scr_cmd_114_stuffCheeks(void *bsys, struct BattleStruct *ctx)
     {
         int stat;
         for (stat = 0; stat < 5; stat++) {
-            if (ctx->battlemon[ctx->attack_client].states[1 + stat] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
+            if (ctx->battlemon[battler].states[1 + stat] < BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE) {
                 break;
             }
         }
         if (stat != 5) {
             do {
                 stat = BattleRand(bsys) % 5;
-            } while (ctx->battlemon[ctx->attack_client].states[1 + stat] == BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE);
+            } while (ctx->battlemon[battler].states[1 + stat] == BATTLE_SUBSCRIPT_UPDATE_STAT_STAGE);
             ctx->msg_work = stat + 1;
             script = BATTLE_SUBSCRIPT_HELD_ITEM_SHARPLY_RAISE_STAT;
         }
@@ -5129,8 +5137,17 @@ BOOL btl_scr_cmd_114_stuffCheeks(void *bsys, struct BattleStruct *ctx)
     }
 
     if (itemHeldEffect != 0) {
-        ctx->onceOnlyMoveConditionFlags[SanitizeClientForTeamAccess(bsys, ctx->attack_client)][ctx->sel_mons_no[ctx->attack_client]].berryEatenAndCanBelch = TRUE;
+        ctx->onceOnlyMoveConditionFlags[SanitizeClientForTeamAccess(bsys, battler)][ctx->sel_mons_no[battler]].berryEatenAndCanBelch = TRUE;
     }
+
+    return script;
+}
+
+BOOL btl_scr_cmd_114_stuffCheeks(void *bsys, struct BattleStruct *ctx)
+{
+    IncrementBattleScriptPtr(ctx, 1);
+    u32 failAddress = read_battle_script_param(ctx);
+    u32 script = EatBerryNow(bsys, ctx, ctx->attack_client);
 
     if (script) {
         ctx->temp_work = script;

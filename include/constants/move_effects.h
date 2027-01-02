@@ -426,6 +426,25 @@
 #define MOVE_EFFECT_WEATHER_ASH       417
 #define MOVE_EFFECT_HIGH_CRITICAL_FLINCH_HIT 418
 #define MOVE_EFFECT_INSTRUCT          419
+#define MOVE_EFFECT_RAISE_ALL_STATS_TRAP_USER 420
+#define MOVE_EFFECT_TAR_SHOT                   421
+#define MOVE_EFFECT_EERIE_SPELL                422
+#define MOVE_EFFECT_TRIPLE_ARROWS              423
+#define MOVE_EFFECT_COURT_CHANGE               424
+#define MOVE_EFFECT_ORDER_UP                   425
+#define MOVE_EFFECT_CORE_ENFORCER              426
+#define MOVE_EFFECT_JUNGLE_HEALING             427
+#define MOVE_EFFECT_FLORAL_HEALING             428
+#define MOVE_EFFECT_PURIFY                     429
+#define MOVE_EFFECT_DOODLE                     430
+#define MOVE_EFFECT_TEATIME                    431
+#define MOVE_EFFECT_REVIVAL_BLESSING           432
+#define MOVE_EFFECT_TOPSY_TURVY                433
+#define MOVE_EFFECT_CORROSIVE_GAS              434
+#define MOVE_EFFECT_REFLECT_TYPE               435
+#define MOVE_EFFECT_DRAGON_CHEER               436
+#define MOVE_EFFECT_CHILLY_RECEPTION           437
+#define MOVE_EFFECT_ECHOED_VOICE               438
 
 // define your custom move effects below like this
 // #define MOVE_EFFECT_CUSTOM_1 (MAX_BASE_MOVE_EFFECT_NUM + 1)

@@ -230,7 +230,7 @@ METEOR\nSHOWER
 There is a small hole in the shrine.\nA Ball would fit in there.\rPut the GS Ball in it? {YESNO 0}
 {STRVAR_1 3, 0, 0} put the GS Ball\nin the shrine.
 The shrine started to glow!
-The shrine feels warm.\rWhat if Celebi walked at the front\nof your team?
+JUICE’S\nSHOP
 The GS Ball rolled back out of\nthe shrine.
 Kurt: Ah, {STRVAR_1 3, 0, 0}! You drove Team\nRocket out of the Radio Tower!\rI want to show you something.\nThis Ball is gold and silver.\rI took it apart, I put it back\ntogether, and it still won’t open.\rBut last night it started to shake.\nTake it with you!
 Kurt: Ilex Forest is restless too.\rTake the Ball to the shrine there.\nThe forest’s protector may be waiting.
@@ -260,3 +260,18 @@ Juice: This is the {COLOR 1}Mega Ring{COLOR 0}!\rI believe you might have encoun
 Make sure you prepare yourself for\nChuck.\rHis Hawlucha is capable of\nMega Evolving.\rThe rest of the Leaders from here on\nout will, too.\r
 Later!
 Sorry! The Safari Zone isn’t open yet.\rCome back a little later!
+Juice: {STRVAR_1 3, 0, 0}! Hold up!\rYou’re really about to walk in there,\nhuh? The Pokémon League!\r
+I didn’t come here to wish you luck.\rI came to see if you’re ready. You only\nget in there if you beat me!\rI’ve got seven Pokémon with me, and\nthere are no breaks in between.\rYou up for it? {YESNO 0}
+Juice: Then you’re not ready for the\nLeague yet. I can’t let you through!\rCome back up here when you want to\nbattle.
+Juice: Not bad! That’s six down.\rBut I told you I brought seven.\nTime for the big one!
+Juice: Yo... You really beat all\nseven.\rI’ve got nothing left to teach you,\n{STRVAR_1 3, 0, 0}.\rHere, let me fix up your team.
+Juice: Oh, one more thing!\rI’ve got Ability Capsules, Ability\nPatches and evolution items.\rThey’re yours if you want\nto buy some.
+Bill: Oh, one more thing!\rI shrunk the Pokémon Storage System\nuntil it fit in a pocket.\rYou should have one!
+Bill: Now you can open your Boxes\nfrom anywhere.\rI hear it can even heal Pokémon, but\nonly for a Champion.
+Something is lying where Giovanni\nstood...\r
+There is no signal in here.
+Juice: Now get in there and take that\ntitle!\rIf you want to buy more, just call me.\rAnd don’t get too comfortable as the\nChampion.\rI’ll be back, and I’ll be stronger.
+The shrine feels warm.\rWhat if Celebi walked at the front\nof your team?
+Juice: Take a look!
+Juice: Alright! Let me fix up your\nteam first. I want you at your best!
+Juice: Hey! Not so fast!\rYou have to beat me before you can\ngo in there.

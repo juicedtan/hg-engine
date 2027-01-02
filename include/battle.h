@@ -803,7 +803,9 @@ typedef struct MoveConditionsFlags {
     u8 fickleBeamBoosted : 1;
     u8 saltCured : 1; // custom: hurt by Salt Cure every turn until it switches out
     u8 anyStatRaisedThisTurn : 1; // custom: for Alluring Voice
-    u8 padding : 4;
+    u8 tarShot : 1; // custom: Fire hits it twice as hard until it switches out
+    u8 dragonCheer : 2; // custom: extra critical-hit stages
+    u8 padding : 1;
 
     OctolockFlags octolockFlags;
     SyrupBombFlags syrupBombFlags;
@@ -1070,7 +1072,7 @@ struct BattleStruct {
     /*0x315C*/ u8 mons_getting_exp_from_item;
     /*0x315D*/ u8 relic_song_tracker; // bitfield with 1 << client for if it used relic song
     /*0x315E*/ u8 frisk_tracker; // see which clients have been frisked by the frisk client (1 << client)
-    /*0x315F*/ u8 unused;
+    /*0x315F*/ u8 echoedVoice; // custom: turns in a row with Echoed Voice (max 4), 0x80 = used this turn
     /*0x3160*/ u8 binding_turns[4]; // turns left for bind
     /*0x3164*/ u8 entryHazardQueue[2][NUM_HAZARD_IDX];
     /*0x316E*/ u8 protectSuccessTurns[CLIENT_MAX]; // Only need to count up to 6

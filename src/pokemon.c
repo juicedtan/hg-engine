@@ -1393,7 +1393,8 @@ u32 GrabCryNumSpeciesForm(u32 species, u32 form)
     case SPECIES_ORICORIO:
         return CRY_SPECIES_BASE_ORICORIO + form - 1;
     case SPECIES_LYCANROC:
-        return CRY_SPECIES_BASE_LYCANROC + form - 1;
+        form %= 3; // custom: forms 3 to 5 are the Megas of 0 to 2
+        return form ? CRY_SPECIES_BASE_LYCANROC + form - 1 : species;
     case SPECIES_WISHIWASHI:
         return CRY_SPECIES_BASE_WISHIWASHI;
     case SPECIES_NECROZMA:

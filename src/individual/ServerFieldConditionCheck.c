@@ -2195,6 +2195,10 @@ void ServerFieldConditionCheck(void *bw, struct BattleStruct *sp)
                 }
                 sp->moveConditionsFlags[i].anyStatLoweredThisTurn = 0;
                 sp->moveConditionsFlags[i].anyStatRaisedThisTurn = 0;
+                if (i == 0) { // custom: one count for the whole field
+                    int turns = sp->echoedVoice & 0x7F;
+                    sp->echoedVoice = sp->echoedVoice & 0x80 ? (turns < 4 ? turns + 1 : 4) : 0;
+                }
                 sp->moveConditionsFlags[i].ejectPackFlag = 0;
 
                 if (sp->moveConditionsFlags[i].throatChopTimer > 0) {

@@ -802,6 +802,42 @@ const struct MegaStruct sMegaTable[] = {
         .targetForm = 1,
         .baseForm = 0,
     },
+    {
+        .monindex = SPECIES_CERULEDGE,
+        .itemindex = ITEM_CERULEDGITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_ARMAROUGE,
+        .itemindex = ITEM_ARMAROUGITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_LYCANROC,
+        .itemindex = ITEM_LYCANROCITE,
+        .targetForm = 3,
+        .baseForm = 0,
+    },
+    {
+        .monindex = SPECIES_LYCANROC,
+        .itemindex = ITEM_LYCANROCITE,
+        .targetForm = 4,
+        .baseForm = 1,
+    },
+    {
+        .monindex = SPECIES_LYCANROC,
+        .itemindex = ITEM_LYCANROCITE,
+        .targetForm = 5,
+        .baseForm = 2,
+    },
+    {
+        .monindex = SPECIES_FLYGON,
+        .itemindex = ITEM_FLYGONITE,
+        .targetForm = 1,
+        .baseForm = 0,
+    },
 };
 
 const struct MegaStructMove sMegaMoveTable[] = {

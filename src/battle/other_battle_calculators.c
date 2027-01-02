@@ -885,6 +885,10 @@ BOOL LONG_CALL CalcAccuracy(void *bw, struct BattleStruct *sp, int attacker, int
         return FALSE;
     }
 
+    if (move_no == MOVE_SMOG && (weather & FIELD_CONDITION_ASH_ALL)) { // custom: never misses in volcanic ash
+        return FALSE;
+    }
+
     // 5. If the move is a status move, has greater than 50% accuracy, and the target has Wonder Skin, or the move is Thunder / Hurricane and the weather is sun, set the move's accuracy to 50.
 
     // handle wonder skin
@@ -907,11 +911,11 @@ BOOL LONG_CALL CalcAccuracy(void *bw, struct BattleStruct *sp, int attacker, int
         accuracy = accuracy * 6 / 10;
     }
 
-    // custom: volcanic ash, 0.8x accuracy unless the user is Fire, Ground or Rock. magma storm always has 100
+    // custom: volcanic ash, 0.8x accuracy unless the user is Fire, Ground, Rock or Poison. magma storm always has 100
     if (weather & FIELD_CONDITION_ASH_ALL) {
         if (move_no == MOVE_MAGMA_STORM) {
             accuracy = 100;
-        } else if (!HasType(sp, attacker, TYPE_FIRE) && !HasType(sp, attacker, TYPE_GROUND) && !HasType(sp, attacker, TYPE_ROCK)) {
+        } else if (!HasType(sp, attacker, TYPE_FIRE) && !HasType(sp, attacker, TYPE_GROUND) && !HasType(sp, attacker, TYPE_ROCK) && !HasType(sp, attacker, TYPE_POISON)) {
             accuracy = accuracy * 8 / 10;
         }
     }
@@ -1832,6 +1836,7 @@ int CalcCritical(void *bw, struct BattleStruct *sp, int attacker, int defender, 
     move_effect = sp->battlemon[defender].effect_of_moves;
 
     temp = (((condition2 & STATUS2_FOCUS_ENERGY) != 0) * 2) + (hold_effect == HOLD_EFFECT_CRITRATE_UP) + critical_count + (ability == ABILITY_SUPER_LUCK)
+        + (IsAttackerOnField(sp) ? sp->moveConditionsFlags[attacker].dragonCheer : 0)
         + (2 * ((hold_effect == HOLD_EFFECT_CHANSEY_CRITRATE_UP) && (species == SPECIES_CHANSEY)))
         + (2 * ((hold_effect == HOLD_EFFECT_FARFETCHD_CRITRATE_UP) && (species == SPECIES_FARFETCHD)))
         + (2 * ((hold_effect == HOLD_EFFECT_FARFETCHD_CRITRATE_UP) && (species == SPECIES_SIRFETCHD)));
@@ -2117,6 +2122,13 @@ int LONG_CALL GetTypeEffectiveness(struct BattleSystem *bw, struct BattleStruct 
     // Returns the correct multiplier but moved to the right 3 decimal places.
     int typeMul = (type1Effectiveness * type1Effectiveness_Dual) * (type2Effectiveness * type2Effectiveness_Dual) * (type3Effectiveness * type3Effectiveness_Dual);
     // Unfortunately this can't be directly converted into the double or triple flags, so we're stuck with this switch statement.
+
+    // custom: Tar Shot
+    if (move_type == TYPE_FIRE && defence_client < CLIENT_MAX && sp->moveConditionsFlags[defence_client].tarShot && typeMul) {
+        typeMul *= 2;
+        *flag &= ~(MOVE_STATUS_SUPER_EFFECTIVE | MOVE_STATUS_NOT_VERY_EFFECTIVE);
+        *flag |= typeMul > EFFECTIVENESS_MULT_NORMAL ? MOVE_STATUS_SUPER_EFFECTIVE : typeMul < EFFECTIVENESS_MULT_NORMAL ? MOVE_STATUS_NOT_VERY_EFFECTIVE : 0;
+    }
 
     // Tera Shell: at full HP nothing hits harder than a resisted attack
     if (typeMul >= EFFECTIVENESS_MULT_NORMAL
@@ -2748,6 +2760,16 @@ BOOL LONG_CALL MoveIsAffectedByNormalizeVariants(int moveno)
  */
 u8 LONG_CALL GetMoveSplit(struct BattleStruct *sp, int moveno)
 {
+    // custom: Shell Side Arm is physical when that hits harder
+    if (moveno == MOVE_SHELL_SIDE_ARM && sp->attack_client < CLIENT_MAX && sp->defence_client < CLIENT_MAX) {
+        struct BattlePokemon *atk = &sp->battlemon[sp->attack_client];
+        struct BattlePokemon *def = &sp->battlemon[sp->defence_client];
+#define STAGED(mon, stat, stage) ((u32)(mon)->stat * StatBoostModifiers[(mon)->states[stage]][0] / StatBoostModifiers[(mon)->states[stage]][1])
+        if (STAGED(atk, attack, STAT_ATTACK) * STAGED(def, spdef, STAT_SPECIAL_DEFENSE) > STAGED(atk, spatk, STAT_SPECIAL_ATTACK) * STAGED(def, defense, STAT_DEFENSE)) {
+            return SPLIT_PHYSICAL;
+        }
+#undef STAGED
+    }
     return sp->moveTbl[moveno].split;
 }
 
@@ -3386,7 +3408,7 @@ int LONG_CALL GetDynamicMoveType(struct BattleSystem *bsys, struct BattleStruct 
                 type = TYPE_NORMAL;
             }
             if (weather & FIELD_CONDITION_ASH_ALL) { // custom: volcanic ash
-                type = TYPE_FIRE;
+                type = TYPE_POISON;
             }
         }
         break;
@@ -3643,7 +3665,9 @@ const u16 HealBlockUnusableMoveEffects[] = {
     MOVE_EFFECT_HEAL_IN_3_TURNS, // wish
     MOVE_EFFECT_HEAL_TARGET, // heal pulse
     MOVE_EFFECT_LIFE_DEW,
-    // TODO Lunar Blessing, Floral Healing
+    MOVE_EFFECT_JUNGLE_HEALING, // and Lunar Blessing
+    MOVE_EFFECT_FLORAL_HEALING,
+    MOVE_EFFECT_PURIFY,
 };
 
 BOOL LONG_CALL BattleContext_CheckMoveHealBlocked(struct BattleSystem *bsys UNUSED, struct BattleStruct *ctx, int battlerId, int moveNo)

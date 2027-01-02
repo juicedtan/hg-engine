@@ -5,6 +5,8 @@ import ndspy.narc, ndspy.rom
 
 SCRIPTS = {116: 'c84d967f9de86565f1896aae2304ea73', # Safari Zone Gate
            37: '7898380056f5f3969d2ebd25da2c77d7',  # Ruins of Alph
+           114: 'f9366ab9ab2be2ccf6f072bbfde6a5a8', # Tohjo Falls, Giovanni
+           892: '5de4dacb1de02778e4a58fc6dbfb1834', # Bill's house
            92: 'ab29ade4f178840d892857b65a562b32',  # Ilex Forest
            131: 'b602f7824ce14cdda9776abd410a91ee', # Sinjoh Ruins, Mystri Stage
            141: '370106f0120daa71a1626644b0f01783', # item balls

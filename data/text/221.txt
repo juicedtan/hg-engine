@@ -1,5 +1,5 @@
 An item to be held by a Pokémon.\nIt’s a bizarre orb that will afflict the\nholder with frostbite during battle.
-A handy device that heals your team\nand links to the Pokémon Storage\nSystem from anywhere.
+A handy device that opens your Boxes\nfrom anywhere. It also heals your team\nonce you are the Champion.
 One of the mysterious Mega Stones.\nHave Jynx hold it, and it will be able\nto Mega Evolve during battle.
 One of the mysterious Mega Stones.\nHave Kingdra hold it, and it will be able\nto Mega Evolve during battle.
 One of the mysterious Mega Stones.\nHave Magmortar hold it, and it will be able\nto Mega Evolve during battle.
@@ -18,3 +18,7 @@ One of the mysterious Mega Stones.\nHave Infernape hold it, and it will be\nable
 One of the mysterious Mega Stones.\nHave Empoleon hold it, and it will be\nable to Mega Evolve during battle.
 One of the mysterious Mega Stones.\nHave Minior hold it, and it will be\nable to Mega Evolve during battle.
 One of the mysterious Mega Stones.\nHave Yanmega hold it, and it will be\nable to Mega Evolve during battle.
+One of the mysterious Mega Stones.\nHave Ceruledge hold it, and it will be\nable to Mega Evolve during battle.
+One of the mysterious Mega Stones.\nHave Armarouge hold it, and it will be\nable to Mega Evolve during battle.
+One of the mysterious Mega Stones.\nHave any Lycanroc hold it, and it will\nbe able to Mega Evolve during battle.
+One of the mysterious Mega Stones.\nHave Flygon hold it, and it will be\nable to Mega Evolve during battle.

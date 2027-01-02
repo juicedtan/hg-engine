@@ -570,6 +570,23 @@
 #define BATTLE_SUBSCRIPT_GULP_MISSILE                           (560)
 #define BATTLE_SUBSCRIPT_COSTAR                                 (561)
 #define BATTLE_SUBSCRIPT_CLINCH                                 (562) // custom
+#define BATTLE_SUBSCRIPT_NO_RETREAT                             (563)
+#define BATTLE_SUBSCRIPT_TAR_SHOT                               (564)
+#define BATTLE_SUBSCRIPT_EERIE_SPELL                            (565)
+#define BATTLE_SUBSCRIPT_TRIPLE_ARROWS                          (566)
+#define BATTLE_SUBSCRIPT_COURT_CHANGE                           (567)
+#define BATTLE_SUBSCRIPT_ORDER_UP                               (568)
+#define BATTLE_SUBSCRIPT_CORE_ENFORCER                          (569)
+#define BATTLE_SUBSCRIPT_JUNGLE_HEALING                         (570)
+#define BATTLE_SUBSCRIPT_FLORAL_HEALING                         (571)
+#define BATTLE_SUBSCRIPT_PURIFY                                 (572)
+#define BATTLE_SUBSCRIPT_DOODLE                                 (573)
+#define BATTLE_SUBSCRIPT_TEATIME                                (574)
+#define BATTLE_SUBSCRIPT_REVIVAL_BLESSING                       (575)
+#define BATTLE_SUBSCRIPT_TOPSY_TURVY                            (576)
+#define BATTLE_SUBSCRIPT_CORROSIVE_GAS                          (577)
+#define BATTLE_SUBSCRIPT_REFLECT_TYPE                           (578)
+#define BATTLE_SUBSCRIPT_DRAGON_CHEER                           (579)
 
 #define MAX_BASE_SUBSCRIPT_NUM 538
 
@@ -804,6 +821,42 @@
 #define MOVE_SUBSCRIPT_PTR_SALT_CURE        (220)
 #define MOVE_SUBSCRIPT_PTR_CELEBRATE        (221)
 #define MOVE_SUBSCRIPT_PTR_INSTRUCT         (222)
+#define MOVE_SUBSCRIPT_PTR_NO_RETREAT       (223)
+#define MOVE_SUBSCRIPT_PTR_TAR_SHOT         (224)
+#define MOVE_SUBSCRIPT_PTR_EERIE_SPELL      (225)
+#define MOVE_SUBSCRIPT_PTR_TRIPLE_ARROWS    (226)
+#define MOVE_SUBSCRIPT_PTR_COURT_CHANGE     (227)
+#define MOVE_SUBSCRIPT_PTR_ORDER_UP         (228)
+#define MOVE_SUBSCRIPT_PTR_CORE_ENFORCER    (229)
+#define MOVE_SUBSCRIPT_PTR_JUNGLE_HEALING   (230)
+#define MOVE_SUBSCRIPT_PTR_FLORAL_HEALING   (231)
+#define MOVE_SUBSCRIPT_PTR_PURIFY           (232)
+#define MOVE_SUBSCRIPT_PTR_DOODLE           (233)
+#define MOVE_SUBSCRIPT_PTR_TEATIME          (234)
+#define MOVE_SUBSCRIPT_PTR_REVIVAL_BLESSING (235)
+#define MOVE_SUBSCRIPT_PTR_TOPSY_TURVY      (236)
+#define MOVE_SUBSCRIPT_PTR_CORROSIVE_GAS    (237)
+#define MOVE_SUBSCRIPT_PTR_REFLECT_TYPE     (238)
+#define MOVE_SUBSCRIPT_PTR_DRAGON_CHEER     (239)
+
+// custom: what the MoveCode command does, see src/battle/custom_moves.c
+#define MOVE_CODE_TAR_SHOT            0
+#define MOVE_CODE_EERIE_SPELL         1
+#define MOVE_CODE_COURT_CHANGE        2
+#define MOVE_CODE_ORDER_UP            3
+#define MOVE_CODE_CORE_ENFORCER       4
+#define MOVE_CODE_HEAL_QUARTER        5
+#define MOVE_CODE_NEXT_ALLY           6
+#define MOVE_CODE_DOODLE              7
+#define MOVE_CODE_TEATIME_CHECK       8
+#define MOVE_CODE_TEATIME_NEXT        9
+#define MOVE_CODE_TEATIME_REMOVE      10
+#define MOVE_CODE_REVIVAL_BLESSING    11
+#define MOVE_CODE_TOPSY_TURVY         12
+#define MOVE_CODE_CORROSIVE_GAS       13
+#define MOVE_CODE_REFLECT_TYPE        14
+#define MOVE_CODE_DRAGON_CHEER        15
+#define MOVE_CODE_ECHOED_VOICE        16
 
 // define your custom subscripts below like this
 // #define MOVE_SUBSCRIPT_PTR_CUSTOM_1 (MAX_BASE_SUBSCRIPT_PTR_NUM + 1)

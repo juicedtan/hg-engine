@@ -1564,4 +1564,11 @@ const HeightTableEntry __data[] =
     [SPECIES_MEGA_EMPOLEON] = { 0, 0, 0, 0 },
     [SPECIES_MEGA_MINIOR] = { 0, 0, 0, 0 },
     [SPECIES_MEGA_YANMEGA] = { 0, 0, 0, 0 },
+    [SPECIES_CASTFORM_ASHEN] = { 5, 5, 17, 17 },
+    [SPECIES_MEGA_CERULEDGE] = { 0, 0, 0, 0 },
+    [SPECIES_MEGA_ARMAROUGE] = { 0, 0, 0, 0 },
+    [SPECIES_MEGA_LYCANROC] = { 0, 0, 0, 0 },
+    [SPECIES_MEGA_LYCANROC_MIDNIGHT] = { 0, 0, 0, 0 },
+    [SPECIES_MEGA_LYCANROC_DUSK] = { 0, 0, 0, 0 },
+    [SPECIES_MEGA_FLYGON] = { 0, 0, 0, 0 },
 };

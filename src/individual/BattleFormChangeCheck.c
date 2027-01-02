@@ -46,7 +46,7 @@ BOOL BattleFormChangeCheck(void *bw, struct BattleStruct *sp, int *seq_no)
             if ((CheckSideAbility(bw, sp, CHECK_ABILITY_ALL_HP, 0, ABILITY_CLOUD_NINE) == 0)
                 && (CheckSideAbility(bw, sp, CHECK_ABILITY_ALL_HP, 0, ABILITY_AIR_LOCK) == 0)) {
                 // Snow does not affect Castform in SV, since it cannot enter Paldea, Kitakami nor Blueberry Academy there is no way to confirm
-                if (((formWeather & (FIELD_CONDITION_RAIN_ALL | FIELD_CONDITION_SUN_ALL | FIELD_CONDITION_HAIL_ALL)) == 0)
+                if (((formWeather & (FIELD_CONDITION_RAIN_ALL | FIELD_CONDITION_SUN_ALL | FIELD_CONDITION_HAIL_ALL | FIELD_CONDITION_ASH_ALL)) == 0)
                     && (sp->battlemon[client].form_no != 0)) {
                     sp->battlemon[client].form_no = 0;
                     BattleFormChange(client, sp->battlemon[client].form_no, bw, sp, 1);
@@ -70,6 +70,13 @@ BOOL BattleFormChangeCheck(void *bw, struct BattleStruct *sp, int *seq_no)
                 } else if ((formWeather & FIELD_CONDITION_HAIL_ALL)
                     && (sp->battlemon[client].form_no != 3)) {
                     sp->battlemon[client].form_no = 3;
+                    BattleFormChange(client, sp->battlemon[client].form_no, bw, sp, 1);
+                    *seq_no = BATTLE_SUBSCRIPT_FORM_CHANGE;
+                    ret = TRUE;
+                    break;
+                } else if ((formWeather & FIELD_CONDITION_ASH_ALL) // custom: volcanic ash
+                    && (sp->battlemon[client].form_no != 4)) {
+                    sp->battlemon[client].form_no = 4;
                     BattleFormChange(client, sp->battlemon[client].form_no, bw, sp, 1);
                     *seq_no = BATTLE_SUBSCRIPT_FORM_CHANGE;
                     ret = TRUE;

@@ -61,6 +61,8 @@ void randomize(int arr[], int n)
 extern u32 gLastPokemonLevelForMoneyCalc;
 
 #define TRAINER_ROCKET_BOSS_GIOVANNI 700
+// custom: the rematches with the League (701 to 705) and the gym leaders (712 to 727)
+#define IS_REMATCH(trainer) (((trainer) >= 701 && (trainer) <= 705) || ((trainer) >= 712 && (trainer) <= 727))
 
 static u32 GetHighestPartyLevel(void)
 {
@@ -175,8 +177,8 @@ void MakeTrainerPokemonParty(struct BATTLE_PARAM *bp, int num, int heapID)
             level = GetNextBossLevel();
         }
 
-        // custom: Giovanni's whole team is at the level of the highest Pokemon in the player's party
-        if (bp->trainer_id[num] == TRAINER_ROCKET_BOSS_GIOVANNI) {
+        // custom: the whole team of Giovanni and of every rematch is at the level of the highest Pokemon in the player's party
+        if (bp->trainer_id[num] == TRAINER_ROCKET_BOSS_GIOVANNI || IS_REMATCH(bp->trainer_id[num])) {
             level = GetHighestPartyLevel();
             gLastPokemonLevelForMoneyCalc = level;
         }

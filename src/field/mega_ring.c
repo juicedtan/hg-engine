@@ -34,6 +34,45 @@ BOOL LONG_CALL PlayerStepEvent_RepelCounterDecrement(SaveData *saveData, FieldSy
 #define SCRIPT_MEGA_RING        2078
 #define ROLL_CALL_MEGA_RING     (ROLL_MAX + 2)
 
+// and once more in front of the Pokemon League, as the secret boss. Nobody gets in without beating him, only a Champion can say no
+#define MAP_INDIGO_PLATEAU      58
+#define MAP_LEAGUE_ENTRANCE     300
+#define FLAG_GAME_CLEAR         2404
+#define FLAG_BEAT_JUICE_LEAGUE  2628
+#define SCRIPT_LEAGUE_JUICE     2079
+#define SCRIPT_LEAGUE_CLOSED    2080
+#define LEAGUE_Y                205
+#define LEAGUE_FIRST_X          907
+#define LEAGUE_LAST_X           913 // further right a statue is in the way
+
+static BOOL sLeagueAsked;
+
+static BOOL LeagueJuice_StepEvent(FieldSystem *fieldSystem, void *flags)
+{
+    u32 map = fieldSystem->location->mapId;
+    if (map != MAP_INDIGO_PLATEAU && map != MAP_LEAGUE_ENTRANCE) {
+        sLeagueAsked = FALSE;
+        return FALSE;
+    }
+    if (CheckScriptFlagPassSave(flags, FLAG_BEAT_JUICE_LEAGUE)) {
+        return FALSE;
+    }
+    BOOL champion = CheckScriptFlagPassSave(flags, FLAG_GAME_CLEAR);
+    if (map == MAP_LEAGUE_ENTRANCE) {
+        if (champion) {
+            return FALSE;
+        }
+        EventSet_Script(fieldSystem, SCRIPT_LEAGUE_CLOSED, NULL);
+        return TRUE;
+    }
+    if ((champion && sLeagueAsked) || GetPlayerYCoord(fieldSystem->playerAvatar) > LEAGUE_Y) {
+        return FALSE;
+    }
+    sLeagueAsked = TRUE;
+    EventSet_Script(fieldSystem, SCRIPT_LEAGUE_JUICE, NULL);
+    return TRUE;
+}
+
 static BOOL MegaRing_StepEvent(FieldSystem *fieldSystem, void *flags)
 {
     u32 map = fieldSystem->location->mapId;
@@ -66,7 +105,8 @@ static BOOL MegaRing_StepEvent(FieldSystem *fieldSystem, void *flags)
 BOOL PlayerStepEvent_Field(SaveData *saveData, FieldSystem *fieldSystem)
 {
     return PlayerStepEvent_RepelCounterDecrement(saveData, fieldSystem)
-        || MegaRing_StepEvent(fieldSystem, SavArray_Flags_get(fieldSystem->savedata));
+        || MegaRing_StepEvent(fieldSystem, SavArray_Flags_get(fieldSystem->savedata))
+        || LeagueJuice_StepEvent(fieldSystem, SavArray_Flags_get(fieldSystem->savedata));
 }
 
 // Safari Zone Gate, just past the arch at the way in from Route 48: he comes walking from 7 tiles further up, in the first column that is
@@ -78,6 +118,15 @@ u32 Juice_WalkUp(FieldSystem *fieldSystem)
 {
     int x = GetPlayerXCoord(fieldSystem->playerAvatar);
 
+    // Indigo Plateau: he comes from the door, 3 tiles
+    if (fieldSystem->location->mapId == MAP_INDIGO_PLATEAU) {
+        if (GetPlayerYCoord(fieldSystem->playerAvatar) != LEAGUE_Y || x < LEAGUE_FIRST_X || x > LEAGUE_LAST_X
+            || Juice_CreateObject(fieldSystem, x, LEAGUE_Y - 4, 1, JUICE_OVERWORLD_TAG, JUICE_OBJECT_ID) == NULL) {
+            return 0;
+        }
+        Juice_CreateObject(fieldSystem, x == LEAGUE_LAST_X ? x - 1 : x + 1, LEAGUE_Y - 4, 1, FollowingPokemon_GetSpriteID(SPECIES_LARVITAR, 0, 0), LARVITAR_OBJECT_ID);
+        return 1;
+    }
     if (GetPlayerYCoord(fieldSystem->playerAvatar) != GATE_Y || x < GATE_FIRST_X - 1 || x > GATE_LAST_X
         || GetMapObjectByID(fieldSystem->mapObjectMan, JUICE_OBJECT_ID) != NULL) {
         return 0;

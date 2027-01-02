@@ -27,9 +27,9 @@ const HiddenItemData sHiddenItemParam[] = {
     { ITEM_RARE_CANDY, 1, 0, 0, 149 }, // Ruins of Alph NW
     { ITEM_NUGGET, 1, 0, 0, 150 }, // Ruins of Alph SW
     { ITEM_GREAT_BALL, 1, 0, 0, 151 }, // Union Cave 1F E
-    { ITEM_PARALYZE_HEAL, 1, 0, 0, 152 }, // Union Cave 1F S
+    { ITEM_LYCANROCITE, 1, 0, 0, 152 }, // Union Cave 1F S
     { ITEM_TINKATONITE, 1, 0, 0, 154 }, // Union Cave 1F W
-    { ITEM_X_SPEED, 1, 0, 0, 153 }, // Union Cave B1F S
+    { ITEM_FLYGONITE, 1, 0, 0, 153 }, // Union Cave B1F S
     { ITEM_REVIVE, 1, 0, 0, 155 }, // Union Cave B1F E
     { ITEM_GRENINJITE, 1, 0, 0, 156 }, // Union Cave B2F SW
     { ITEM_CALCIUM, 1, 0, 0, 157 }, // Union Cave B2F W
@@ -194,10 +194,10 @@ const HiddenItemData sHiddenItemParam[] = {
     { ITEM_ULTRA_BALL, 1, 0, 0, 113 }, // R4 N
     { ITEM_BIG_MUSHROOM, 1, 0, 0, 194 }, // R4 S
     { ITEM_NUGGET, 1, 0, 0, 200 }, // Viridian
-    { ITEM_STARDUST, 1, 0, 0, 174 }, // R20
+    { ITEM_ARMAROUGITE, 1, 0, 0, 174 }, // R20
     { ITEM_DELPHOXITE, 1, 0, 0, 175 }, // R21
     { ITEM_DRAGALGITE, 1, 0, 0, 176 }, // R21
-    { ITEM_STARDUST, 1, 0, 0, 177 }, // R21
+    { ITEM_CERULEDGITE, 1, 0, 0, 177 }, // R21
     { ITEM_RARE_CANDY, 1, 0, 0, 114 }, // Cinnabar
     { ITEM_BURN_DRIVE, 1, 0, 0, 166 }, // Cinnabar
     { ITEM_STAR_PIECE, 1, 0, 0, 167 }, // Cinnabar
@@ -236,7 +236,7 @@ const HiddenItemData sHiddenItemParam[] = {
     { ITEM_FULL_HEAL, 1, 0, 0, 120 }, // Cerulean Cave
     { ITEM_PROTEIN, 1, 0, 0, 221 }, // Cerulean Cave
     { ITEM_N_LUNARIZER_FUSE, 1, 0, 0, 121 }, // Cerulean Cave
-    { ITEM_MEWTWO_ARMOR, 1, 0, 0, 123 }, // Cerulean Cave
+    { ITEM_ULTRA_BALL, 1, 0, 0, 123 }, // Cerulean Cave
     { ITEM_NUGGET, 1, 0, 0, 124 }, // Cerulean Cave
     { ITEM_DEEP_SEA_TOOTH, 1, 0, 0, 38 }, // R20
     { ITEM_DEEP_SEA_SCALE, 1, 0, 0, 229 }, // R20

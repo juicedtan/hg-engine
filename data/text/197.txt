@@ -1876,3 +1876,24 @@ Neutralizing gas filled the area!
 {STRVAR_1 1, 0, 0} is held\nin a clinch!
 The wild {STRVAR_1 1, 0, 0} is held\nin a clinch!
 The opposing {STRVAR_1 1, 0, 0} is held\nin a clinch!
+{STRVAR_1 1, 0, 0} became\nweaker to fire!
+The wild {STRVAR_1 1, 0, 0} became\nweaker to fire!
+The opposing {STRVAR_1 1, 0, 0} became\nweaker to fire!
+{STRVAR_1 1, 0, 0} swapped the\nbattle effects on each side!
+The wild {STRVAR_1 1, 0, 0} swapped the\nbattle effects on each side!
+The opposing {STRVAR_1 1, 0, 0} swapped the\nbattle effects on each side!
+{STRVAR_1 1, 0, 0}’s stat changes\nwere all reversed!
+The wild {STRVAR_1 1, 0, 0}’s stat changes\nwere all reversed!
+The opposing {STRVAR_1 1, 0, 0}’s stat changes\nwere all reversed!
+{STRVAR_1 1, 0, 0}’s\n{STRVAR_1 8, 1, 0} melted away!
+The wild {STRVAR_1 1, 0, 0}’s\n{STRVAR_1 8, 1, 0} melted away!
+The opposing {STRVAR_1 1, 0, 0}’s\n{STRVAR_1 8, 1, 0} melted away!
+{STRVAR_1 1, 0, 0}’s type now\nmatches its target’s!
+The wild {STRVAR_1 1, 0, 0}’s type now\nmatches its target’s!
+The opposing {STRVAR_1 1, 0, 0}’s type now\nmatches its target’s!
+{STRVAR_1 1, 0, 0} was revived and\nis ready to fight again!
+The wild {STRVAR_1 1, 0, 0} was revived and\nis ready to fight again!
+The opposing {STRVAR_1 1, 0, 0} was revived and\nis ready to fight again!
+{STRVAR_1 1, 0, 0} ate its\n{STRVAR_1 8, 1, 0}!
+The wild {STRVAR_1 1, 0, 0} ate its\n{STRVAR_1 8, 1, 0}!
+The opposing {STRVAR_1 1, 0, 0} ate its\n{STRVAR_1 8, 1, 0}!

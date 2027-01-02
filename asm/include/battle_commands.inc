@@ -1669,7 +1669,14 @@
     .long (((\arg_0 - .) / 4) - 1)
     .endm
 
-    .equ BASE_ENGINE_BTL_SCR_CMDS_MAX, 304
+    // custom: runs one of the MOVE_CODE_ cases, jumps if it can't do it
+    .macro MoveCode which, label
+    .long 305
+    .long \which
+    .long (((\label - .) / 4) - 1)
+    .endm
+
+    .equ BASE_ENGINE_BTL_SCR_CMDS_MAX, 305
 
     // .macro YourCustomCommand
     // .long (BASE_ENGINE_BTL_SCR_CMDS_MAX + 1)

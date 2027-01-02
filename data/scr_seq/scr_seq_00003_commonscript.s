@@ -105,6 +105,8 @@ scrdef scr_seq_0003_075_training
 scrdef scr_seq_0003_076_weather_call
 scrdef scr_seq_0003_077_azure_flute
 scrdef scr_seq_0003_078_mega_ring
+scrdef scr_seq_0003_079_league_juice
+scrdef scr_seq_0003_080_league_closed
 scrdef_end
 
 scr_seq_0003_002:
@@ -1589,7 +1591,9 @@ _mega_ring_challenge:
 _mega_ring_bye:
     msgbox_extern 40, 260
     wait_button
+_mega_ring_leave:
     closemsg
+_mega_ring_fly: // the message has to be closed once, a second time freezes the game
     play_se SEQ_SE_DP_TELE
     apply_movement 250, _juice_step_fly
     RunNewCommand 17, VAR_SPECIAL_RESULT
@@ -1618,6 +1622,148 @@ _mega_ring_walk:
 _mega_ring_side:
     step 13, 1
     step 2, 1
+    step_end
+    .balign 4, 0
+
+// custom: Juice as the secret boss in front of the Pokemon League, two battles in a row (src/field/mega_ring.c)
+scr_seq_0003_079_league_juice:
+    scrcmd_609
+    lockall
+    RunNewCommand 18, VAR_SPECIAL_x8004
+    compare VAR_SPECIAL_x8004, 0
+    goto_if_eq _league_juice_drop
+    fade_out_bgm 0, 10
+    stop_bgm 0
+    call _juice_music
+    apply_movement 250, _league_juice_walk
+    apply_movement 249, _league_juice_walk
+    wait_movement
+    apply_movement 255, _juice_step_up
+    wait_movement
+    goto _league_juice_talk
+
+_league_juice_drop:
+    RunNewCommand 6, VAR_SPECIAL_RESULT
+    switch VAR_SPECIAL_RESULT
+    case 1, _league_juice_face_up
+    case 2, _league_juice_face_down
+    case 3, _league_juice_face_left
+    case 4, _league_juice_face_right
+    releaseall // no room for him here
+    end
+_league_juice_face_up:
+    apply_movement 255, _juice_step_up
+    goto _league_juice_fall
+_league_juice_face_down:
+    apply_movement 255, _juice_step_down
+    goto _league_juice_fall
+_league_juice_face_left:
+    apply_movement 255, _juice_step_left
+    goto _league_juice_fall
+_league_juice_face_right:
+    apply_movement 255, _juice_step_right
+_league_juice_fall:
+    make_object_visible 250 // the name is backwards, this one hides
+    RunNewCommand 17, VAR_SPECIAL_x8007
+    compare VAR_SPECIAL_x8007, 0
+    goto_if_eq _league_juice_fall_juice
+    make_object_visible 249
+_league_juice_fall_juice:
+    fade_out_bgm 0, 10
+    stop_bgm 0
+    play_se SEQ_SE_GS_RAKKA01
+    apply_movement 250, _juice_step_drop
+    scrcmd_374 250
+    compare VAR_SPECIAL_x8007, 0
+    goto_if_eq _league_juice_land
+    apply_movement 249, _juice_step_drop
+    scrcmd_374 249
+_league_juice_land:
+    wait_movement
+    screen_shake 0, 1, 1, 8
+    play_se SEQ_SE_DP_SUTYA2
+    call _juice_music
+
+_league_juice_talk:
+    buffer_players_name 0
+    msgbox_extern 40, 262
+    msgbox_extern 40, 263
+    touchscreen_menu_hide
+    getmenuchoice VAR_SPECIAL_RESULT
+    touchscreen_menu_show
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_ne _league_juice_no
+    msgbox_extern 40, 275
+    wait_button
+    heal_party
+    play_fanfare SEQ_ME_ASA
+    wait_fanfare
+    closemsg
+    trainer_battle 739, 0, 0, 0
+    check_battle_won VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _mega_ring_lost
+    call _juice_music
+    msgbox_extern 40, 265
+    wait_button
+    closemsg
+    trainer_battle 742, 0, 0, 0
+    check_battle_won VAR_SPECIAL_RESULT
+    compare VAR_SPECIAL_RESULT, 0
+    goto_if_eq _mega_ring_lost
+    call _juice_music
+    setflag FLAG_BEAT_JUICE_LEAGUE
+    buffer_players_name 0
+    msgbox_extern 40, 266
+    wait_button
+    heal_party
+    play_fanfare SEQ_ME_ASA
+    wait_fanfare
+    msgbox_extern 40, 267
+    wait_button
+    closemsg
+    touchscreen_menu_hide
+    setvar VAR_SPECIAL_x8004, 99 // Juice's shop, src/field/mart.c
+    mart_buy VAR_SPECIAL_x8004
+    msgbox_extern 40, 272 // before the touch screen comes back, or the game freezes
+    touchscreen_menu_show
+    wait_button
+    goto _mega_ring_leave
+_league_juice_no:
+    goto_if_set FLAG_GAME_CLEAR, _mega_ring_leave // a Champion can go in
+    msgbox_extern 40, 264
+    wait_button
+    closemsg
+    compare VAR_SPECIAL_x8004, 0
+    goto_if_eq _league_juice_back
+    apply_movement 255, _league_juice_step_back
+    wait_movement
+    goto _mega_ring_fly
+
+// inside the League without having beaten him, for example after flying to the door
+scr_seq_0003_080_league_closed:
+    scrcmd_609
+    lockall
+    msgbox_extern 40, 276
+    wait_button
+    closemsg
+_league_juice_back:
+    fade_out_bgm 0, 10
+    fade_screen 6, 1, 0, RGB_BLACK
+    wait_fade
+    warp MAP_T10, 0, 912, 207, 0
+    fade_screen 6, 1, 1, RGB_BLACK
+    wait_fade
+    releaseall
+    end
+
+    .balign 4, 0
+_league_juice_walk:
+    step 13, 3
+    step_end
+    .balign 4, 0
+_league_juice_step_back:
+    step 13, 1
     step_end
     .balign 4, 0
 
@@ -1982,12 +2128,29 @@ scr_seq_0003_073_autobattle_testing:
 scr_seq_0003_074_pocket_center:
     scrcmd_609
     lockall
+    setvar VAR_SPECIAL_x8005, MAP_D22R0102 // the Bug-Catching Contest keeps the rest of the team, a new one would get lost
+    RunNewCommand 16, VAR_SPECIAL_x8005
+    compare VAR_SPECIAL_x8005, 1
+    goto_if_eq _pocket_center_no_signal
+    setvar VAR_SPECIAL_x8004, MAP_T10R0201 // no new team between the Elite Four, up to the Hall of Fame
+_pocket_center_league:
+    copyvar VAR_SPECIAL_x8005, VAR_SPECIAL_x8004
+    RunNewCommand 16, VAR_SPECIAL_x8005
+    compare VAR_SPECIAL_x8005, 1
+    goto_if_eq _pocket_center_no_signal
+    addvar VAR_SPECIAL_x8004, 1
+    compare VAR_SPECIAL_x8004, MAP_T10R0701
+    goto_if_le _pocket_center_league
     play_se SEQ_SE_DP_PC_ON
     touchscreen_menu_hide
 _pocket_center_menu:
     npc_msg 121
     menu_init 1, 1, 0, 1, VAR_SPECIAL_RESULT
+#if !__has_include("testmode_on.h") // scripts/testmode.py makes this file
+    goto_if_unset FLAG_GAME_CLEAR, _pocket_center_no_heal
+#endif
     menu_item_add 123, 255, 0
+_pocket_center_no_heal:
     menu_item_add 124, 255, 1
     menu_item_add 125, 255, 2
     menu_item_add 126, 255, 3
@@ -2011,6 +2174,13 @@ _pocket_center_menu:
     closemsg
     play_se SEQ_SE_DP_PC_LOGOFF
     touchscreen_menu_show
+    releaseall
+    end
+
+_pocket_center_no_signal:
+    msgbox_extern 40, 271
+    wait_button
+    closemsg
     releaseall
     end
 
@@ -2212,6 +2382,9 @@ _training_menu:
     menu_item_add 134, 255, 3
     menu_item_add 135, 255, 4
     menu_item_add 136, 255, 5
+    goto_if_unset FLAG_BEAT_JUICE_LEAGUE, _training_no_shop
+    menu_item_add 232, 255, 7
+_training_no_shop:
     menu_item_add 137, 255, 6
     menu_exec
     switch VAR_SPECIAL_RESULT
@@ -2221,6 +2394,7 @@ _training_menu:
     case 3, _training_look
     case 4, _training_judge
     case 5, _training_cap
+    case 7, _training_shop
     npc_msg 173
     wait_button
     closemsg
@@ -2239,6 +2413,16 @@ _juice_gone:
     fade_out_bgm 0, 10
     stop_bgm 0
     reset_bgm
+    goto _training_end
+
+_training_shop:
+    msgbox_extern 40, 274
+    wait_button
+    closemsg
+    setvar VAR_SPECIAL_x8004, 99 // Juice's shop, src/field/mart.c
+    mart_buy VAR_SPECIAL_x8004
+    goto _training_menu
+
 _training_end:
     touchscreen_menu_show
     releaseall

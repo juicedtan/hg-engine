@@ -98,6 +98,7 @@ static const struct {
     { MOVE_EFFECT_MAX_ATK_LOSE_HALF_MAX_HP, { 12, 0, 0, 0, 0, 0 }, 50 },
     { MOVE_EFFECT_ATK_SP_ATK_SPEED_UP_2_LOSE_HALF_MAX_HP, { 2, 0, 2, 2, 0, 0 }, 50 },
     { MOVE_EFFECT_RAISE_ALL_STATS_LOSE_THIRD_MAX_HP, { 1, 1, 1, 1, 1, 0 }, 33 },
+    { MOVE_EFFECT_RAISE_ALL_STATS_TRAP_USER, { 1, 1, 1, 1, 1, 0 }, 0 },
     { MOVE_EFFECT_CHARGE_TURN_ATK_SP_ATK_SPEED_UP_2, { 0, 0, 2, 2, 2, 0 }, 0 },
 };
 
@@ -456,6 +457,15 @@ static int GetAccuracy(struct BattleSystem *bsys, struct BattleStruct *ctx, int 
     }
     if (ability == ABILITY_HUSTLE && GetMoveSplit(ctx, move) == SPLIT_PHYSICAL) {
         acc = acc * 80 / 100;
+    }
+    // custom: volcanic ash
+    if (GetBattlerWeather(bsys, ctx, atk) & FIELD_CONDITION_ASH_ALL) {
+        if (move == MOVE_SMOG || move == MOVE_MAGMA_STORM) {
+            return 100;
+        }
+        if (!HasType(ctx, atk, TYPE_FIRE) && !HasType(ctx, atk, TYPE_GROUND) && !HasType(ctx, atk, TYPE_ROCK) && !HasType(ctx, atk, TYPE_POISON)) {
+            acc = acc * 80 / 100;
+        }
     }
     return Min(100, acc);
 }
@@ -1199,7 +1209,7 @@ static int ScoreStatus(AIView *v, int slot)
     case MOVE_EFFECT_WEATHER_SNOW:
         return WeatherScore(v, FIELD_CONDITION_SNOW_ALL, TYPE_ICE, ABILITY_SLUSH_RUSH, ABILITY_ICE_BODY);
     case MOVE_EFFECT_WEATHER_ASH:
-        return WeatherScore(v, FIELD_CONDITION_ASH_ALL, TYPE_FIRE, ABILITY_NONE, ABILITY_NONE);
+        return WeatherScore(v, FIELD_CONDITION_ASH_ALL, HasType(ctx, v->me, TYPE_POISON) ? TYPE_POISON : TYPE_FIRE, ABILITY_NONE, ABILITY_NONE);
     case MOVE_EFFECT_APPLY_TERRAINS:
         return ctx->terrainOverlay.numberOfTurnsLeft > 0 ? 0 : HasDamagingType(v, ctx->moveTbl[move].type) ? 75 : 20;
     case MOVE_EFFECT_GRAVITY:
@@ -1321,6 +1331,44 @@ static int ScoreStatus(AIView *v, int slot)
     case MOVE_EFFECT_DO_NOTHING:
     case MOVE_EFFECT_CELEBRATE:
     case MOVE_EFFECT_INSTRUCT:
+        return 0;
+    // custom moves
+    case MOVE_EFFECT_TAR_SHOT:
+        return ScoreStatDrop(v, STAT_SPEED, 1) + (!ctx->moveConditionsFlags[v->foe].tarShot && HasDamagingType(v, TYPE_FIRE) && longFight ? 50 : 0);
+    case MOVE_EFFECT_COURT_CHANGE: {
+        u32 bad = SIDE_STATUS_STEALTH_ROCK | SIDE_STATUS_SPIKES | SIDE_STATUS_STICKY_WEB | SIDE_STATUS_TOXIC_SPIKES;
+        u32 good = SIDE_STATUS_REFLECT | SIDE_STATUS_LIGHT_SCREEN | SIDE_STATUS_AURORA_VEIL;
+        int score = (mine & bad ? 50 : 0) + (theirs & good ? 50 : 0) - (theirs & bad ? 60 : 0) - (mine & good ? 60 : 0);
+        return Max(0, score);
+    }
+    case MOVE_EFFECT_JUNGLE_HEALING:
+        return ScoreHeal(v, 25, TRUE) + (mon->condition & STATUS_ALL ? 50 : 0);
+    case MOVE_EFFECT_FLORAL_HEALING:
+        return ScoreHeal(v, HasTerrain(ctx, GRASSY_TERRAIN) ? 66 : 50, TRUE);
+    case MOVE_EFFECT_PURIFY:
+        return foe->condition & STATUS_ALL ? ScoreHeal(v, 50, TRUE) * 2 / 3 : 0;
+    case MOVE_EFFECT_DOODLE:
+    case MOVE_EFFECT_REFLECT_TYPE:
+        return longFight ? 15 : 0;
+    case MOVE_EFFECT_TEATIME:
+        return IS_ITEM_BERRY(mon->item) && HpPercent(ctx, v->me) < 50 ? 50 : 0;
+    case MOVE_EFFECT_REVIVAL_BLESSING: {
+        for (int i = 0; i < Battle_GetClientPartySize(v->bsys, v->me); i++) {
+            struct PartyPokemon *pp = Battle_GetClientPartyMon(v->bsys, v->me, i);
+            if (GetMonData(pp, MON_DATA_MAXHP, NULL) && !GetMonData(pp, MON_DATA_HP, NULL)) {
+                return v->dying && !v->faster ? 20 : 125;
+            }
+        }
+        return 0;
+    }
+    case MOVE_EFFECT_TOPSY_TURVY:
+        return Max(0, TotalBoosts(ctx, v->foe)) * 60;
+    case MOVE_EFFECT_CORROSIVE_GAS:
+        return foe->item != ITEM_NONE && longFight ? 45 : 0;
+    case MOVE_EFFECT_DRAGON_CHEER:
+        return (mon->condition2 & STATUS2_FOCUS_ENERGY) || ctx->moveConditionsFlags[v->me].dragonCheer ? 0 : longFight ? 45 : 15;
+    case MOVE_EFFECT_CHILLY_RECEPTION:
+        return v->alliesLeft ? (weather & FIELD_CONDITION_SNOW_ALL ? 35 : 55) : 10;
     case MOVE_EFFECT_FLEE_FROM_WILD_BATTLE:
     case MOVE_EFFECT_LEARN_MOVE_PERMANENT:
     case MOVE_EFFECT_AFTER_YOU:
@@ -1471,6 +1519,14 @@ static int ScoreAttack(AIView *v, int slot)
         }
         score = score * 9 / 10;
     }
+    if (move == MOVE_UPPER_HAND) { // custom: only works on a priority attack
+        int lastFoeMove = ctx->waza_no_old[v->foe];
+        if (v->foeSleep || !lastFoeMove || ctx->moveTbl[lastFoeMove].priority <= 0 || ctx->moveTbl[lastFoeMove].split == SPLIT_STATUS) {
+            return 0;
+        }
+        score = score * 8 / 10;
+        ko = maybeKo = FALSE;
+    }
     if (effect == MOVE_EFFECT_HIT_FIRST_IF_TARGET_ATTACKING) {
         int lastFoeMove = ctx->waza_no_old[v->foe];
         if (v->foeSleep) {
@@ -1575,6 +1631,12 @@ static int ScoreAttack(AIView *v, int slot)
             break;
         case MOVE_EFFECT_SALT_CURE:
             bonus += secondary && !ctx->moveConditionsFlags[v->foe].saltCured ? 25 : 0;
+            break;
+        case MOVE_EFFECT_TRIPLE_ARROWS:
+            bonus += secondary ? 15 : 0;
+            break;
+        case MOVE_EFFECT_ORDER_UP:
+            bonus += 5;
             break;
         case MOVE_EFFECT_BIND_HIT:
         case MOVE_EFFECT_WHIRLPOOL:

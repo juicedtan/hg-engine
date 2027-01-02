@@ -134,7 +134,7 @@ _shrine_after:
     play_se SEQ_SE_DP_SELECT
     lockall
 _shrine_hint:
-    msgbox_extern 40, 232
+    msgbox_extern 40, 273
     wait_button
     goto _shrine_close
     .balign 4, 0

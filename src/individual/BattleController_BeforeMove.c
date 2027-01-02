@@ -2059,6 +2059,10 @@ BOOL BattleController_CheckMoveFailures1(struct BattleSystem *bsys, struct Battl
         || (moveEffect == MOVE_EFFECT_FAIL_IF_NOT_USED_ALL_OTHER_MOVES && (ctx->battlemon[ctx->attack_client].moveeffect.lastResortCount < cnt - 1 || cnt < 2))
         // Sucker Punch when target doesn't have an eligible move pending
         || (moveEffect == MOVE_EFFECT_HIT_FIRST_IF_TARGET_ATTACKING && (ctx->playerActions[ctx->defence_client][3] == CONTROLLER_COMMAND_40 || (ctx->moveTbl[move].power == 0 && !ctx->oneTurnFlag[ctx->defence_client].struggle_flag)))
+        // custom: Upper Hand when the target isn't about to attack with a priority move
+        || (currentMoveIndex == MOVE_UPPER_HAND
+            && (ctx->playerActions[ctx->defence_client][3] != SELECT_FIGHT_COMMAND || ctx->moveTbl[move].split == SPLIT_STATUS
+                || GetClientActionPriority(bsys, ctx, ctx->defence_client) <= 0))
         // Teleport with nothing to switch to
         || (moveEffect == MOVE_EFFECT_FLEE_FROM_WILD_BATTLE && ((BattleTypeGet(bsys) & BATTLE_TYPE_TRAINER) || !IsClientEnemy(bsys, ctx->attack_client)) && !CanSwitchMon(bsys, ctx, ctx->attack_client))
         // TODO: Magic Room
@@ -4027,8 +4031,6 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
 {
     // int moveEffect = ctx->moveTbl[ctx->current_move_index].effect;
     BOOL butItFailedFlag = FALSE;
-    BOOL jungleHealingSelfSuccess = FALSE;
-    BOOL jungleHealingAllySuccess = FALSE;
     u32 clientPosition = 0;
     u32 maxBattlers = BattleWorkClientSetMaxGet(bsys);
     u32 attackerSpecies = SPECIES_NONE;
@@ -4111,23 +4113,13 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
         }
         break;
     }
+    case MOVE_LUNAR_BLESSING:
     case MOVE_JUNGLE_HEALING: {
-        if (ctx->battlemon[ctx->attack_client].hp < (s32)ctx->battlemon[ctx->attack_client].maxhp) {
-            jungleHealingSelfSuccess = TRUE;
-        } else {
-            ctx->moveStatusFlagForSpreadMoves[ctx->attack_client] = MOVE_STATUS_FAILED;
-        }
-        if (IsValidMoveTarget(ctx, BATTLER_ALLY(ctx->attack_client))) {
-            if (ctx->battlemon[BATTLER_ALLY(ctx->attack_client)].hp < (s32)ctx->battlemon[BATTLER_ALLY(ctx->attack_client)].maxhp) {
-                jungleHealingSelfSuccess = TRUE;
-            } else {
-                ctx->moveStatusFlagForSpreadMoves[BATTLER_ALLY(ctx->attack_client)] = MOVE_STATUS_FAILED;
-            }
-        }
-
-        if (!(jungleHealingSelfSuccess || jungleHealingAllySuccess)) {
-            butItFailedFlag = TRUE;
-        }
+        int ally = BATTLER_ALLY(ctx->attack_client);
+        butItFailedFlag = ctx->battlemon[ctx->attack_client].hp == (s32)ctx->battlemon[ctx->attack_client].maxhp
+            && !(ctx->battlemon[ctx->attack_client].condition & STATUS_ALL)
+            && !((BattleTypeGet(bsys) & (BATTLE_TYPE_MULTI | BATTLE_TYPE_DOUBLES)) && IsValidMoveTarget(ctx, ally)
+                && (ctx->battlemon[ally].hp < (s32)ctx->battlemon[ally].maxhp || (ctx->battlemon[ally].condition & STATUS_ALL)));
         break;
     }
     case MOVE_LIFE_DEW: { // only self
@@ -4333,7 +4325,8 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
     }
     case MOVE_FOCUS_ENERGY:
     case MOVE_DRAGON_CHEER: {
-        if (ctx->battlemon[ctx->defence_client].condition2 & STATUS2_FOCUS_ENERGY) {
+        if ((ctx->battlemon[ctx->defence_client].condition2 & STATUS2_FOCUS_ENERGY)
+            || (ctx->current_move_index == MOVE_DRAGON_CHEER && ctx->moveConditionsFlags[ctx->defence_client].dragonCheer)) {
             butItFailedFlag = TRUE;
         }
         break;
@@ -4416,7 +4409,7 @@ BOOL BattleController_CheckMoveFailures4_SingleTarget(struct BattleSystem *bsys 
         break;
     }
     case MOVE_COURT_CHANGE: {
-        // TODO
+        // never fails
         break;
     }
     case MOVE_DISABLE: {

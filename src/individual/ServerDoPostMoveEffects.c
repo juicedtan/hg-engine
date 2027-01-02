@@ -2320,6 +2320,7 @@ int LONG_CALL Activate_Switch(void *bsys, struct BattleStruct *ctx)
             return TRUE;
         }
         break;
+    case MOVE_EFFECT_CHILLY_RECEPTION:
     case MOVE_EFFECT_PARTING_SHOT:
         if (ctx->attack_client != BATTLER_NONE
             && ctx->battlemon[ctx->attack_client].hp > 0

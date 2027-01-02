@@ -18,3 +18,7 @@
 {COLOR 255}Empoleonites{COLOR 0}
 {COLOR 255}Miniorites{COLOR 0}
 {COLOR 255}Yanmegites{COLOR 0}
+{COLOR 255}Ceruledgites{COLOR 0}
+{COLOR 255}Armarougites{COLOR 0}
+{COLOR 255}Lycanrocites{COLOR 0}
+{COLOR 255}Flygonites{COLOR 0}
